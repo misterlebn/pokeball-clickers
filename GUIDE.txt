@@ -1,0 +1,54 @@
+POKEBALL CLICKERS V00.04.01
+===========================
+
+JOUER
+Double-clique sur index.html. Bouton EN / FR en haut pour la langue.
+La partie s'enregistre dans le navigateur. Réglages > Exporter donne un code de sauvegarde.
+Garde le dossier au même endroit et le même navigateur pour retrouver ta partie.
+
+CONTENU DU DOSSIER
+index.html           le jeu
+GUIDE.txt            ce fichier
+GUIDE_EN.txt         la version anglaise
+sons\                les musiques (labo : usine, plaine : champs)
+sprites\ball         les 34 balls et la ball ratée (FAIL)
+sprites\noigrume     les 11 noigrumes, le légendaire et le pourri
+sprites\baies        les 6 baies
+sprites\arbres       arbuste, arbre vitesse et arbre quantité, dans chaque couleur
+sprites\usine        murs, sol, caisses, porte, plante
+sprites\champs       herbe, terre, sapin, fleurs
+sprites\pieces       bronze, argent, or
+sprites\pokemon      l'équipe et le professeur
+sprites\interface    boutons et pages (_p = bouton enfoncé)
+
+CHANGER UN SPRITE
+Remplace le fichier en gardant exactement le même nom, puis recharge la page.
+Encore provisoires : la plupart des balls, et les baies Ceriz (CHERIBERRY), Pêcha (PECHABERRY),
+Mepo (LEPPABERRY) et Prine (LUMBERRY).
+Un sprite importé depuis Réglages passe avant celui du dossier.
+Les images de sprites\interface font 14 x 14 pixels, bords de 4 pixels (page : 20 x 20, bords de 5).
+
+COMMENT JOUER
+1. Mets des noigrumes dans la cuve : rouge + blanc = Poké Ball.
+2. Clique sur la presse. La ball roule jusqu'à la caisse et se vend.
+3. Cultive tes noigrumes dans les Champs.
+4. Automatise : bras chargeur, moteur, achat automatique, Pokémon.
+5. Pose des machines sur le convoyeur pour vendre plus cher.
+6. Découvre les 34 recettes, puis ouvre une franchise.
+
+MÉCANIQUES
+- Cuve : 2 noigrumes au départ, 6 au maximum. Un mauvais mélange vaut 1 ₽.
+- Pourri : 8 % par noigrume récolté. 10 pourris = compost, arbres +50 % pendant 60 s.
+- Légendaire : 0,4 %, +0,2 % par niveau d'arbre. Remplace toute couleur, ball vendue x3.
+- Arbres, 3 niveaux : vitesse x1,4 / x2 / x3, ou quantité +2 / +4 / +7.
+- Greffes : violet, marine, citron et doré, contre de l'argent et des noigrumes.
+- Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3,
+  Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.
+- Machines (au niveau 0) : polisseuse x1,25, peinture x1,4, laser x1,6, emballeuse x2,
+  chromatiseur 3 % de chance de vente x10. Chaque type compte une fois par ball.
+- Demande : vendre trop la même ball baisse son prix, jusqu'à 50 %.
+- Pièce affichée : bronze sous 100 ₽, argent sous 5 000 ₽, or au-delà.
+- Franchise : dès 250 millions gagnés, +15 % de ventes par étoile.
+- Hors ligne : moitié du revenu, 8 heures au maximum, si une presse a un bras et un moteur.
+
+Jeu de fan non officiel et gratuit. Pokémon appartient à Nintendo, Creatures et Game Freak.

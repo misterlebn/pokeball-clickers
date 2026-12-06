@@ -1,0 +1,33 @@
+POKEBALL CLICKERS V00.04.01
+===========================
+
+PLAY
+Double-click index.html. Use the EN / FR button at the top to change language.
+The game saves itself in your browser. Settings > Export gives you a save code.
+
+REPLACE A SPRITE
+Replace any file in the sprites folder, keeping the exact same name, then reload the page.
+
+HOW TO PLAY
+1. Put Apricorns in the vat: red + white = Poké Ball.
+2. Click the press. The ball rolls to the crate and sells.
+3. Grow your own Apricorns in the Fields.
+4. Automate: loader arm, motor, auto-buy, Pokémon.
+5. Place machines on the belt to sell at higher prices.
+6. Discover all 34 recipes, then open a franchise.
+
+MECHANICS
+- Vat: 2 Apricorns at first, 6 at most. A bad mix is worth 1 ₽.
+- Rotten: 8% per harvested Apricorn. 10 rotten = compost, trees +50% for 60 s.
+- Legendary: 0.4%, +0.2% per tree level. Replaces any colour, ball sells for x3.
+- Trees, 3 levels: speed x1.4 / x2 / x3, or yield +2 / +4 / +7.
+- Grafts: purple, navy, lime and golden, for money and Apricorns.
+- Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3,
+  Sitrus sales +25%, Lum no rot and legendary x3.
+- Machines (level 0): polisher x1.25, paint x1.4, laser x1.6, packer x2,
+  shinifier 3% chance to sell for x10. Each type counts once per ball.
+- Demand: selling too much of one ball lowers its price, down to 50%.
+- Franchise: from 250 million earned, +15% sales per star.
+- Offline: half income, up to 8 hours, if a press has a loader arm and a motor.
+
+Free, unofficial fan game. Pokémon belongs to Nintendo, Creatures and Game Freak.
