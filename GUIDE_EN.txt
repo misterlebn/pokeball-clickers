@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.09.00
+POKEBALL CLICKERS V00.10.00
 ===========================
 
 PLAY
@@ -25,6 +25,11 @@ HOW TO PLAY
 MECHANICS
 - Presses: Basic 2 Apricorns, Advanced 3, Pro 4, Expert 5, Master 6. Place as many as you like,
   each with its own recipe, all running at once. A bad mix is worth 1 ₽.
+  To reach 3 Apricorns: 8 two-Apricorn recipes and 10,000 ₽. 4: 10 three-Apricorn recipes and 1.5M. 5: 6 four-Apricorn
+  recipes and 60M. 6: 8 five-Apricorn recipes and 1.5B.
+- Belts, presses and machines cost more with each purchase.
+- Splitter: shares one line between 2 or 3 exits. Crossing: two lines pass straight through each other.
+- Music: ♪ button at the top, volume in Settings.
 - Rotten: 8% per harvested Apricorn. 10 rotten = compost, trees +50% for 60 s.
 - Legendary: 1% per harvest, +0.5% per tree size. Replaces any colour, ball sells for x3.
 - Trees: Speed (20 levels, +12% each) and Yield (15 levels, +1 Apricorn each).

@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.09.00', KEY='pokeball-clickers';
+const VERSION='V00.10.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -22,7 +22,8 @@ const TREE={ // vitesse et quantité ont chacune leur niveau ; l'arbre grandit q
  names:[['Petit arbre','Small tree'],['Arbre moyen','Medium tree'],['Grand arbre','Big tree']],at:[0,5,12],bonus:[1,1.5,2],
  vs:{n:['Vitesse','Speed'],c:40,k:1.6,max:20,e:.12},qt:{n:['Quantité','Yield'],c:60,k:1.7,max:15}};
 const VAT={ // modèles de presse : nombre de noigrumes, prix pour passer au modèle
- n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,900,40000,2e6,7e7],h:['#c44d4d','#4f78b8','#3f9a6a','#d39a2c','#7d4fb5']};
+ n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,10000,1.5e6,6e7,1.5e9],need:[0,8,10,6,8], // need : recettes à découvrir avec une cuve plus petite d'un noigrume
+ h:['#c44d4d','#4f78b8','#3f9a6a','#d39a2c','#7d4fb5']};
 const ROT=.08, LEGP=.01, LEGLV=.005, COMPOST=10; // pourri : par noigrume ; légendaire : par récolte
 const BERRY={ // w : fréquence, s : durée du boost, v : prix de base, r : secondes de revenu
  ORANBERRY:{n:['Baie Oran','Oran Berry'],w:40,s:45,v:20,r:1,d:['Arbres +25 %','Trees +25%']},
@@ -57,11 +58,11 @@ BALLS.FAIL={k:'FAIL',n:['Ball ratée','Failed ball'],m:'',c:0,v:1};
 const BK=Object.keys(BALLS).filter(k=>k!=='FAIL');
 const GRID=[[9,6],[11,7],[13,8],[16,10],[20,12],[24,14]];
 const MACH={
- belt:{n:['Convoyeur','Conveyor'],c:5,d:['Glisse pour tracer un parcours.','Drag to lay a path.']},
+ belt:{n:['Convoyeur','Conveyor'],c:5,k:1.05,d:['Glisse pour tracer un parcours.','Drag to lay a path.']},
  press:{n:['Presse','Press'],c:250,k:3,d:['Transforme un mélange de noigrumes en ball.','Turns an Apricorn mix into a ball.']},
  sell:{n:['Vente','Shipping'],c:300,k:3,d:['Vend les balls qui arrivent.','Sells every ball that arrives.'],up:1500,uk:2.4,max:10},
- split:{n:['Aiguillage','Splitter'],c:60,d:['Répartit les balls entre ses sorties.','Shares balls between its exits.']},
- cross:{n:['Croisement','Crossing'],c:60,d:['Deux lignes se croisent sans se mélanger.','Two lines cross without mixing.']},
+ split:{n:['Aiguillage','Splitter'],c:60,k:1.3,d:['Partage une ligne en deux ou trois : chaque ball part vers une sortie différente, à tour de rôle.','Splits one line into two or three: each ball takes a different exit in turn.']},
+ cross:{n:['Croisement','Crossing'],c:60,k:1.3,d:['Comme un carrefour : deux lignes se traversent, chaque ball continue tout droit.','Like a crossroads: two lines pass through each other, every ball goes straight on.']},
  polish:{n:['Polisseuse','Polisher'],c:300,k:2,e:1.25,s:.05,up:400,uk:1.9,max:10,h:'#4aa3b5',d:['Fait briller la ball.','Makes the ball shine.']},
  paint:{n:['Peinture','Paint booth'],c:8000,k:2,e:1.4,s:.07,up:7000,uk:1.9,max:10,h:'#e07b39',d:['Ajoute une couche de laque.','Adds a coat of lacquer.']},
  laser:{n:['Gravure laser','Laser engraver'],c:2e5,k:2,e:1.6,s:.09,up:1.5e5,uk:1.9,max:10,h:'#c03a5b',d:['Grave un numéro de série.','Engraves a serial number.']},
@@ -102,9 +103,10 @@ const QUESTS=[
  [['Ramasse une baie au pied d’un arbre, puis utilise-la ou vends-la.','Pick up a berry under a tree, then use or sell it.'],s=>s.st.bused>=1,500],
  [['Termine une commande.','Complete an order.'],s=>s.st.orders>=1,600],
  [['Pose une deuxième presse et relie-la à la caisse.','Place a second press and connect it to the crate.'],s=>presses().length>=2,1000],
- [['Améliore une presse en Presse avancée pour mélanger 3 noigrumes.','Upgrade a press to an Advanced press to mix 3 Apricorns.'],()=>maxSlots()>=3,1500],
  [['Fais grandir un arbre : vitesse 5 et quantité 5.','Grow a tree: speed 5 and yield 5.'],s=>s.plots.some(p=>stage(p)>=1),2500],
  [['Agrandis l’usine.','Expand the factory.'],s=>s.up.usine>=1,3000],
+ [['Découvre 8 recettes à 2 noigrumes : teste tous les mélanges.','Discover 8 two-Apricorn recipes: try every mix.'],()=>knownN(2)>=8,4000],
+ [['Améliore une presse en Presse avancée pour mélanger 3 noigrumes.','Upgrade a press to an Advanced press to mix 3 Apricorns.'],()=>maxSlots()>=3,8000],
  [['Fais tourner 3 presses avec 3 balls différentes.','Run 3 presses making 3 different balls.'],()=>new Set(presses().filter(p=>p.motor&&p.r).map(p=>p.r)).size>=3,10000],
  [['Découvre 10 recettes.','Discover 10 recipes.'],s=>nk()>=10,20000],
  [['Pose une gravure laser.','Place a laser engraver.'],s=>has('laser'),40000],
@@ -131,18 +133,21 @@ const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
- st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:0,en:undefined,tut:undefined},...o}}
+ st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
 const cnt=k=>Object.values(S.tiles).filter(t=>t.t===k).length;
 const nk=()=>BK.filter(k=>S.known[k]).length;
 const slots=p=>2+((p&&p.v)||0),maxSlots=()=>Math.max(2,...presses().map(slots));
+const knownN=n=>BK.filter(k=>S.known[k]&&BALLS[k].m.length===n).length;
+// un modèle se débloque en découvrant des recettes avec le modèle d'avant
+const vatOk=v=>!v||knownN(v+1)>=VAT.need[v]||presses().some(p=>(p.v||0)>=v);
 const vatCost=p=>(p.v||0)>=4?Infinity:VAT.c[(p.v||0)+1];
 const pressCost=v=>machCost('press')+VAT.c.slice(1,v+1).reduce((a,b)=>a+b,0);
 const grid=()=>GRID[S.up.usine];
 const upCost=k=>{const u=UPS[k],l=S.up[k];return l>=u.max?Infinity:u.l?u.l[l]:Math.round(u.c*u.k**l)};
 const teamCost=k=>S.team[k]>=TEAM[k].max?Infinity:Math.round(TEAM[k].c*TEAM[k].k**S.team[k]);
-const machCost=k=>{const m=MACH[k];if(k==='sell'&&!cnt(k))return 0;return m.k?Math.round(m.c*m.k**Math.max(0,cnt(k)-(k==='press'||k==='sell'?1:0))):m.c};
+const machCost=k=>{const m=MACH[k];if(k==='sell'&&!cnt(k))return 0;return m.k?Math.round(m.c*m.k**Math.max(0,cnt(k)-(k==='press'||k==='sell'?1:k==='belt'?4:0))):m.c};
 const mUpCost=t=>{const m=MACH[t.t];return !m.up||(t.lv||0)>=m.max?Infinity:Math.round(m.up*m.uk**(t.lv||0))};
 const loadCost=()=>Math.round(120*2.5**presses().filter(p=>p.load).length);
 const motorCost=p=>p.motor>=20?Infinity:Math.round(90*1.9**p.motor);
@@ -229,14 +234,14 @@ const A={
  buy(c,q){if(pay(COL[c].p*q)){S.stock[c]+=q;return true}},
  place(k,x,y,d,v=0){const[w,h]=grid();if(x<0||y<0||x>=w||y>=h)return false;const o=T(x,y);
   if(o){if(o.t===k){o.d=d;return true}if(!(o.t==='belt'&&k!=='belt'))return false;d=MACH[k].e?o.d:d}
-  const c=k==='press'?pressCost(v):machCost(k);if(!pay(c)){UI.toast(L('Pas assez de Pokédollars.','Not enough Pokédollars.'),null,'bad');return false}
-  if(o)S.money+=MACH.belt.c;
+  if(k==='press'&&!vatOk(v))return false;const c=k==='press'?pressCost(v):machCost(k);if(!pay(c)){UI.toast(L('Pas assez de Pokédollars.','Not enough Pokédollars.'),null,'bad');return false}
+  if(o)S.money+=o.sp===undefined?MACH.belt.c:o.sp;
   S.tiles[ky(x,y)]=k==='press'?{t:k,d,v,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:c}:{t:k,d,lv:0,sp:c};return true},
  remove(x,y){const t=T(x,y);if(!t)return;if(t.t==='press'){if(presses().length<2){UI.toast(L('Garde au moins une presse.','Keep at least one press.'),null,'bad');return}A.empty(t)}
   S.money+=t.sp===undefined?(MACH[t.t].c):t.sp;delete S.tiles[ky(x,y)];const i=occ[ky(x,y)];if(i){i.dead=1;delete occ[ky(x,y)];items=items.filter(z=>!z.dead)}return true},
- move(a,b){if(!S.tiles[a]||(S.tiles[b]&&S.tiles[b].t!=='belt')||a===b)return;const old=S.tiles[b];S.tiles[b]=S.tiles[a];delete S.tiles[a];if(old)S.money+=5;return true},
+ move(a,b){if(!S.tiles[a]||(S.tiles[b]&&S.tiles[b].t!=='belt')||a===b)return;const old=S.tiles[b];S.tiles[b]=S.tiles[a];delete S.tiles[a];if(old)S.money+=old.sp===undefined?5:old.sp;return true},
  tree(p,k){const c=treeCost(p,k);if(c===Infinity||!pay(c))return false;p[k]=(p[k]||0)+1;return true},
- vat(p){const c=vatCost(p);if(c===Infinity||!pay(c))return false;p.v=(p.v||0)+1;p.sp=(p.sp||0)+c;return true},
+ vat(p){const c=vatCost(p);if(c===Infinity||!vatOk((p.v||0)+1)||!pay(c))return false;p.v=(p.v||0)+1;p.sp=(p.sp||0)+c;return true},
  useBerry(k){if(!S.by[k]||(S.bo[k]||0)>BOMAX-BERRY[k].s)return false;S.by[k]--;S.bo[k]=(S.bo[k]||0)+BERRY[k].s;S.st.bused++;return true},
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
@@ -246,7 +251,8 @@ const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
 function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function hydrate(o){const f=fresh();
+function hydrate(o){const f=fresh();if(o.set&&!o.set.mv)o.set={...o.set,mus:1,mv:1}; // V00.10 : musique activée par défaut
+
  // balls retirées du jeu ou recettes changées (V00.08) : on rend les noigrumes et on oublie la recette
  for(const t of Object.values(o.tiles||{}))if(t.t==='press'){if(t.out&&!BALLS[t.out.b])t.out=0;const r=t.r;if(r&&!BALLS[r])t.r=null;if(r&&t.mix&&t.mix.length&&(!t.r||mk(t.mix)!==mk(BALLS[r].m))){for(const c of t.mix)if(o.stock)o.stock[c]=(o.stock[c]||0)+1;t.mix=[];t.prog=0}}
  for(const k of['known','sat'])for(const b in o[k]||{})if(!BALLS[b])delete o[k][b];if(o.orders)o.orders=o.orders.filter(q=>BALLS[q.b]);

@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.09.00
+POKEBALL CLICKERS V00.10.00
 ===========================
 
 JOUER
@@ -32,7 +32,7 @@ sprites\interface    boutons et pages (_p = bouton enfoncé)
 
 CHANGER UN SPRITE
 Remplace le fichier en gardant exactement le même nom, puis recharge la page.
-Encore provisoires : les baies Mepo (LEPPABERRY) et Prine (LUMBERRY).
+Encore provisoire : la baie Prine (LUMBERRY).
 Un sprite importé depuis Réglages passe avant celui du dossier.
 Les images de sprites\interface font 14 x 14 pixels, bords de 4 pixels (page : 20 x 20, bords de 5).
 
@@ -47,6 +47,11 @@ COMMENT JOUER
 MÉCANIQUES
 - Presses : simple 2 noigrumes, avancée 3, pro 4, experte 5, de maître 6. Pose-en autant que tu veux,
   chacune a sa recette et elles tournent en même temps. Un mauvais mélange vaut 1 ₽.
+  Pour passer à 3 noigrumes : 8 recettes à 2 et 10 000 ₽. À 4 : 10 recettes à 3 et 1,5 M. À 5 : 6 recettes à 4 et 60 M.
+  À 6 : 8 recettes à 5 et 1,5 Md.
+- Convoyeurs, presses et machines coûtent plus cher à chaque achat.
+- Aiguillage : partage une ligne vers 2 ou 3 sorties. Croisement : deux lignes se traversent tout droit.
+- Musique : bouton ♪ en haut, volume dans Réglages.
 - Pourri : 8 % par noigrume récolté. 10 pourris = compost, arbres +50 % pendant 60 s.
 - Légendaire : 1 % par récolte, +0,5 % par taille d'arbre. Remplace toute couleur, ball vendue x3.
 - Arbres : Vitesse (20 niveaux, +12 % chacun) et Quantité (15 niveaux, +1 noigrume chacun).
