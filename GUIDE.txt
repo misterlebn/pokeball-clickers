@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.05.00
+POKEBALL CLICKERS V00.06.00
 ===========================
 
 JOUER
@@ -20,7 +20,7 @@ sons\                les musiques (labo : usine, plaine : champs)
 sprites\ball         les 34 balls et la ball ratée (FAIL)
 sprites\noigrume     les 11 noigrumes, le légendaire et le pourri
 sprites\baies        les 6 baies
-sprites\arbres       arbuste, arbre vitesse et arbre quantité, dans chaque couleur
+sprites\arbres       petit (arbuste), moyen (vitesse) et grand (quantite), dans chaque couleur
 sprites\usine        murs, sol, caisses, porte, plante
 sprites\champs       herbe, terre, sapin, fleurs
 sprites\pieces       bronze, argent, or
@@ -29,7 +29,7 @@ sprites\interface    boutons et pages (_p = bouton enfoncé)
 
 CHANGER UN SPRITE
 Remplace le fichier en gardant exactement le même nom, puis recharge la page.
-Encore provisoires : la plupart des balls, et les baies Ceriz (CHERIBERRY), Pêcha (PECHABERRY),
+Encore provisoires : Plume, Envol, Propulse, Mégamasse, Gigamasse et Origine Ball, et les baies Ceriz (CHERIBERRY), Pêcha (PECHABERRY),
 Mepo (LEPPABERRY) et Prine (LUMBERRY).
 Un sprite importé depuis Réglages passe avant celui du dossier.
 Les images de sprites\interface font 14 x 14 pixels, bords de 4 pixels (page : 20 x 20, bords de 5).
@@ -43,10 +43,12 @@ COMMENT JOUER
 6. Découvre les 34 recettes, puis ouvre une franchise.
 
 MÉCANIQUES
-- Cuve : 2 noigrumes au départ, 6 au maximum. Un mauvais mélange vaut 1 ₽.
+- Presses : simple 2 noigrumes, avancée 3, pro 4, experte 5, de maître 6. Pose-en autant que tu veux,
+  chacune a sa recette et elles tournent en même temps. Un mauvais mélange vaut 1 ₽.
 - Pourri : 8 % par noigrume récolté. 10 pourris = compost, arbres +50 % pendant 60 s.
-- Légendaire : 0,4 %, +0,2 % par niveau d'arbre. Remplace toute couleur, ball vendue x3.
-- Arbres, 3 niveaux : vitesse x1,4 / x2 / x3, ou quantité +2 / +4 / +7.
+- Légendaire : 1 % par récolte, +0,5 % par taille d'arbre. Remplace toute couleur, ball vendue x3.
+- Arbres : Vitesse (20 niveaux, +12 % chacun) et Quantité (15 niveaux, +1 noigrume chacun).
+  Total 10 : arbre moyen, récolte x1,5. Total 25 : grand arbre, récolte x2.
 - Greffes : violet, marine, citron et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.

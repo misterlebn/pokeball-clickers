@@ -2,25 +2,28 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.05.00', KEY='pokeball-clickers';
+const VERSION='V00.06.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
- R:{n:['Rouge','Red'],p:2,u:0,g:9,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
- W:{n:['Blanc','White'],p:2,u:0,g:9,h:'#f1efe6',f:ap('WHITE','WHT','WHITE','BLANC','NOIGRUMEBLANC')},
- B:{n:['Bleu','Blue'],p:6,u:200,g:14,h:'#22a9d8',f:ap('BLUE','BLU','BLUE','BLEU','NOIGRUMEBLEU')},
- Y:{n:['Jaune','Yellow'],p:14,u:2500,g:22,h:'#f2a51c',f:ap('YELLOW','YLW','YELLOW','JAUNE','NOIGRUMEJAUNE')},
- N:{n:['Noir','Black'],p:32,u:40000,g:34,h:'#4a4650',f:ap('BLACK','BLK','BLACK','NOIR','NOIGRUMENOIR')},
- G:{n:['Vert','Green'],p:75,u:800000,g:48,h:'#1f9a48',f:ap('GREEN','GRN','GREEN','VERT','NOIGRUMEVERT')},
- P:{n:['Rose','Pink'],p:180,u:2e7,g:70,h:'#f08ab4',f:ap('PINK','PNK','PINK','ROSE','NOIGRUMEROSE')},
- V:{n:['Violet','Purple'],p:430,u:2e8,x:{R:150,B:150},g:85,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
- M:{n:['Marine','Navy'],p:1000,u:1e9,x:{B:250,N:250},g:100,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
- E:{n:['Citron','Lime'],p:2400,u:6e9,x:{Y:400,G:400},g:120,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
- D:{n:['Doré','Golden'],p:6000,u:4e10,x:{Y:800,E:400,L:3},g:150,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
+ R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
+ W:{n:['Blanc','White'],p:2,u:0,g:30,h:'#f1efe6',f:ap('WHITE','WHT','WHITE','BLANC','NOIGRUMEBLANC')},
+ B:{n:['Bleu','Blue'],p:6,u:200,g:45,h:'#22a9d8',f:ap('BLUE','BLU','BLUE','BLEU','NOIGRUMEBLEU')},
+ Y:{n:['Jaune','Yellow'],p:14,u:2500,g:60,h:'#f2a51c',f:ap('YELLOW','YLW','YELLOW','JAUNE','NOIGRUMEJAUNE')},
+ N:{n:['Noir','Black'],p:32,u:28000,g:90,h:'#4a4650',f:ap('BLACK','BLK','BLACK','NOIR','NOIGRUMENOIR')},
+ G:{n:['Vert','Green'],p:75,u:800000,g:120,h:'#1f9a48',f:ap('GREEN','GRN','GREEN','VERT','NOIGRUMEVERT')},
+ P:{n:['Rose','Pink'],p:180,u:2e7,g:180,h:'#f08ab4',f:ap('PINK','PNK','PINK','ROSE','NOIGRUMEROSE')},
+ V:{n:['Violet','Purple'],p:430,u:2e8,x:{R:150,B:150},g:210,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
+ M:{n:['Marine','Navy'],p:1000,u:1e9,x:{B:250,N:250},g:240,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
+ E:{n:['Citron','Lime'],p:2400,u:6e9,x:{Y:400,G:400},g:300,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
+ D:{n:['Doré','Golden'],p:6000,u:4e10,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
 const CK=Object.keys(COL);
 const LEG={n:['Légendaire','Legendary'],h:'#ffe27a'},colOf=c=>COL[c]||LEG;
-const TREE={V:{n:['Vitesse','Speed'],names:[['Arbre vif','Lively tree'],['Arbre robuste','Sturdy tree'],['Arbre ancestral','Ancient tree']],e:[1.4,2,3]},
- Q:{n:['Quantité','Yield'],names:[['Arbre généreux','Generous tree'],['Arbre touffu','Bushy tree'],['Grand arbre','Giant tree']],e:[2,4,7]},c:[150,5000,2e5]};
-const ROT=.08, LEGP=.004, LEGLV=.002, COMPOST=10; // chances par noigrume récolté
+const TREE={ // deux améliorations par arbre ; la taille change quand leur total atteint at[]
+ names:[['Petit arbre','Small tree'],['Arbre moyen','Medium tree'],['Grand arbre','Big tree']],at:[0,10,25],bonus:[1,1.5,2],
+ vs:{n:['Vitesse','Speed'],c:40,k:1.6,max:20,e:.12},qt:{n:['Quantité','Yield'],c:60,k:1.7,max:15}};
+const VAT={ // modèles de presse : nombre de noigrumes, prix pour passer au modèle
+ n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,900,40000,2e6,7e7],h:['#c44d4d','#4f78b8','#3f9a6a','#d39a2c','#7d4fb5']};
+const ROT=.08, LEGP=.01, LEGLV=.005, COMPOST=10; // pourri : par noigrume ; légendaire : par récolte
 const BERRY={ // w : fréquence, s : durée du boost, v : prix de base, r : secondes de revenu
  ORANBERRY:{n:['Baie Oran','Oran Berry'],w:40,s:45,v:20,r:1,d:['Arbres +25 %','Trees +25%']},
  CHERIBERRY:{n:['Baie Ceriz','Cheri Berry'],w:18,s:45,v:30,r:1.5,d:['Moteurs +30 %','Motors +30%']},
@@ -47,7 +50,7 @@ const BK=Object.keys(BALLS).filter(k=>k!=='FAIL');
 const GRID=[[9,6],[11,7],[13,8],[16,10],[20,12],[24,14]];
 const MACH={
  belt:{n:['Convoyeur','Conveyor'],c:5,d:['Glisse pour tracer un parcours.','Drag to lay a path.']},
- press:{n:['Presse','Press'],c:250,k:5,d:['Transforme un mélange de noigrumes en ball.','Turns an Apricorn mix into a ball.']},
+ press:{n:['Presse','Press'],c:250,k:3,d:['Transforme un mélange de noigrumes en ball.','Turns an Apricorn mix into a ball.']},
  sell:{n:['Vente','Shipping'],c:300,k:3,d:['Vend les balls qui arrivent.','Sells every ball that arrives.'],up:1500,uk:2.4,max:10},
  split:{n:['Aiguillage','Splitter'],c:60,d:['Répartit les balls entre ses sorties.','Shares balls between its exits.']},
  cross:{n:['Croisement','Crossing'],c:60,d:['Deux lignes se croisent sans se mélanger.','Two lines cross without mixing.']},
@@ -61,7 +64,6 @@ const UPS={
  gants:{n:['Gants d’artisan','Crafter’s gloves'],i:'b_POKEBALL',d:()=>L('Chaque clic sur la presse avance de +1.','Each press click does +1 work.'),c:60,k:2.1,max:15},
  tapis:{n:['Tapis rapides','Faster belts'],i:'stool',d:()=>L('Convoyeurs +25 % plus rapides.','Belts move 25% faster.'),c:350,k:2.1,max:12},
  contrat:{n:['Contrat grossiste','Supplier contract'],i:'crates',d:()=>L('Débloque l’achat automatique, couleur par couleur.','Unlocks auto-buy for each colour.'),c:400,k:1,max:1},
- cuve:{n:['Grande cuve','Bigger vat'],i:'crate0',d:()=>L(`Mélanges jusqu’à ${Math.min(6,slots()+1)} noigrumes, donc de nouvelles balls.`,`Mix up to ${Math.min(6,slots()+1)} Apricorns for new balls.`),l:[1200,90000,4e6,1.5e8],max:4},
  usine:{n:['Agrandir l’usine','Expand the factory'],i:'cone',d:l=>l<5?L(`Passe à ${GRID[l+1][0]} × ${GRID[l+1][1]} cases.`,`Grows to ${GRID[l+1][0]} × ${GRID[l+1][1]} tiles.`):L('Taille maximale.','Maximum size.'),l:[2000,50000,1.5e6,4e7,1e9],max:5},
  parcelle:{n:['Nouvelle parcelle','New plot'],i:'tr_b_G',d:()=>L('Un arbre à noigrumes de plus dans les champs.','One more Apricorn tree in the fields.'),c:80,k:1.55,max:20},
  engrais:{n:['Engrais','Fertilizer'],i:'n_G',d:()=>L('+1 noigrume à chaque récolte.','+1 Apricorn per harvest.'),c:700,k:2.3,max:10},
@@ -87,12 +89,14 @@ const QUESTS=[
  [['Débloque le noigrume bleu.','Unlock the blue Apricorn.'],s=>s.unl.B,200],
  [['Pose une polisseuse sur un convoyeur.','Place a polisher on a conveyor.'],s=>has('polish'),300],
  [['Embauche un Pokémon dans l’onglet Équipe.','Hire a Pokémon in the Team tab.'],s=>Object.values(s.team).some(x=>x),400],
- [['Dans les Champs, améliore un arbre : vitesse ou quantité.','In the Fields, upgrade a tree: speed or yield.'],s=>s.plots.some(p=>p.lv),400],
+ [['Dans les Champs, améliore un arbre : vitesse ou quantité.','In the Fields, upgrade a tree: speed or yield.'],s=>s.plots.some(p=>p.vs||p.qt),400],
  [['Ramasse une baie au pied d’un arbre, puis utilise-la ou vends-la.','Pick up a berry under a tree, then use or sell it.'],s=>s.st.bused>=1,500],
  [['Termine une commande.','Complete an order.'],s=>s.st.orders>=1,600],
  [['Pose une deuxième presse et relie-la à la caisse.','Place a second press and connect it to the crate.'],s=>presses().length>=2,1000],
- [['Achète la Grande cuve pour mélanger 3 noigrumes.','Buy the Bigger vat to mix 3 Apricorns.'],s=>s.up.cuve>=1,1500],
+ [['Améliore une presse en Presse avancée pour mélanger 3 noigrumes.','Upgrade a press to an Advanced press to mix 3 Apricorns.'],()=>maxSlots()>=3,1500],
+ [['Fais grandir un arbre en arbre moyen : 10 améliorations.','Grow a tree into a medium tree: 10 upgrades.'],s=>s.plots.some(p=>stage(p)>=1),2500],
  [['Agrandis l’usine.','Expand the factory.'],s=>s.up.usine>=1,3000],
+ [['Fais tourner 3 presses avec 3 balls différentes.','Run 3 presses making 3 different balls.'],()=>new Set(presses().filter(p=>p.motor&&p.r).map(p=>p.r)).size>=3,10000],
  [['Découvre 10 recettes.','Discover 10 recipes.'],s=>nk()>=10,20000],
  [['Pose une gravure laser.','Place a laser engraver.'],s=>has('laser'),40000],
  [['Vends une ball chromatique.','Sell a shiny ball.'],s=>s.st.shiny>=1,1e6],
@@ -107,7 +111,7 @@ const ACH=[[['Premier client','First customer'],['Vendre 1 ball','Sell 1 ball'],
 [['Ça brille','So shiny'],['Vendre une ball chromatique','Sell a shiny ball'],s=>s.st.shiny>=1],[['Chasseur de pièces','Coin hunter'],['Attraper 10 pièces bonus','Catch 10 bonus coins'],s=>s.st.bonus>=10],
 [['Millionnaire','Millionaire'],['Gagner 1 million de ₽','Earn ₽1 million'],s=>s.st.total>=1e6],[['Milliardaire','Billionaire'],['Gagner 1 milliard de ₽','Earn ₽1 billion'],s=>s.st.total>=1e9],[['Oups','Oops'],['Rater 5 mélanges','Fail 5 mixes'],s=>s.st.fail>=5],
 [['Équipe au complet','Full team'],['Embaucher les 8 Pokémon','Hire all 8 Pokémon'],s=>Object.keys(TEAM).every(k=>s.team[k])],
-[['Coup de chance','Lucky find'],['Récolter un noigrume légendaire','Harvest a legendary Apricorn'],s=>s.st.leg>=1],[['Rien ne se perd','Waste not'],['Faire 5 composts','Make 5 composts'],s=>s.st.comp>=5],[['Cueilleur','Forager'],['Ramasser 100 baies','Pick 100 berries'],s=>s.st.berry>=100],[['Verger royal','Royal orchard'],['Avoir 10 arbres au niveau 3','Own 10 level 3 trees'],s=>s.plots.filter(p=>p.lv>=3).length>=10],
+[['Coup de chance','Lucky find'],['Récolter un noigrume légendaire','Harvest a legendary Apricorn'],s=>s.st.leg>=1],[['Rien ne se perd','Waste not'],['Faire 5 composts','Make 5 composts'],s=>s.st.comp>=5],[['Cueilleur','Forager'],['Ramasser 100 baies','Pick 100 berries'],s=>s.st.berry>=100],[['Verger royal','Royal orchard'],['Avoir 10 grands arbres','Own 10 big trees'],s=>s.plots.filter(p=>stage(p)>=2).length>=10],
 [['Botaniste','Botanist'],['Réussir les 4 greffes','Complete all 4 grafts'],s=>CK.every(c=>s.unl[c])]];
 const STAR_AT=2.5e8;
 
@@ -115,7 +119,7 @@ const STAR_AT=2.5e8;
 const DX=[1,0,-1,0],DY=[0,1,0,-1],ky=(x,y)=>x+','+y;
 let S,items=[],occ={},fx=[],sel=null,frenzy=0,incAcc=0,costAcc=0,rateT=0;
 const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
-function startTiles(){const t={'1,2':{t:'press',d:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
+function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
  st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:0,en:undefined,tut:undefined},...o}}
@@ -123,7 +127,9 @@ const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
 const cnt=k=>Object.values(S.tiles).filter(t=>t.t===k).length;
 const nk=()=>BK.filter(k=>S.known[k]).length;
-const slots=()=>2+S.up.cuve;
+const slots=p=>2+((p&&p.v)||0),maxSlots=()=>Math.max(2,...presses().map(slots));
+const vatCost=p=>(p.v||0)>=4?Infinity:VAT.c[(p.v||0)+1];
+const pressCost=v=>machCost('press')+VAT.c.slice(1,v+1).reduce((a,b)=>a+b,0);
 const grid=()=>GRID[S.up.usine];
 const upCost=k=>{const u=UPS[k],l=S.up[k];return l>=u.max?Infinity:u.l?u.l[l]:Math.round(u.c*u.k**l)};
 const teamCost=k=>S.team[k]>=TEAM[k].max?Infinity:Math.round(TEAM[k].c*TEAM[k].k**S.team[k]);
@@ -139,10 +145,11 @@ const satF=b=>{const s=S.sat[b]||0;return 1-.5*s/(s+150*1.4**S.up.pub)};
 const enh=t=>{const m=MACH[t.t];return m.e+m.s*(t.lv||0)};
 const chromaP=t=>.03+.01*(t.lv||0);
 const on=k=>S.bo[k]>0;
-const growT=(c,p)=>COL[c].g/(1+.15*S.team.p1)/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(p&&p.lv&&p.br==='V'?TREE.V.e[p.lv-1]:1);
-const treeCost=p=>(p.lv||0)>=3?Infinity:Math.round(TREE.c[p.lv||0]*1.12**S.plots.filter(q=>(q.lv||0)>(p.lv||0)).length);
-const yieldOf=p=>3+S.up.engrais+(p.lv&&p.br==='Q'?TREE.Q.e[p.lv-1]:0);
-const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*(p.lv||0))*(on('LUMBERRY')?3:1);
+const growT=(c,p)=>COL[c].g/(1+.15*S.team.p1)/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
+const treeLv=p=>(p.vs||0)+(p.qt||0),stage=p=>treeLv(p)>=TREE.at[2]?2:treeLv(p)>=TREE.at[1]?1:0;
+const treeCost=(p,k)=>(p[k]||0)>=TREE[k].max?Infinity:Math.round(TREE[k].c*TREE[k].k**(p[k]||0));
+const yieldOf=p=>Math.floor((3+S.up.engrais+(p.qt||0))*TREE.bonus[stage(p)]);
+const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*stage(p))*(on('LUMBERRY')?3:1);
 const bSell=k=>Math.round(Math.max(BERRY[k].v,S.rate*BERRY[k].r));
 // un légendaire remplace n'importe quelle couleur : on garde la ball la plus chère possible
 function matchMix(m){const l=m.filter(c=>c==='L').length;if(!l)return BYMIX[mk(m)];let best;
@@ -152,10 +159,14 @@ const earn=v=>{S.money+=v;S.run+=v;S.st.total+=v};
 const T=(x,y)=>S.tiles[ky(x,y)];
 
 /* ===== SIMULATION ===== */
-function accept(x,y,dir){const t=T(x,y);if(!t||t.t==='press')return false;if(t.t==='sell')return true;
+// passage à tour de rôle : une case servie par plusieurs lignes alterne entre celles qui attendent
+let simT=0,LANE={};
+function accept(x,y,dir){const t0=T(x,y);if(!t0||t0.t==='press')return false;if(t0.t==='sell')return true;const k=ky(x,y),q=LANE[k]||(LANE[k]={w:[-9,-9,-9,-9],s:[0,0,0,0]});if(!canEnter(x,y,dir))return occ[k]&&(q.w[dir]=simT),false;
+ if(q.w.some((w,d)=>d!==dir&&simT-w<.15&&q.s[d]<q.s[dir])){q.w[dir]=simT;return false}return true}
+function canEnter(x,y,dir){const t=T(x,y);if(!t||t.t==='press')return false;if(t.t==='sell')return true;
  if(occ[ky(x,y)])return false;if(t.t==='split'||t.t==='cross')return true;return (t.d+2)%4!==dir}
 function enter(it,x,y,dir){const t=T(x,y);if(t.t==='sell'){sell(it,t,x,y);return false}
- it.x=x;it.y=y;it.f=dir;it.o=t.t==='cross'?dir:t.t==='split'?dir:t.d;it.t=0;it.ap=0;occ[ky(x,y)]=it;return true}
+ const q=LANE[ky(x,y)];if(q){q.s[dir]=simT;q.w[dir]=-9}it.x=x;it.y=y;it.f=dir;it.o=t.t==='cross'?dir:t.t==='split'?dir:t.d;it.t=0;it.ap=0;occ[ky(x,y)]=it;return true}
 function sell(it,t,x,y){const b=BALLS[it.b];let v=b.v*it.m*globalMult()*(1+.1*(t.lv||0))*satF(it.b)*(it.sh?10:1)*(on('SITRUSBERRY')?1.25:1)*(frenzy>0?5:1);
  v=Math.max(1,Math.round(v));earn(v);incAcc+=v;S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;
  UI.sale(x,y,v,it);
@@ -172,11 +183,11 @@ function autoFill(p){if(p.mix.length||!p.r)return false;const n={};for(const c o
  for(const c in n)if(S.stock[c]<n[c]){if(S.auto[c]&&S.up.contrat){const q=Math.max(10,n[c]),k=q*COL[c].p;if(pay(k)){S.stock[c]+=q;costAcc+=k}else return false}else return false}
  for(const c in n)S.stock[c]-=n[c];p.mix=[...BALLS[p.r].m];return true}
 function harvest(pl){const n=yieldOf(pl)+Math.floor(S.team.p7/4)+(Math.random()<(S.team.p7%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
- for(let i=0;i<n;i++){const z=Math.random();if(z<legP(pl))r.l++;else if(z<legP(pl)+rotP())r.x++;else r.q++}
+ for(let i=0;i<n;i++)Math.random()<rotP()?r.x++:r.q++;if(Math.random()<legP(pl)){r.l=1;if(r.q)r.q--}
  S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
 function pick(pl){const b=pl.b||[];for(const k of b){S.by[k]++;S.st.berry++}pl.b=[];return b}
 function rndBerry(){let z=Math.random()*YK.reduce((s,k)=>s+BERRY[k].w,0);return YK.find(k=>(z-=BERRY[k].w)<0)||YK[0]}
-function step(dt){
+function step(dt){simT+=dt;
  if(frenzy>0)frenzy-=dt;
  for(const k in S.tiles){const p=S.tiles[k];if(p.t!=='press')continue;const[x,y]=k.split(',').map(Number);
   if(p.out){const nx=x+DX[p.d],ny=y+DY[p.d];if(accept(nx,ny,p.d)){const it={b:p.out.b,m:p.out.g||1,sh:0,done:{}};if(enter(it,nx,ny,p.d))items.push(it);if(--p.out.n<=0)p.out=0}}
@@ -192,7 +203,7 @@ function step(dt){
  if(dead)items=items.filter(i=>!i.dead);
  for(const k in S.bo)if((S.bo[k]-=dt)<=0)delete S.bo[k];
  for(const pl of S.plots){if(pl.t<1)pl.t=Math.min(1,pl.t+dt/growT(pl.c,pl));
-  if((pl.b||(pl.b=[])).length<3){pl.bt=(pl.bt===undefined?Math.random()*.5:pl.bt)+dt*(1+.25*(pl.lv||0))/BERRY_T;if(pl.bt>=1){pl.bt=0;pl.b.push(rndBerry())}}}
+  if((pl.b||(pl.b=[])).length<3){pl.bt=(pl.bt===undefined?Math.random()*.5:pl.bt)+dt*(1+.4*stage(pl))/BERRY_T;if(pl.bt>=1){pl.bt=0;pl.b.push(rndBerry())}}}
  if(S.team.p43){S.ht+=dt*S.team.p43/5;while(S.ht>=1){const r=S.plots.find(p=>p.t>=1);if(!r){S.ht=1;break}harvest(r);S.ht-=1}}
  const dk=Math.exp(-dt/86);for(const b in S.sat)S.sat[b]*=dk;
  rateT+=dt;if(rateT>=2){const r=(incAcc-costAcc)/rateT;S.rate+=(r-S.rate)*.12;incAcc=costAcc=0;rateT=0;
@@ -201,20 +212,21 @@ function step(dt){
 }
 /* ===== ACTIONS ===== */
 const A={
- add(p,c){if(p.out&&p.mix.length)return;if(p.prog>0||p.mix.length>=slots()||S.stock[c]<1)return;S.stock[c]--;p.mix.push(c);S.st.added++;return true},
+ add(p,c){if(p.out&&p.mix.length)return;if(p.prog>0||p.mix.length>=slots(p)||S.stock[c]<1)return;S.stock[c]--;p.mix.push(c);S.st.added++;return true},
  takeOut(p,i){if(p.prog>0||!p.mix[i])return;S.stock[p.mix[i]]++;p.mix.splice(i,1)},
  empty(p){for(const c of p.mix)S.stock[c]++;p.mix=[];p.prog=0},
  click(p){if(p.out||!p.mix.length)return false;p.prog+=(1+S.up.gants)*(on('LEPPABERRY')?3:1);S.st.clicks++;if(p.prog>=need(p))finish(p);return true},
  buy(c,q){if(pay(COL[c].p*q)){S.stock[c]+=q;return true}},
- place(k,x,y,d){const[w,h]=grid();if(x<0||y<0||x>=w||y>=h)return false;const o=T(x,y);
+ place(k,x,y,d,v=0){const[w,h]=grid();if(x<0||y<0||x>=w||y>=h)return false;const o=T(x,y);
   if(o){if(o.t===k){o.d=d;return true}if(!(o.t==='belt'&&k!=='belt'))return false;d=MACH[k].e?o.d:d}
-  const c=machCost(k);if(!pay(c)){UI.toast(L('Pas assez de Pokédollars.','Not enough Pokédollars.'),null,'bad');return false}
+  const c=k==='press'?pressCost(v):machCost(k);if(!pay(c)){UI.toast(L('Pas assez de Pokédollars.','Not enough Pokédollars.'),null,'bad');return false}
   if(o)S.money+=MACH.belt.c;
-  S.tiles[ky(x,y)]=k==='press'?{t:k,d,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:c}:{t:k,d,lv:0,sp:c};return true},
+  S.tiles[ky(x,y)]=k==='press'?{t:k,d,v,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:c}:{t:k,d,lv:0,sp:c};return true},
  remove(x,y){const t=T(x,y);if(!t)return;if(t.t==='press'){if(presses().length<2){UI.toast(L('Garde au moins une presse.','Keep at least one press.'),null,'bad');return}A.empty(t)}
   S.money+=t.sp===undefined?(MACH[t.t].c):t.sp;delete S.tiles[ky(x,y)];const i=occ[ky(x,y)];if(i){i.dead=1;delete occ[ky(x,y)];items=items.filter(z=>!z.dead)}return true},
  move(a,b){if(!S.tiles[a]||(S.tiles[b]&&S.tiles[b].t!=='belt')||a===b)return;const old=S.tiles[b];S.tiles[b]=S.tiles[a];delete S.tiles[a];if(old)S.money+=5;return true},
- tree(p,br){const c=treeCost(p);if(c===Infinity||!pay(c))return false;if(!p.lv)p.br=br;p.lv=(p.lv||0)+1;return true},
+ tree(p,k){const c=treeCost(p,k);if(c===Infinity||!pay(c))return false;p[k]=(p[k]||0)+1;return true},
+ vat(p){const c=vatCost(p);if(c===Infinity||!pay(c))return false;p.v=(p.v||0)+1;p.sp=(p.sp||0)+c;return true},
  useBerry(k){if(!S.by[k]||(S.bo[k]||0)>BOMAX-BERRY[k].s)return false;S.by[k]--;S.bo[k]=(S.bo[k]||0)+BERRY[k].s;S.st.bused++;return true},
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
@@ -224,7 +236,10 @@ const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
 function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function hydrate(o){const f=fresh();for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};return{...f,...o}}
+function hydrate(o){const f=fresh();for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
+ for(const k in o.tiles){const t=o.tiles[k];if(t.t==='press'&&t.v===undefined)t.v=Math.min(4,o.up.cuve)}delete o.up.cuve; // avant V00.06 : cuve commune à toutes les presses
+ for(const p of o.plots||[])if(p.lv!==undefined){if(p.lv&&p.vs===undefined)[p.vs,p.qt]=(p.br==='V'?[[8,2],[14,4],[18,8]]:[[3,7],[6,11],[12,14]])[p.lv-1];delete p.lv;delete p.br} // anciens niveaux d'arbre
+ return{...f,...o}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=o&&o.tiles?hydrate(o):fresh();items=[];occ={};sel=Object.keys(S.tiles).find(k=>S.tiles[k].t==='press');return !!o}
 function offline(){const dt=Math.min(8*3600,(Date.now()-S.last)/1000);S.last=Date.now();if(dt<60)return 0;for(const p of S.plots)p.t=Math.min(1,p.t+dt/growT(p.c,p));
  const auto=presses().some(p=>p.motor&&p.load);const g=auto?Math.max(0,Math.round(S.rate*dt*.5)):0;if(g)earn(g);return{g,dt}}

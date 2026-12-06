@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.05.00
+POKEBALL CLICKERS V00.06.00
 ===========================
 
 PLAY
@@ -23,10 +23,12 @@ HOW TO PLAY
 6. Discover all 34 recipes, then open a franchise.
 
 MECHANICS
-- Vat: 2 Apricorns at first, 6 at most. A bad mix is worth 1 ₽.
+- Presses: Basic 2 Apricorns, Advanced 3, Pro 4, Expert 5, Master 6. Place as many as you like,
+  each with its own recipe, all running at once. A bad mix is worth 1 ₽.
 - Rotten: 8% per harvested Apricorn. 10 rotten = compost, trees +50% for 60 s.
-- Legendary: 0.4%, +0.2% per tree level. Replaces any colour, ball sells for x3.
-- Trees, 3 levels: speed x1.4 / x2 / x3, or yield +2 / +4 / +7.
+- Legendary: 1% per harvest, +0.5% per tree size. Replaces any colour, ball sells for x3.
+- Trees: Speed (20 levels, +12% each) and Yield (15 levels, +1 Apricorn each).
+  Total 10: medium tree, harvest x1.5. Total 25: big tree, harvest x2.
 - Grafts: purple, navy, lime and golden, for money and Apricorns.
 - Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3,
   Sitrus sales +25%, Lum no rot and legendary x3.
