@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.07.00
+POKEBALL CLICKERS V00.08.00
 ===========================
 
 PLAY
@@ -20,7 +20,7 @@ HOW TO PLAY
 3. Grow your own Apricorns in the Fields.
 4. Automate: loader arm, motor, auto-buy, Pokémon.
 5. Place machines on the belt to sell at higher prices.
-6. Discover all 34 recipes, then open a franchise.
+6. Discover all 43 recipes, then open a franchise.
 
 MECHANICS
 - Presses: Basic 2 Apricorns, Advanced 3, Pro 4, Expert 5, Master 6. Place as many as you like,

@@ -19,7 +19,6 @@ if not defined ITEMS (
   echo    Dossier Items introuvable, rien n'est copie.
   goto fin
 )
-if exist "%ITEMS%\ball\" xcopy "%ITEMS%\ball\*.png" "%JEU%\a_integrer\ball\" /I /Y /Q
 if exist "%ITEMS%\noigrume\" xcopy "%ITEMS%\noigrume\*.png" "%JEU%\a_integrer\noigrume\" /I /Y /Q
 if exist "%ITEMS%\*BERRY*.png" xcopy "%ITEMS%\*BERRY*.png" "%JEU%\a_integrer\baies\" /I /Y /Q
 

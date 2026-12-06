@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.07.00', KEY='pokeball-clickers';
+const VERSION='V00.08.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -34,16 +34,18 @@ const BERRY={ // w : fréquence, s : durée du boost, v : prix de base, r : seco
 const YK=Object.keys(BERRY),BERRY_T=150,BOMAX=600;
 const mk=a=>[...a].sort().join('');
 const BALLS={}, BYMIX={};
-[['POKEBALL','Poké Ball','Poké Ball','RW'],['PREMIERBALL','Honor Ball','Premier Ball','WW'],['GREATBALL','Super Ball','Great Ball','BR'],['DIVEBALL','Scuba Ball','Dive Ball','BB'],
-['FASTBALL','Speed Ball','Fast Ball','WY'],['QUICKBALL','Rapide Ball','Quick Ball','BY'],['ULTRABALL','Hyper Ball','Ultra Ball','NY'],['HEAVYBALL','Masse Ball','Heavy Ball','NN'],
-['SPORTBALL','Compét’Ball','Sport Ball','RYW'],['REPEATBALL','Bis Ball','Repeat Ball','RYY'],['LUREBALL','Appât Ball','Lure Ball','BBR'],['TIMERBALL','Chrono Ball','Timer Ball','NRW'],
-['LEVELBALL','Niveau Ball','Level Ball','RYN'],['MOONBALL','Lune Ball','Moon Ball','BNY'],['NETBALL','Filet Ball','Net Ball','BBG'],['DUSKBALL','Sombre Ball','Dusk Ball','GNN'],
-['FRIENDBALL','Copain Ball','Friend Ball','GGR'],['NESTBALL','Faiblo Ball','Nest Ball','GGY'],['LUXURYBALL','Luxe Ball','Luxury Ball','NNRY'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
-['LOVEBALL','Love Ball','Love Ball','PPRW'],['HEALBALL','Soin Ball','Heal Ball','PPWB'],['CHERISHBALL','Mémoire Ball','Cherish Ball','RRRNP'],['BEASTBALL','Ultra Ball','Beast Ball','BBYYP'],
-['DREAMBALL','Rêve Ball','Dream Ball','PPPBN'],['MASTERBALL','Master Ball','Master Ball','PPPBNW'],
-['PARKBALL','Parc Ball','Park Ball','VVYG'],['LEADENBALL','Mégamasse Ball','Leaden Ball','VVNN'],['FEATHERBALL','Plume Ball','Feather Ball','MMWW'],['WINGBALL','Envol Ball','Wing Ball','MMBVW'],
-['JETBALL','Propulse Ball','Jet Ball','MMMVR'],['STRANGEBALL','Étrange Ball','Strange Ball','EEVPG'],['GIGATONBALL','Gigamasse Ball','Gigaton Ball','EEEMNN'],['ORIGINBALL','Origine Ball','Origin Ball','DDDEMV']].forEach(([k,n,e,m])=>{
- const c=[...m].reduce((s,x)=>s+COL[x].p,0), v=Math.round(c*(2.6+.6*m.length)*(k==='MASTERBALL'||k==='ORIGINBALL'?2:1));
+[['POKEBALL','Poké Ball','Poké Ball','RW'],['PUREBALL','Pure Ball','Pure Ball','WW'],['GREATBALL','Super Ball','Great Ball','BR'],['DIVEBALL','Scuba Ball','Dive Ball','BB'],
+['HONEYBALL','Miel Ball','Honey Ball','WY'],['FASTBALL','Speed Ball','Fast Ball','RY'],['QUICKBALL','Rapide Ball','Quick Ball','BY'],['ROCKETBALL','Rocket Ball','Rocket Ball','NR'],
+['ULTRABALL','Hyper Ball','Ultra Ball','NY'],['FROSTBALL','Givre Ball','Frost Ball','BBW'],['LUREBALL','Appât Ball','Lure Ball','BBR'],['SCORCHBALL','Brasier Ball','Scorch Ball','RRY'],
+['STARBALL','Étoile Ball','Star Ball','BBY'],['REPEATBALL','Bis Ball','Repeat Ball','RYY'],['TIMERBALL','Chrono Ball','Timer Ball','NRW'],['LEVELBALL','Niveau Ball','Level Ball','RYN'],
+['MOONBALL','Lune Ball','Moon Ball','BNY'],['NETBALL','Filet Ball','Net Ball','BBG'],['TRADEBALL','Échange Ball','Trade Ball','GNW'],['DUSKBALL','Sombre Ball','Dusk Ball','GNN'],
+['FRIENDBALL','Copain Ball','Friend Ball','GGR'],['NESTBALL','Faiblo Ball','Nest Ball','GGY'],['STATUSBALL','Statut Ball','Status Ball','NNYB'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
+['DUOBALL','Duo Ball','Duo Ball','PRBB'],['LOVEBALL','Love Ball','Love Ball','PPRW'],['HEALBALL','Soin Ball','Heal Ball','PPWB'],['GENDERBALL','Genre Ball','Gender Ball','PPBB'],
+['ABILITYBALL','Talent Ball','Ability Ball','VVBW'],['VIRUSBALL','Virus Ball','Virus Ball','VVPP'],['GLITCHBALL','Bug Ball','Glitch Ball','VVVP'],['MISTBALL','Brume Ball','Mist Ball','MVVW'],
+['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['CHERISHBALL','Mémoire Ball','Cherish Ball','RRRNP'],['STATEBALL','Prisme Ball','Prism Ball','VRBYN'],['DREAMBALL','Rêve Ball','Dream Ball','PPPBY'],
+['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DDWWN'],
+['MASTERBALL','Master Ball','Master Ball','PPPBNW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],['GSBALL','GS Ball','GS Ball','DDDDWN']].forEach(([k,n,e,m])=>{
+ const c=[...m].reduce((s,x)=>s+COL[x].p,0), v=Math.round(c*(2.6+.6*m.length)*(k==='MASTERBALL'||k==='GSBALL'?2:1));
  BALLS[k]={k,n:[n,e],m,c,v}; BYMIX[mk(m)]=k;});
 BALLS.FAIL={k:'FAIL',n:['Ball ratée','Failed ball'],m:'',c:0,v:1};
 const BK=Object.keys(BALLS).filter(k=>k!=='FAIL');
@@ -236,7 +238,11 @@ const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
 function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function hydrate(o){const f=fresh();for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
+function hydrate(o){const f=fresh();
+ // balls retirées du jeu ou recettes changées (V00.08) : on rend les noigrumes et on oublie la recette
+ for(const t of Object.values(o.tiles||{}))if(t.t==='press'){if(t.out&&!BALLS[t.out.b])t.out=0;const r=t.r;if(r&&!BALLS[r])t.r=null;if(r&&t.mix&&t.mix.length&&(!t.r||mk(t.mix)!==mk(BALLS[r].m))){for(const c of t.mix)if(o.stock)o.stock[c]=(o.stock[c]||0)+1;t.mix=[];t.prog=0}}
+ for(const k of['known','sat'])for(const b in o[k]||{})if(!BALLS[b])delete o[k][b];if(o.orders)o.orders=o.orders.filter(q=>BALLS[q.b]);
+for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
  for(const k in o.tiles){const t=o.tiles[k];if(t.t==='press'&&t.v===undefined)t.v=Math.min(4,o.up.cuve)}delete o.up.cuve; // avant V00.06 : cuve commune à toutes les presses
  for(const p of o.plots||[])if(p.lv!==undefined){if(p.lv&&p.vs===undefined)[p.vs,p.qt]=(p.br==='V'?[[8,2],[14,4],[18,8]]:[[3,7],[6,11],[12,14]])[p.lv-1];delete p.lv;delete p.br} // anciens niveaux d'arbre
  if(!o.tv){for(const p of o.plots||[]){const n=(p.vs||0)+(p.qt||0);if(n>=10)p.sz=n>=25?2:1}o.tv=1} // avant V00.07 : taille selon le total, on garde la taille acquise

@@ -7,59 +7,68 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Ball | Nom anglais | Noigrumes | Prix |
 |---|---|---|---|
 | Poké Ball | Poké Ball | 1 rouge + 1 blanc | 15 ₽ |
-| Honor Ball | Premier Ball | 2 blanc | 15 ₽ |
+| Pure Ball | Pure Ball | 2 blancs | 15 ₽ |
 | Super Ball | Great Ball | 1 bleu + 1 rouge | 30 ₽ |
-| Scuba Ball | Dive Ball | 2 bleu | 46 ₽ |
-| Speed Ball | Fast Ball | 1 blanc + 1 jaune | 61 ₽ |
+| Scuba Ball | Dive Ball | 2 bleus | 46 ₽ |
+| Miel Ball | Honey Ball | 1 blanc + 1 jaune | 61 ₽ |
+| Speed Ball | Fast Ball | 1 rouge + 1 jaune | 61 ₽ |
 | Rapide Ball | Quick Ball | 1 bleu + 1 jaune | 76 ₽ |
+| Rocket Ball | Rocket Ball | 1 noir + 1 rouge | 129 ₽ |
 | Hyper Ball | Ultra Ball | 1 noir + 1 jaune | 175 ₽ |
-| Masse Ball | Heavy Ball | 2 noir | 243 ₽ |
 
 ## Presse avancée (3 noigrumes)
 
 | Ball | Nom anglais | Noigrumes | Prix |
 |---|---|---|---|
-| Appât Ball | Lure Ball | 2 bleu + 1 rouge | 62 ₽ |
-| Compét’Ball | Sport Ball | 1 rouge + 1 jaune + 1 blanc | 79 ₽ |
-| Bis Ball | Repeat Ball | 1 rouge + 2 jaune | 132 ₽ |
+| Givre Ball | Frost Ball | 2 bleus + 1 blanc | 62 ₽ |
+| Appât Ball | Lure Ball | 2 bleus + 1 rouge | 62 ₽ |
+| Brasier Ball | Scorch Ball | 2 rouges + 1 jaune | 79 ₽ |
+| Étoile Ball | Star Ball | 2 bleus + 1 jaune | 114 ₽ |
+| Bis Ball | Repeat Ball | 1 rouge + 2 jaunes | 132 ₽ |
 | Chrono Ball | Timer Ball | 1 noir + 1 rouge + 1 blanc | 158 ₽ |
 | Niveau Ball | Level Ball | 1 rouge + 1 jaune + 1 noir | 211 ₽ |
 | Lune Ball | Moon Ball | 1 bleu + 1 noir + 1 jaune | 229 ₽ |
-| Filet Ball | Net Ball | 2 bleu + 1 vert | 383 ₽ |
-| Sombre Ball | Dusk Ball | 1 vert + 2 noir | 612 ₽ |
-| Copain Ball | Friend Ball | 2 vert + 1 rouge | 669 ₽ |
-| Faiblo Ball | Nest Ball | 2 vert + 1 jaune | 722 ₽ |
+| Filet Ball | Net Ball | 2 bleus + 1 vert | 383 ₽ |
+| Échange Ball | Trade Ball | 1 vert + 1 noir + 1 blanc | 480 ₽ |
+| Sombre Ball | Dusk Ball | 1 vert + 2 noirs | 612 ₽ |
+| Copain Ball | Friend Ball | 2 verts + 1 rouge | 669 ₽ |
+| Faiblo Ball | Nest Ball | 2 verts + 1 jaune | 722 ₽ |
 
 ## Presse pro (4 noigrumes)
 
 | Ball | Nom anglais | Noigrumes | Prix |
 |---|---|---|---|
-| Luxe Ball | Luxury Ball | 2 noir + 1 rouge + 1 jaune | 400 ₽ |
-| Safari Ball | Safari Ball | 2 vert + 1 noir + 1 jaune | 980 ₽ |
-| Love Ball | Love Ball | 2 rose + 1 rouge + 1 blanc | 1 820 ₽ |
-| Soin Ball | Heal Ball | 2 rose + 1 blanc + 1 bleu | 1 840 ₽ |
-| Mégamasse Ball | Leaden Ball | 2 violet + 2 noir | 4 620 ₽ |
-| Parc Ball | Park Ball | 2 violet + 1 jaune + 1 vert | 4 745 ₽ |
-| Plume Ball | Feather Ball | 2 marine + 2 blanc | 10 020 ₽ |
+| Statut Ball | Status Ball | 2 noirs + 1 jaune + 1 bleu | 420 ₽ |
+| Duo Ball | Duo Ball | 1 rose + 1 rouge + 2 bleus | 970 ₽ |
+| Safari Ball | Safari Ball | 2 verts + 1 noir + 1 jaune | 980 ₽ |
+| Love Ball | Love Ball | 2 roses + 1 rouge + 1 blanc | 1 820 ₽ |
+| Soin Ball | Heal Ball | 2 roses + 1 blanc + 1 bleu | 1 840 ₽ |
+| Genre Ball | Gender Ball | 2 roses + 2 bleus | 1 860 ₽ |
+| Talent Ball | Ability Ball | 2 violets + 1 bleu + 1 blanc | 4 340 ₽ |
+| Virus Ball | Virus Ball | 2 violets + 2 roses | 6 100 ₽ |
+| Bug Ball | Glitch Ball | 3 violets + 1 rose | 7 350 ₽ |
+| Brume Ball | Mist Ball | 1 marine + 2 violets + 1 blanc | 9 310 ₽ |
+| Toxik Ball | Toxic Ball | 1 citron + 2 violets + 1 vert | 16 675 ₽ |
 
 ## Presse experte (5 noigrumes)
 
 | Ball | Nom anglais | Noigrumes | Prix |
 |---|---|---|---|
-| Mémoire Ball | Cherish Ball | 3 rouge + 1 noir + 1 rose | 1 221 ₽ |
-| Ultra Ball | Beast Ball | 2 bleu + 2 jaune + 1 rose | 1 232 ₽ |
-| Rêve Ball | Dream Ball | 3 rose + 1 bleu + 1 noir | 3 237 ₽ |
-| Envol Ball | Wing Ball | 2 marine + 1 bleu + 1 violet + 1 blanc | 13 653 ₽ |
-| Propulse Ball | Jet Ball | 3 marine + 1 violet + 1 rouge | 19 219 ₽ |
-| Étrange Ball | Strange Ball | 2 citron + 1 violet + 1 rose + 1 vert | 30 716 ₽ |
+| Mémoire Ball | Cherish Ball | 3 rouges + 1 noir + 1 rose | 1 221 ₽ |
+| Prisme Ball | Prism Ball | 1 violet + 1 rouge + 1 bleu + 1 jaune + 1 noir | 2 710 ₽ |
+| Rêve Ball | Dream Ball | 3 roses + 1 bleu + 1 jaune | 3 136 ₽ |
+| Cosmos Ball | Cosmic Ball | 2 marine + 1 violet + 2 jaunes | 13 765 ₽ |
+| Bonbon Ball | Candy Ball | 3 marine + 1 bleu + 1 blanc | 16 845 ₽ |
+| Étincelle Ball | Spark Ball | 2 citron + 1 jaune + 1 vert + 1 rouge | 27 390 ₽ |
+| Grelot Ball | Bell Ball | 2 dorés + 2 blancs + 1 noir | 67 402 ₽ |
 
 ## Presse de maître (6 noigrumes)
 
 | Ball | Nom anglais | Noigrumes | Prix |
 |---|---|---|---|
-| Master Ball | Master Ball | 3 rose + 1 bleu + 1 noir + 1 blanc | 7 192 ₽ |
-| Gigamasse Ball | Gigaton Ball | 3 citron + 1 marine + 2 noir | 51 237 ₽ |
-| Origine Ball | Origin Ball | 3 doré + 1 citron + 1 marine + 1 violet | 270 692 ₽ |
+| Master Ball | Master Ball | 3 roses + 1 bleu + 1 noir + 1 blanc | 7 192 ₽ |
+| Parfaite Ball | Perfect Ball | 2 dorés + 1 citron + 1 jaune + 2 blancs | 89 392 ₽ |
+| GS Ball | GS Ball | 4 dorés + 1 blanc + 1 noir | 298 022 ₽ |
 
 ## Noigrumes
 

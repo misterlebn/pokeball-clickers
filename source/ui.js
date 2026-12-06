@@ -84,7 +84,7 @@ function settings(){open(`<h2>${L('Réglages','Settings')}</h2><label>${L('Langu
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))),un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
 /* ----- sprites ----- */
 const norm=s=>s.replace(/\.[a-z]+$/i,'').normalize('NFD').replace(/[^a-z0-9]/gi,'').toUpperCase();
-const NAMES={};BK.forEach(k=>NAMES[k]='b_'+k);BK.forEach(k=>{NAMES[k]='b_'+k;if(k!=='BEASTBALL')NAMES[norm(BALLS[k].n[0]+'.x')]=NAMES[norm(BALLS[k].n[0]+'.x')]||'b_'+k});CK.forEach(c=>COL[c].f.forEach(f=>NAMES[f]='n_'+c));const SPX={L:['LEGENDARYAPRICORN','LEGENDAIRE','NOIGRUMELEGENDAIRE','RAINBOWAPRICORN'],X:['ROTTENAPRICORN','POURRI','POURRIE','NOIGRUMEPOURRI']};for(const c in SPX)SPX[c].forEach(f=>NAMES[f]='n_'+c);YK.forEach(k=>NAMES[k]='y_'+k);
+const NAMES={};BK.forEach(k=>NAMES[k]='b_'+k);BK.forEach(k=>{NAMES[k]='b_'+k;NAMES[norm(BALLS[k].n[0]+'.x')]=NAMES[norm(BALLS[k].n[0]+'.x')]||'b_'+k});CK.forEach(c=>COL[c].f.forEach(f=>NAMES[f]='n_'+c));const SPX={L:['LEGENDARYAPRICORN','LEGENDAIRE','NOIGRUMELEGENDAIRE','RAINBOWAPRICORN'],X:['ROTTENAPRICORN','POURRI','POURRIE','NOIGRUMEPOURRI']};for(const c in SPX)SPX[c].forEach(f=>NAMES[f]='n_'+c);YK.forEach(k=>NAMES[k]='y_'+k);
 // chaque image du jeu peut être remplacée par un fichier du dossier sprites
 const DIRS={bronze:'pieces/COIN_BRONZE',silver:'pieces/COIN_SILVER',gold:'pieces/COIN_GOLD',grass:'champs/herbe',dirt:'champs/terre',pine:'champs/sapin',flowers:'champs/fleurs',prof:'pokemon/PROFESSOR'};
 function filesOf(k){const c=k.slice(2),P=a=>a.map(x=>'sprites/'+x+'.png');if(DIRS[k])return P([DIRS[k]]);if(k.startsWith('b_'))return P(['ball/'+c]);if(k.startsWith('n_'))return P((COL[c]?COL[c].f.slice(0,2):SPX[c].slice(0,1)).map(x=>'noigrume/'+x));
