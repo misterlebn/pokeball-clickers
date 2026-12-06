@@ -1,9 +1,15 @@
-POKEBALL CLICKERS V00.04.01
+POKEBALL CLICKERS V00.05.00
 ===========================
 
 PLAY
 Double-click index.html. Use the EN / FR button at the top to change language.
 The game saves itself in your browser. Settings > Export gives you a save code.
+
+GOOGLE ACCOUNT AND DISCORD
+Account button at the top: Google sign-in and an online save every minute, shared by all your
+devices. Sign-in works in the online version of the game, not when opening index.html from a folder.
+If two devices played at once, the game asks which save to keep.
+Discord Mister BN's Games: https://discord.gg/V9TYeA4MC
 
 REPLACE A SPRITE
 Replace any file in the sprites folder, keeping the exact same name, then reload the page.

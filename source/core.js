@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.04.01', KEY='pokeball-clickers';
+const VERSION='V00.05.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:9,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -219,7 +219,7 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set});items=[];occ={};sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,gift:k.gift});items=[];occ={};sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;

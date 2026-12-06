@@ -123,6 +123,8 @@ dialog::backdrop{background:#17100cdd}
 .inv{display:flex;flex-wrap:wrap;gap:2px;max-height:220px;overflow:auto;margin-bottom:6px}.inv img{width:40px;height:40px;object-fit:contain;background:var(--paper2)}.inv img.ok{box-shadow:inset 0 0 0 2px #6fae4e}
 .sprmap{display:grid;grid-template-columns:40px 1fr 180px;gap:6px;align-items:center;margin:5px 0}.sprmap img{width:40px;height:40px}.sprmap span{overflow-wrap:anywhere}
 #mnav{display:none}
+a.lk{display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+.two>div{background:var(--paper2);padding:10px}.two .bt{width:100%}
 /* tutoriel et guide */
 #tut{position:fixed;left:0;top:0;z-index:21;width:min(430px,calc(100vw - 16px));border:16px solid transparent;border-image:var(--u_book) 5 fill/15px;image-rendering:pixelated;display:flex;gap:12px;align-items:flex-end}
 #tut[hidden],#thole[hidden]{display:none}
@@ -138,7 +140,7 @@ details{border-bottom:2px dotted var(--line)}summary{cursor:pointer;font-weight:
 body.shop #app{grid-template-rows:auto 1fr auto;grid-template-areas:"top" "right" "nav"}
 body.shop #right{display:flex;padding-top:6px}body.shop #mid,body.shop #left{display:none}
 #mnav{grid-area:nav;display:flex}#mnav button{--sk:var(--u_dark);flex:1;color:#f0d9b3;min-height:50px;font-weight:700}#mnav button.on{--sk:var(--u_gold);color:var(--ink)}
-#tut .pf{height:88px}#tut p{font-size:14.5px}#top{gap:6px;padding:4px 6px}#topb{gap:2px}#topb .bt{font-size:13px;padding:0 0 3px;border-width:7px}#logo span{display:none}#cash{margin-left:0;margin-right:auto;flex-wrap:wrap;gap:0 10px}#money{font-size:22px}
+#tut .pf{height:88px}#tut p{font-size:14.5px}#top{gap:6px;padding:4px 6px}#topb{gap:2px}.dsk{display:none!important}#topb .bt{font-size:13px;padding:0 0 3px;border-width:7px}#logo span{display:none}#cash{margin-left:0;margin-right:auto;flex-wrap:wrap;gap:0 10px}#money{font-size:22px}
 #quest{font-size:14px;padding:3px 8px;min-height:44px}#views{padding-top:3px}
 #tools{flex-wrap:nowrap;overflow-x:auto}.stock{grid-template-columns:repeat(4,1fr)}#press{height:124px}#press img{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){#bonus,.toast,#thole{animation:none}}
@@ -162,7 +164,7 @@ const ASSETS={"bronze": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAASC
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.04.01', KEY='pokeball-clickers';
+const VERSION='V00.05.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:9,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -379,7 +381,7 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set});items=[];occ={};sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,gift:k.gift});items=[];occ={};sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
@@ -554,7 +556,7 @@ function render(){const q=QUESTS[S.quest];EN=S.set.en?1:0;document.documentEleme
  const al=Object.keys(UPS).some(k=>S.money>=upCost(k)),at=Object.keys(TEAM).some(k=>!S.team[k]&&S.money>=teamCost(k));
  put('tabs',[['up',L('Améliorer','Upgrades'),al],['team',L('Équipe','Team'),at],['rec',L('Recettes','Recipes')],['ord',L('Commandes','Orders')],['suc',L('Succès','Awards'),starGain()>0]].map(([k,n,d])=>`<button class="${tab===k?'on':''}" data-a="tab:${k}">${n}${d?'<i></i>':''}</button>`).join(''));
  put('views',[['usine',L('Usine','Factory')],['champs',L('Champs','Fields')]].map(([k,n])=>`<button class="${view===k?'on':''}" data-a="view:${k}">${n}</button>`).join(''));
- put('topb',`<button class="bt" data-a="lang" aria-label="${L('Switch to English','Passer en français')}">${L('EN','FR')}</button><button class="bt b" data-a="guide">${L('Guide','Guide')}</button><button class="bt" data-a="settings">${L('Réglages','Settings')}</button>`);
+ put('topb',`<button class="bt dsk" data-a="lang" aria-label="${L('Switch to English','Passer en français')}">${L('EN','FR')}</button><a class="bt lk dsk" href="${DISCORD}" target="_blank" rel="noopener">Discord</a><button class="bt ${CL.user?'g':''}" data-a="account">${L('Compte','Account')}</button><button class="bt b" data-a="guide">${L('Guide','Guide')}</button><button class="bt" data-a="settings">${L('Réglages','Settings')}</button>`);
  const sh=document.body.classList.contains('shop');put('mnav',[['jeu',L('Jeu','Game')],['shop',L('Boutique','Shop')]].map(([k,n])=>`<button class="${(k==='shop')===sh?'on':''}" data-a="pane:${k}">${n}</button>`).join(''))}
 function pbar(){const t=S.tiles[sel],e=$('pbar');if(e&&t&&t.t==='press')e.style.transform=`scaleX(${t.mix.length?Math.min(1,t.prog/need(t)):0})`}
 /* ----- fenêtres ----- */
@@ -601,8 +603,8 @@ const ACT={lang(){S.set.en=S.set.en?0:1;tshown=-1;render()},inv(){navigator.clip
  tab(k){tab=k;$('shop').scrollTop=0},view(v){if(v!==view)$('left').scrollTop=0;view=v;hover=null;music()},tool(k){tool=tool===k?'hand':k;moving=null},brush(c){brush=c},drop(i){S.orders.splice(+i,1)},
  pane(p){document.body.classList.toggle('shop',p==='shop');setTimeout(resize)},quest(){const q=QUESTS[S.quest];if(q&&q[1](S)){S.quest++;if(q[2])earn(q[2]);beep(660,.12,'triangle',.05,990)}},
  settings,close(){dlg.close()},exp(){save();$('osav').value=b64(JSON.stringify(S));$('osav').select();navigator.clipboard?.writeText($('osav').value).then(()=>UI.toast(L('Code copié.','Code copied.'),null,'good'),()=>{})},
- imp(){try{const o=JSON.parse(un64($('osav').value.trim()));if(!o.tiles||!o.stock)throw 0;o.last=Date.now();S=hydrate(o);items=[];occ={};selectPress();save();dlg.close();UI.toast(L('Partie importée.','Game imported.'),null,'good')}catch(e){UI.toast(L('Ce code de sauvegarde n’est pas valide.','This save code is not valid.'),null,'bad')}},
- wipe(){open(`<h2>${L('Tout effacer ?','Erase everything?')}</h2><p>${L('La partie est supprimée définitivement de ce navigateur.','Your game is permanently deleted from this browser.')}</p><div class="row"><button class="bt" data-a="close">${L('Garder ma partie','Keep my game')}</button><button class="bt r" data-a="wipe2">${L('Effacer','Erase')}</button></div>`)},wipe2(){S=fresh({set:{...S.set,tut:0}});items=[];occ={};selP=0;brush='';selectPress();save();dlg.close()},
+ imp(){try{const o=JSON.parse(un64($('osav').value.trim()));if(!o.tiles||!o.stock)throw 0;o.last=Date.now();o.srev=S.srev;o.cuid=S.cuid;backup();S=hydrate(o);items=[];occ={};selectPress();save();dlg.close();UI.toast(L('Partie importée.','Game imported.'),null,'good')}catch(e){UI.toast(L('Ce code de sauvegarde n’est pas valide.','This save code is not valid.'),null,'bad')}},
+ wipe(){open(`<h2>${L('Tout effacer ?','Erase everything?')}</h2><p>${L('Tu repars de zéro, aussi en ligne si tu es connecté. L’ancienne partie reste récupérable depuis « Compte », jusqu’au prochain remplacement.','You start from scratch, online too if you are signed in. The old game can be recovered from “Account” until the next replacement.')}</p><div class="row"><button class="bt" data-a="close">${L('Garder ma partie','Keep my game')}</button><button class="bt r" data-a="wipe2">${L('Effacer','Erase')}</button></div>`)},wipe2(){backup();S=fresh({set:{...S.set,tut:0},srev:S.srev,cuid:S.cuid});items=[];occ={};selP=0;brush='';selectPress();save();dlg.close()},
  fr(){const n=starGain();open(`<h2>${L('Ouvrir une franchise ?','Open a franchise?')}</h2><p>${L(`Tu gagnes <b>${n} étoile${n>1?'s':''}</b> et tu repars d’une petite usine. Recettes et succès sont gardés.`,`You earn <b>${n} star${n>1?'s':''}</b> and restart with a small factory. Recipes and awards are kept.`)}</p><div class="row"><button class="bt" data-a="close">${L('Pas encore','Not yet')}</button><button class="bt r" data-a="fr2">${L('Ouvrir','Open')}</button></div>`)},fr2(){A.franchise();selP=0;brush='';dlg.close()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,v]=b.dataset.a.split(':');ACT[a](v);down=false;render()});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='rsel'){const p=S.tiles[sel];A.empty(p);p.r=t.value||null;t.blur();last.left='';render()}else if(t.id==='osfx')S.set.sfx=+t.checked;else if(t.id==='omus'){S.set.mus=+t.checked;music()}else if(t.id==='ospr')importSpr([...t.files]);else if(t.id==='odir')importSpr([...t.files],1);else if(t.id==='olang'){S.set.en=+t.value;render();settings()}else if(t.dataset.p!==undefined&&t.value){custom[t.value]=pend[t.dataset.p].u;setSpr(t.value,custom[t.value]);saveSpr()}});
@@ -676,15 +678,65 @@ function guide(){const P=(a,b)=>`<details><summary>${a}</summary>${b}</details>`
  +P(L('Prix, demande et commandes','Prices, demand and orders'),p('Vendre beaucoup de la même ball fait baisser son prix, jusqu’à 50 %. Il remonte avec le temps : varie ta production. Les commandes ajoutent une prime au prix de vente.','Selling a lot of the same ball lowers its price, down to 50%. It recovers over time, so vary your output. Orders add a reward on top of the sale price.'))
  +P(L('Pièces','Coins'),ic('bronze','silver','gold')+p('Une vente affiche une pièce de bronze sous 100 ₽, d’argent sous 5 000 ₽, d’or au-delà. Des pièces bonus apparaissent parfois : attrape-les vite. L’or multiplie les ventes par 5 pendant 20 s.','A sale shows a bronze coin below 100 ₽, silver below 5,000 ₽, gold above. Bonus coins sometimes appear: catch them fast. Gold multiplies sales by 5 for 20 s.'))
  +P(L('Franchise et hors ligne','Franchise and offline'),p(`À partir de ${fmt(STAR_AT)} ₽ gagnés, tu peux recommencer avec des étoiles : +15 % de ventes chacune, pour toujours. Recettes et succès sont gardés.`,`From ${fmt(STAR_AT)} ₽ earned, you can restart with stars: +15% sales each, forever. Recipes and awards are kept.`)+p('Jeu fermé, une usine automatisée gagne la moitié de son revenu, 8 heures au maximum.','With the game closed, an automated factory earns half its income, for up to 8 hours.'))
+ +P(L('Compte et sauvegarde','Account and saves'),p('La partie s’enregistre dans ce navigateur. Avec un compte Google, elle est aussi envoyée en ligne chaque minute et tu la retrouves sur tous tes appareils. Si deux appareils ont joué en même temps, le jeu te demande laquelle garder.','Your game is saved in this browser. With a Google account, it is also sent online every minute and follows you on all your devices. If two devices played at once, the game asks which one to keep.'))
  +`<div class="row" style="margin-top:14px"><button class="bt b" data-a="tutstart">${L('Revoir le tuto','Replay the tutorial')}</button><button class="bt g" data-a="close">${L('Fermer','Close')}</button></div>`);const f=document.querySelector('#dlg details');if(f)f.open=true}
 Object.assign(ACT,{guide,tutnext(){tutGo(tst()+1)},tutend(){tutGo(-1)},tutstart(){dlg.close();tutGo(0)}});
+/* ===== COMPTE GOOGLE, SAUVEGARDE EN LIGNE, DISCORD =====
+   Firebase : projet pokeball-clickers, connexion Google, Firestore saves/{uid} = {data, rev, sid, updated}
+   S.srev = numéro de la version en ligne dont la partie descend, S.cuid = compte propriétaire, S.off = secondes jouées depuis le dernier envoi */
+const FB_CONFIG={apiKey:'AIzaSyDgJhbL0SbbnH2YmylgvOxV-wASgCPRv0A',authDomain:'pokeball-clickers.firebaseapp.com',projectId:'pokeball-clickers',storageBucket:'pokeball-clickers.firebasestorage.app',messagingSenderId:'495513415797',appId:'1:495513415797:web:371e4f03927e8390a0483c'};
+const DISCORD='https://discord.gg/V9TYeA4MC',PLAY_URL='https://misterlebn.github.io/pokeball-clickers/',FB_URL='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+const CL={user:null,db:null,auth:null,busy:false,hold:false,err:'',t:0,remote:null},SID=Math.random().toString(36).slice(2),BAK=KEY+'-secours';
+const onWeb=()=>/^https?:$/.test(location.protocol),cloudOK=()=>!!FB_CONFIG.apiKey&&onWeb();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const script=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.append(e)});
+const isFresh=()=>S.srev===undefined&&S.st.sold<30&&!S.stars;
+const ref=()=>CL.db.collection('saves').doc(CL.user.uid);
+const parse=d=>{try{const o=JSON.parse(d.data);return o&&o.tiles&&o.stock?o:null}catch(e){return null}};
+function backup(){try{localStorage.setItem(BAK,JSON.stringify(S))}catch(e){}}
+function adopt(o,rev){const set={...o.set,en:S.set.en,sfx:S.set.sfx,mus:S.set.mus};S=hydrate(o);S.set={...S.set,...set};S.srev=rev;S.cuid=CL.user?CL.user.uid:S.cuid;S.off=0;items=[];occ={};selP=0;brush='';tshown=-1;selectPress();const g=offline();save();for(const k in last)delete last[k];return g}
+async function cloudInit(){if(!cloudOK()||CL.auth)return;try{await script(FB_URL+'firebase-app-compat.js');await script(FB_URL+'firebase-auth-compat.js');await script(FB_URL+'firebase-firestore-compat.js');
+  firebase.initializeApp(FB_CONFIG);CL.auth=firebase.auth();CL.db=firebase.firestore();
+  CL.auth.onAuthStateChanged(async u=>{CL.user=u;CL.hold=false;CL.ok=false;CL.remote=null;CL.err='';if(u)await cloudPull();acctRefresh()})}catch(e){CL.err='net';acctRefresh()}}
+// à la connexion : on reprend la bonne partie sans jamais en écraser une autre en silence
+async function cloudPull(){CL.hold=true;try{const d=await ref().get(),D=d.exists?d.data():null,o=D&&parse(D),mine=!S.cuid||S.cuid===CL.user.uid;
+  if(!D){if(!mine){backup();const set=S.set;S=fresh({set:{...set}});items=[];occ={};selP=0;selectPress()}S.srev=0;S.cuid=CL.user.uid;CL.hold=false;CL.ok=true;await cloudPush();return}
+  if(!o){CL.err='read';return}CL.ok=true;
+  if(isFresh()){adopt(o,D.rev);CL.hold=false;UI.toast(L('Partie en ligne chargée.','Online game loaded.'),null,'good')}
+  else if(!mine){backup();adopt(o,D.rev);CL.hold=false;UI.toast(L('Partie de ce compte chargée.','This account’s game loaded.'),null,'good')}
+  else if(S.cuid&&S.srev===D.rev){CL.hold=false;await cloudPush()}
+  else if(S.cuid&&(S.off||0)<120){backup();adopt(o,D.rev);CL.hold=false;UI.toast(L('Partie plus récente chargée.','Newer game loaded.'),null,'good')}
+  else conflict(D)}catch(e){CL.err=e&&e.code==='permission-denied'?'rules':'net';CL.hold=false}}
+async function cloudPush(){if(!CL.user||!CL.ok||CL.busy||CL.hold||S.srev===undefined||S.cuid!==CL.user.uid)return false;CL.busy=true;save();const o0=S.off||0,uid=CL.user.uid;
+ try{const r=await CL.db.runTransaction(async tx=>{const d=await tx.get(ref()),rr=d.exists?d.data().rev||0:0;if(rr!==S.srev)return{c:d.data()||null};
+   const o=JSON.parse(JSON.stringify(S));o.srev=rr+1;o.off=0;tx.set(ref(),{data:JSON.stringify(o),rev:rr+1,sid:SID,updated:firebase.firestore.FieldValue.serverTimestamp()});return{rev:rr+1}});
+  if(r.rev){if(S.cuid===uid){S.srev=r.rev;S.off=Math.max(0,(S.off||0)-o0);save()}CL.t=Date.now();CL.err='';return true}
+  if(r.c&&parse(r.c))conflict(r.c);else if(!r.c){S.srev=0}return false}
+ catch(e){CL.err=e&&e.code==='permission-denied'?'rules':'net';return false}finally{CL.busy=false;acctRefresh()}}
+const sum=o=>`<p><b>${fmt(o.money)} ₽</b></p><p class="mut">${BK.filter(k=>(o.known||{})[k]).length} ${L('recettes','recipes')}, ${fmt((o.st||{}).sold||0)} ${L('balls vendues','balls sold')}, ${o.stars||0} ${L('étoiles','stars')}<br>${o.last?new Date(o.last).toLocaleString(L('fr-FR','en-US'),{dateStyle:'short',timeStyle:'short'}):''}</p>`;
+function conflict(D){CL.hold=true;CL.remote=D;const o=parse(D);open(`<h2>${L('Deux parties différentes','Two different games')}</h2><p>${L('Ce compte a aussi été joué sur un autre appareil. Laquelle veux-tu garder ?','This account was also played on another device. Which one do you want to keep?')}</p><div class="row two"><div><h3>${L('Cet appareil','This device')}</h3>${sum(S)}<button class="bt g" data-a="keep:local">${L('Garder celle-ci','Keep this one')}</button></div><div><h3>${L('En ligne','Online')}</h3>${sum(o)}<button class="bt g" data-a="keep:remote">${L('Garder celle-ci','Keep this one')}</button></div></div><p class="mut">${L('Si tu gardes celle en ligne, celle de cet appareil reste récupérable depuis « Compte ».','If you keep the online one, this device’s game can still be recovered from “Account”.')}</p>`)}
+let acct=false;
+function account(){acct=true;const u=CL.user,E={net:L('Connexion impossible pour le moment. Ta partie reste enregistrée ici.','Can’t connect right now. Your game is still saved here.'),rules:L('La sauvegarde en ligne est refusée par le serveur.','The server refused the online save.'),read:L('La partie en ligne est illisible. Rien n’a été remplacé.','The online game can’t be read. Nothing was replaced.')}[CL.err];
+ let h=false;try{h=!!localStorage.getItem(BAK)}catch(e){}
+ open(`<h2>${L('Compte','Account')}</h2>${u?`<p>${L('Connecté :','Signed in:')} <b>${esc(u.displayName||u.email)}</b></p><p class="mut">${CL.hold?L('Envoi en pause : choisis d’abord quelle partie garder.','Paused: choose which game to keep first.'):CL.t?L('Dernière sauvegarde en ligne : ','Last online save: ')+new Date(CL.t).toLocaleTimeString(L('fr-FR','en-US')):L('Sauvegarde en ligne automatique, chaque minute.','Automatic online save, every minute.')}</p><div class="row"><button class="bt g" data-a="csave">${L('Sauvegarder maintenant','Save now')}</button><button class="bt" data-a="cout">${L('Se déconnecter','Sign out')}</button></div>`
+ :cloudOK()?`<p>${L('Connecte-toi pour retrouver ta partie sur tous tes appareils.','Sign in to find your game on all your devices.')}</p><div class="row"><button class="bt b" data-a="cin" ${CL.auth?'':'disabled'}>${L('Se connecter avec Google','Sign in with Google')}</button></div><p class="mut">${L('Seule ta partie est enregistrée en ligne. Sans compte, elle reste dans ce navigateur.','Only your game is stored online. Without an account, it stays in this browser.')}</p>`
+ :`<p>${L('La connexion Google fonctionne seulement sur la version en ligne du jeu. Ici, ta partie est enregistrée dans ce navigateur.','Google sign-in only works in the online version of the game. Here, your game is saved in this browser.')}</p>`}
+ ${E?`<p style="color:#a3322a"><b>${E}</b></p>`:''}${h?`<div class="row"><button class="bt" data-a="cbak">${L('Récupérer la partie remplacée','Recover the replaced game')}</button></div>`:''}
+ <h3>${L('Communauté','Community')}</h3><p>${L('Bugs, idées, recettes : viens en parler sur le Discord Mister BN’s Games.','Bugs, ideas, recipes: come and chat on the Mister BN’s Games Discord.')}</p><div class="row"><a class="bt b lk" href="${DISCORD}" target="_blank" rel="noopener">${L('Rejoindre le Discord','Join the Discord')}</a></div><div class="row" style="margin-top:16px"><button class="bt g" data-a="close">${L('Fermer','Close')}</button></div>`)}
+function acctRefresh(){if(dlg.open&&acct&&!CL.remote)account();render()}
+dlg.addEventListener('close',()=>{acct=false;if(CL.remote){const D=CL.remote;setTimeout(()=>conflict(D))}});
+Object.assign(ACT,{account,cin(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});CL.auth.signInWithPopup(p).catch(e=>{if(!/closed|cancelled/.test(e&&e.code||'')){CL.err='net';acctRefresh();UI.toast(/popup-blocked/.test(e&&e.code||'')?L('Autorise les fenêtres pop-up pour te connecter.','Allow pop-ups to sign in.'):L('Connexion impossible.','Sign-in failed.'),null,'bad')}})},
+ async cout(){await cloudPush();await CL.auth.signOut();CL.t=0},async csave(){if(await cloudPush())UI.toast(L('Partie sauvegardée en ligne.','Game saved online.'),null,'good')},
+ keep(w){const D=CL.remote;if(!D)return;CL.remote=null;backup();if(w==='remote')adopt(parse(D),D.rev);else{S.srev=D.rev;S.cuid=CL.user.uid}CL.hold=false;dlg.close();cloudPush()},
+ cbak(){let o=null;try{o=JSON.parse(localStorage.getItem(BAK))}catch(e){}if(!o||!o.tiles)return;const rev=S.srev,u=S.cuid;backup();adopt(o,rev);S.cuid=u;save();dlg.close();cloudPush();UI.toast(L('Partie récupérée. L’autre reste récupérable.','Game recovered. The other one can still be recovered.'),null,'good')}});
+setInterval(()=>{S.off=(S.off||0)+1},1000);setInterval(()=>{if(document.hidden||!CL.user)return;if(CL.ok)cloudPush();else if(CL.err!=='read'&&!CL.hold)cloudPull().then(acctRefresh)},60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});
 
 /* ===== LANCEMENT ===== */
 loadSprites();const had=load();if(S.set.en===undefined)S.set.en=had?0:/^fr/i.test(navigator.language)?0:1;EN=S.set.en?1:0;if(S.set.tut===undefined)S.set.tut=S.st.made?-1:0;for(const k in ASSETS)if(k.startsWith('u_'))document.documentElement.style.setProperty('--'+k,`url(${ASSETS[k]})`);const off=had?offline():0;resize();render();new ResizeObserver(resize).observe($('stage'));
 if(off&&off.g)open(`<h2>${L('L’usine a tourné sans toi','The factory ran without you')}</h2><p>${L('Pendant','In')} ${off.dt>=3600?Math.floor(off.dt/3600)+' h ':''}${Math.floor(off.dt%3600/60)} min, ${L('elle a rapporté','it earned')} <b>${fmt(off.g)} ₽</b>.</p><p class="mut">${L('Hors ligne, l’usine tourne à moitié de son rythme, 8 heures au maximum.','Offline, the factory runs at half speed, for up to 8 hours.')}</p><div class="row"><button class="bt g" data-a="close">${L('Au travail','Back to work')}</button></div>`);
 let lt=performance.now();
 function tick(){const n=performance.now();let d=Math.min(120,(n-lt)/1000);lt=n;bonusT-=d;if(bonusT<=0&&!document.hidden){bonusT=70+Math.random()*80;bonus()}while(d>0){const s=Math.min(1/30,d);step(s);d-=s}}
-setInterval(tick,40);setInterval(render,200);setInterval(save,5000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+cloudInit();setInterval(tick,40);setInterval(render,200);setInterval(save,5000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 let lf=performance.now();(function frame(n){const d=Math.min(.1,Math.max(0,(n-lf)/1000));lf=n;draw(d);pbar();tutTick();requestAnimationFrame(frame)})(lf);
 addEventListener('pointerdown',()=>{if(S.set.mus&&mus.paused)music()});
 </script></body></html>

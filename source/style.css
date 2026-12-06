@@ -121,6 +121,8 @@ dialog::backdrop{background:#17100cdd}
 .inv{display:flex;flex-wrap:wrap;gap:2px;max-height:220px;overflow:auto;margin-bottom:6px}.inv img{width:40px;height:40px;object-fit:contain;background:var(--paper2)}.inv img.ok{box-shadow:inset 0 0 0 2px #6fae4e}
 .sprmap{display:grid;grid-template-columns:40px 1fr 180px;gap:6px;align-items:center;margin:5px 0}.sprmap img{width:40px;height:40px}.sprmap span{overflow-wrap:anywhere}
 #mnav{display:none}
+a.lk{display:inline-grid;place-items:center;text-decoration:none;text-align:center}
+.two>div{background:var(--paper2);padding:10px}.two .bt{width:100%}
 /* tutoriel et guide */
 #tut{position:fixed;left:0;top:0;z-index:21;width:min(430px,calc(100vw - 16px));border:16px solid transparent;border-image:var(--u_book) 5 fill/15px;image-rendering:pixelated;display:flex;gap:12px;align-items:flex-end}
 #tut[hidden],#thole[hidden]{display:none}
@@ -136,7 +138,7 @@ details{border-bottom:2px dotted var(--line)}summary{cursor:pointer;font-weight:
 body.shop #app{grid-template-rows:auto 1fr auto;grid-template-areas:"top" "right" "nav"}
 body.shop #right{display:flex;padding-top:6px}body.shop #mid,body.shop #left{display:none}
 #mnav{grid-area:nav;display:flex}#mnav button{--sk:var(--u_dark);flex:1;color:#f0d9b3;min-height:50px;font-weight:700}#mnav button.on{--sk:var(--u_gold);color:var(--ink)}
-#tut .pf{height:88px}#tut p{font-size:14.5px}#top{gap:6px;padding:4px 6px}#topb{gap:2px}#topb .bt{font-size:13px;padding:0 0 3px;border-width:7px}#logo span{display:none}#cash{margin-left:0;margin-right:auto;flex-wrap:wrap;gap:0 10px}#money{font-size:22px}
+#tut .pf{height:88px}#tut p{font-size:14.5px}#top{gap:6px;padding:4px 6px}#topb{gap:2px}.dsk{display:none!important}#topb .bt{font-size:13px;padding:0 0 3px;border-width:7px}#logo span{display:none}#cash{margin-left:0;margin-right:auto;flex-wrap:wrap;gap:0 10px}#money{font-size:22px}
 #quest{font-size:14px;padding:3px 8px;min-height:44px}#views{padding-top:3px}
 #tools{flex-wrap:nowrap;overflow-x:auto}.stock{grid-template-columns:repeat(4,1fr)}#press{height:124px}#press img{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){#bonus,.toast,#thole{animation:none}}

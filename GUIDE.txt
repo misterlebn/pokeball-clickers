@@ -1,10 +1,16 @@
-POKEBALL CLICKERS V00.04.01
+POKEBALL CLICKERS V00.05.00
 ===========================
 
 JOUER
 Double-clique sur index.html. Bouton EN / FR en haut pour la langue.
 La partie s'enregistre dans le navigateur. Réglages > Exporter donne un code de sauvegarde.
 Garde le dossier au même endroit et le même navigateur pour retrouver ta partie.
+
+COMPTE GOOGLE ET DISCORD
+Bouton Compte en haut : connexion Google, sauvegarde en ligne chaque minute, partie commune à tous
+tes appareils. La connexion marche sur la version en ligne du jeu, pas en ouvrant index.html
+depuis le dossier. Si deux appareils ont joué en même temps, le jeu demande quelle partie garder.
+Discord Mister BN's Games : https://discord.gg/V9TYeA4MC
 
 CONTENU DU DOSSIER
 index.html           le jeu
