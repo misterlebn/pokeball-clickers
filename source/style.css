@@ -144,3 +144,4 @@ body.shop #right{display:flex;padding-top:6px}body.shop #mid,body.shop #left{dis
 #quest{font-size:14px;padding:3px 8px;min-height:44px}#views{padding-top:3px}
 #tools{flex-wrap:nowrap;overflow-x:auto}.stock{grid-template-columns:repeat(4,1fr)}#press{height:124px}#press img{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){#bonus,.toast,#thole{animation:none}}
+.warn{color:#a3432f;font-weight:700}.rn .bt{flex:1;flex-direction:column;min-width:0;padding:0}.rn small{display:block;font-size:11px}

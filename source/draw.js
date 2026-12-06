@@ -9,25 +9,27 @@ const spr=(k,x,y,s=48)=>{const i=IM[k];if(i&&i.complete&&i.naturalWidth){const m
 const walkers={},JOB={p66:['press','sell'],p81:['press'],p52:['sell'],p137:['sell'],p132:['press']};
 const lane=r=>FTOP+(r+1)*PH+4,gapX=c=>12+c*PW,treeX=i=>12+(i%6)*PW+PW/2;
 let lastAuto=-1;
-const aisle0=w=>w>10?5:3; // caisses et plante du bas
+// un Pokémon acheté plusieurs fois : p66, p66#1, p66#2...
+const kind=id=>id.split('#')[0],crew=v=>Object.keys(TEAM).flatMap(k=>S.team[k]&&TEAM[k].w===v?Array.from({length:1+(S.dup[k]||0)},(_,n)=>n?k+'#'+n:k):[]);
 function route(sx,sy,goal){const[w,h]=grid(),K=(x,y)=>y*w+x,q=[[sx,sy]],pr=new Map([[K(sx,sy),null]]);
  for(const[x,y]of q){if(goal(x,y)){const o=[];for(let k=K(x,y);k!==null;k=pr.get(k))o.unshift([k%w,Math.floor(k/w)]);return o}
   for(let d=0;d<4;d++){const X=x+DX[d],Y=y+DY[d];if(X<0||Y<0||X>=w||Y>h||pr.has(K(X,Y))||(Y<h?T(X,Y):X<aisle0(w)||X>w-4))continue;pr.set(K(X,Y),K(x,y));q.push([X,Y])}}return null}
 const foot2=(x,y)=>{const h=grid()[1];return[px(x),y>=h?WALL+h*48+60:WALL+y*48+44]};
-function nextJob(k,w){w.go=[];w.job=null;
- if(TEAM[k].w==='usine'){const[gw,gh]=grid();if(w.cx===undefined||w.cx>=gw||w.cy>gh||(w.cy<gh&&T(w.cx,w.cy))){w.cx=aisle0(gw)+Object.keys(TEAM).indexOf(k)%Math.max(1,gw-3-aisle0(gw));w.cy=gh;[w.x,w.y]=foot2(w.cx,w.cy)}
-  w.n=(w.n||0)+1;const kind=JOB[k][w.n%JOB[k].length],L=Object.keys(S.tiles).filter(t=>S.tiles[t].t===kind).sort(()=>Math.random()-.5);
+function nextJob(id,w){const k=kind(id),num=+(id.split('#')[1]||0);w.go=[];w.job=null;
+ if(TEAM[k].w==='usine'){const[gw,gh]=grid();if(w.cx===undefined||w.cx>=gw||w.cy>gh||(w.cy<gh&&T(w.cx,w.cy))){w.cx=aisle0(gw)+(Object.keys(TEAM).indexOf(k)+num*3)%Math.max(1,gw-3-aisle0(gw));w.cy=gh;[w.x,w.y]=foot2(w.cx,w.cy)}
+  if(!access){w.wt=1;return}w.n=(w.n||num)+1;const kind=JOB[k][w.n%JOB[k].length],L=Object.keys(S.tiles).filter(t=>S.tiles[t].t===kind).sort(()=>Math.random()-.5);
   for(const t of L.slice(0,4)){const[tx,ty]=t.split(',').map(Number),p=route(w.cx,w.cy,(x,y)=>Math.abs(x-tx)+Math.abs(y-ty)===1);if(p){w.go=p.map(([x,y])=>foot2(x,y));[w.cx,w.cy]=p[p.length-1];w.job={kind,t,x:px(tx),y:py(ty)};return}}
   const p=route(w.cx,w.cy,(x,y)=>y>=gh&&x>=aisle0(gw)&&Math.random()<.4);if(p){w.go=p.map(([x,y])=>foot2(x,y));[w.cx,w.cy]=p[p.length-1]}return}
- const n=S.plots.length,rows=Math.ceil(n/6);if(w.x===undefined||w.r===undefined||w.r>=rows){w.r=0;w.x=gapX(1+Object.keys(TEAM).indexOf(k)%4);w.y=lane(0)}
+ const n=S.plots.length,rows=Math.ceil(n/6);if(w.x===undefined||w.r===undefined||w.r>=rows){w.r=0;w.x=gapX(1+(Object.keys(TEAM).indexOf(k)+num)%4);w.y=lane(0)}
  const grow=S.plots.map((p,i)=>p.t<1?i:-1).filter(i=>i>=0);let i=k==='p43'?(lastAuto>=0?lastAuto:S.plots.findIndex(p=>p.t>=1)):grow[Math.floor(Math.random()*grow.length)];if(i===undefined||i<0||i>=n)i=Math.floor(Math.random()*n);if(k==='p43')lastAuto=-1;
  const r=Math.floor(i/6),X=treeX(i)+(k==='p7'?-46:k==='p1'?46:0);if(r!==w.r){const g=gapX(Math.round((w.x-12)/PW));w.go.push([g,lane(w.r)],[g,lane(r)])}w.go.push([X,lane(r)]);w.r=r;w.job={kind:'tree',i,x:treeX(i),y:lane(r)-74}}
-function walk(k,dt){const w=walkers[k]||(walkers[k]={d:0,wt:0,v:1});if(w.gs!==S.up.usine+view){w.gs=S.up.usine+view;w.cx=w.x=w.r=undefined;nextJob(k,w)}
+function walk(id,dt){const k=kind(id),w=walkers[id]||(walkers[id]={d:0,wt:0,v:1});if(w.gs!==S.up.usine+view){w.gs=S.up.usine+view;w.cx=w.x=w.r=undefined;nextJob(id,w)}if(!access&&k in JOB&&w.job){w.go=[];w.job=null;w.wt=1}
  let left=dt*(TEAM[k].w==='usine'?70:95);w.mv=false;
  while(w.go.length&&left>0){const[X,Y]=w.go[0],dx=X-w.x,dy=Y-w.y,l=Math.hypot(dx,dy);if(l<=left){w.x=X;w.y=Y;left-=l;w.go.shift();if(!w.go.length)w.wt=2+Math.random()*1.5}else{w.x+=dx/l*left;w.y+=dy/l*left;left=0;w.d=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0)}w.mv=true}
- if(!w.mv){if((w.wt-=dt)<=0)nextJob(k,w);else if(w.job){const dx=w.job.x-w.x,dy=w.job.y-w.y+30;w.d=w.job.kind==='tree'?(Math.abs(dx)<10?3:dx<0?1:2):Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0)}}}
-function drawWalker(k){const w=walkers[k],i=IM[k];if(!w||w.x===undefined||!i||!i.complete)return;const c=i.naturalWidth/4,work=!w.mv&&w.job,hop=work?Math.abs(Math.sin(clock*7))*(k==='p81'?3:6):0,f=w.mv||work?Math.floor(clock*7)%4:0;
+ if(!w.mv){if((w.wt-=dt)<=0)nextJob(id,w);else if(w.job){const dx=w.job.x-w.x,dy=w.job.y-w.y+30;w.d=w.job.kind==='tree'?(Math.abs(dx)<10?3:dx<0?1:2):Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):(dy<0?3:0)}}}
+function drawWalker(id){const k=kind(id),w=walkers[id],i=IM[k];if(!w||w.x===undefined||!i||!i.complete)return;const c=i.naturalWidth/4,work=!w.mv&&w.job,hop=work?Math.abs(Math.sin(clock*7))*(k==='p81'?3:6):0,f=w.mv||work?Math.floor(clock*7)%4:0;
  R('#00000030',w.x-13,w.y-4,26,6);const y=w.y-hop-(k==='p81'?8:0);g.drawImage(i,f*c,w.d*c,c,c,Math.round(w.x-32),Math.round(y-56),64,64);
+ if(!access&&k in JOB){R('#2c2423',w.x-9,y-80,18,24);R('#fff8e4',w.x-7,y-78,14,20);R('#cf3b32',w.x-2,y-75,4,9);R('#cf3b32',w.x-2,y-64,4,4)}
  if(k==='p66'&&w.mv&&w.job&&w.job.kind==='press')spr('crateR',w.x,y-54,26);
  if(!work)return;const t=clock*2.2,J=w.job,P=n=>(t+n/3)%1;
  for(let n=0;n<3;n++){const q=P(n),X=w.x+(J.x-w.x)*q,Y=w.y-34+(J.y-w.y+34)*q-Math.sin(q*Math.PI)*18;
@@ -40,7 +42,7 @@ function drawWalker(k){const w=walkers[k],i=IM[k];if(!w||w.x===undefined||!i||!i
   else if(k==='p137'){if(n===0){R('#2c2423',w.x-9,y-74,18,20);R('#fff8e4',w.x-7,y-72,14,16);for(let l=0;l<Math.floor(q*4);l++)R('#3c7030',w.x-5,y-69+l*4,10,2)}}
   else if(k==='p132'){if(n===0){const a=S.tiles[J.t];if(a&&a.r){g.globalAlpha=.35+.65*Math.abs(Math.sin(clock*4));spr('b_'+a.r,w.x,y-58,28);g.globalAlpha=1}}}}}
 function resize(){const r=cv.parentNode.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d))}
-function draw(dt){clock+=dt;for(const k in TEAM)if(S.team[k]&&TEAM[k].w===view)walk(k,dt);const[W,H]=worldSize(),s=Math.min(cv.width/W,cv.height/H);cam={s,x:(cv.width-W*s)/2,y:(cv.height-H*s)/2};
+function draw(dt){clock+=dt;crew(view).forEach(k=>walk(k,dt));const[W,H]=worldSize(),s=Math.min(cv.width/W,cv.height/H);cam={s,x:(cv.width-W*s)/2,y:(cv.height-H*s)/2};
  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
  if(view==='usine'){g.fillStyle='#17131a';g.fillRect(0,0,cv.width,cv.height)}else{g.fillStyle='#4a9c46';g.fillRect(0,0,cv.width,cv.height);const i=IM.grass;if(i&&i.complete){g.setTransform(s,0,0,s,0,0);g.fillStyle=g.createPattern(i,'repeat');g.fillRect(0,0,cv.width/s,cv.height/s)}}
  g.setTransform(s,0,0,s,cam.x,cam.y);view==='usine'?drawFactory(W,H):drawFields();drawFx(dt)}
@@ -62,7 +64,7 @@ function drawFactory(W,H){const[w,h]=grid();
  for(const[x,y,t]of ks)if(t.t!=='press'&&t.t!=='sell')drawBelt(x,y,t);
  for(const it of items){const q=it.t<.5?it.t*2:(it.t-.5)*2,d=it.t<.5?it.f:it.o,o=it.t<.5?(q-1)*24:q*24,X=px(it.x)+DX[d]*o,Y=py(it.y)+DY[d]*o;
   R('#00000040',X-13,Y+11,26,5);spr('b_'+it.b,X,Y-3,48);if(it.sh)spark(X,Y-3)}
- const ws=Object.keys(TEAM).filter(k=>S.team[k]&&TEAM[k].w==='usine'&&walkers[k]&&walkers[k].y!==undefined).sort((a,b)=>walkers[a].y-walkers[b].y);
+ const ws=crew('usine').filter(k=>walkers[k]&&walkers[k].y!==undefined).sort((a,b)=>walkers[a].y-walkers[b].y);
  for(const[x,y,t,k]of ks){while(ws.length&&walkers[ws[0]].y<WALL+y*48+46)drawWalker(ws.shift());if(t.t==='press')drawPress(x,y,t);else if(t.t==='sell')drawSell(x,y,t);else if(MACH[t.t].e)drawEnh(x,y,t);
   if(k===sel){g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([9,6]);g.lineDashOffset=-clock*14;g.strokeRect(16+x*48+1,WALL+y*48+1,46,46);g.setLineDash([])}}
  if(hover&&tool!=='hand'&&hover.x>=0&&hover.y>=0&&hover.x<w&&hover.y<h){const X=16+hover.x*48,Y=WALL+hover.y*48,t=T(hover.x,hover.y),bad=MACH[tool]?(t&&t.t!==tool&&t.t!=='belt'):!t;
@@ -108,7 +110,7 @@ function drawSell(x,y,t){const X=16+x*48,Y=WALL+y*48,i=IM[!S.st.sold?'crate0':(t
 const treeKey=p=>'tr_'+'bvq'[stage(p)]+'_'+p.c;
 const treeZ=p=>[1.5,1.75,.88][stage(p)];
 function drawFields(){const[FW]=worldSize();if(IM.pine&&IM.pine.complete){const w=IM.pine.naturalWidth*1.9,h=IM.pine.naturalHeight*1.9,n=Math.floor(FW/(w+8)),st=FW/n;for(let i=0;i<n;i++)g.drawImage(IM.pine,Math.round(st*(i+.5)-w/2),4,w,h)}
- const ws=Object.keys(TEAM).filter(k=>S.team[k]&&TEAM[k].w==='champs'&&walkers[k]&&walkers[k].y!==undefined).sort((a,b)=>walkers[a].y-walkers[b].y);
+ const ws=crew('champs').filter(k=>walkers[k]&&walkers[k].y!==undefined).sort((a,b)=>walkers[a].y-walkers[b].y);
  for(const[i,p]of[...S.plots,null].entries()){if(i>=24)break;if(i%6===0)while(ws.length&&walkers[ws[0]].y<lane(i/6)-PH/3)drawWalker(ws.shift());const X=12+(i%6)*PW+PW/2,Y=FTOP+Math.floor(i/6)*PH+PH;
   if(IM.dirt&&IM.dirt.complete){g.globalAlpha=p?1:.5;g.drawImage(IM.dirt,X-56,Y-74,112,70);g.globalAlpha=1}
   if(!p){R('#6b4a2c',X-3,Y-50,6,26);R('#fff3cb',X-52,Y-92,104,44);g.fillStyle='#26303a';g.textAlign='center';g.font='700 17px Bahnschrift,system-ui';g.fillText(L('Parcelle','Plot'),X,Y-74);g.fillStyle=S.money>=upCost('parcelle')?'#2f7d4f':'#a3432f';g.fillText(fmt(upCost('parcelle'))+' ₽',X,Y-55);continue}

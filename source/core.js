@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.10.00', KEY='pokeball-clickers';
+const VERSION='V00.11.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -10,19 +10,22 @@ const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x
  B:{n:['Bleu','Blue'],p:6,u:200,g:45,h:'#22a9d8',f:ap('BLUE','BLU','BLUE','BLEU','NOIGRUMEBLEU')},
  Y:{n:['Jaune','Yellow'],p:14,u:2500,g:60,h:'#f2a51c',f:ap('YELLOW','YLW','YELLOW','JAUNE','NOIGRUMEJAUNE')},
  N:{n:['Noir','Black'],p:32,u:28000,g:90,h:'#4a4650',f:ap('BLACK','BLK','BLACK','NOIR','NOIGRUMENOIR')},
+ C:{n:['Marron','Brown'],p:50,u:180000,x:{R:60,N:20},g:105,h:'#9c5a2c',f:ap('BROWN','BRN','BROWN','MARRON','NOIGRUMEMARRON')},
  G:{n:['Vert','Green'],p:75,u:800000,g:120,h:'#1f9a48',f:ap('GREEN','GRN','GREEN','VERT','NOIGRUMEVERT')},
- P:{n:['Rose','Pink'],p:180,u:2e7,g:180,h:'#f08ab4',f:ap('PINK','PNK','PINK','ROSE','NOIGRUMEROSE')},
- V:{n:['Violet','Purple'],p:430,u:2e8,x:{R:150,B:150},g:210,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
- M:{n:['Marine','Navy'],p:1000,u:1e9,x:{B:250,N:250},g:240,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
- E:{n:['Citron','Lime'],p:2400,u:6e9,x:{Y:400,G:400},g:300,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
- D:{n:['Doré','Golden'],p:6000,u:4e10,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
+ T:{n:['Turquoise','Turquoise'],p:120,u:1e7,x:{B:100,G:60},g:150,h:'#1fd6ae',f:ap('TURQUOISE','TRQ','TURQUOISE','NOIGRUMETURQUOISE')},
+ P:{n:['Rose','Pink'],p:180,u:8e7,g:180,h:'#f08ab4',f:ap('PINK','PNK','PINK','ROSE','NOIGRUMEROSE')},
+ V:{n:['Violet','Purple'],p:430,u:1e9,x:{R:150,B:150},g:210,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
+ M:{n:['Marine','Navy'],p:1000,u:8e9,x:{B:250,N:250},g:240,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
+ E:{n:['Citron','Lime'],p:2400,u:5e10,x:{Y:400,G:400},g:300,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
+ D:{n:['Doré','Golden'],p:6000,u:4e11,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')},
+ A:{n:['Argenté','Silver'],p:15000,u:3e12,x:{W:1500,N:800,D:400,L:5},g:420,h:'#b9c6dc',f:ap('SILVER','SLV','SILVER','ARGENTE','NOIGRUMEARGENTE')}};
 const CK=Object.keys(COL);
 const LEG={n:['Légendaire','Legendary'],h:'#ffe27a'},colOf=c=>COL[c]||LEG;
 const TREE={ // vitesse et quantité ont chacune leur niveau ; l'arbre grandit quand les DEUX atteignent at[]
  names:[['Petit arbre','Small tree'],['Arbre moyen','Medium tree'],['Grand arbre','Big tree']],at:[0,5,12],bonus:[1,1.5,2],
  vs:{n:['Vitesse','Speed'],c:40,k:1.6,max:20,e:.12},qt:{n:['Quantité','Yield'],c:60,k:1.7,max:15}};
 const VAT={ // modèles de presse : nombre de noigrumes, prix pour passer au modèle
- n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,10000,1.5e6,6e7,1.5e9],need:[0,8,10,6,8], // need : recettes à découvrir avec une cuve plus petite d'un noigrume
+ n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,10000,2e6,1.5e8,8e9],need:[0,10,15,20,20], // need : recettes à découvrir avec une cuve plus petite d'un noigrume
  h:['#c44d4d','#4f78b8','#3f9a6a','#d39a2c','#7d4fb5']};
 const ROT=.08, LEGP=.01, LEGLV=.005, COMPOST=10; // pourri : par noigrume ; légendaire : par récolte
 const BERRY={ // w : fréquence, s : durée du boost, v : prix de base, r : secondes de revenu
@@ -43,7 +46,7 @@ const BALLS={}, BYMIX={};
 ['TURBOBALL','Turbo Ball','Turbo Ball','WBY'],['STARBALL','Étoile Ball','Star Ball','BBY'],['REPEATBALL','Bis Ball','Repeat Ball','RYY'],['TIMERBALL','Chrono Ball','Timer Ball','NRW'],
 ['LEVELBALL','Niveau Ball','Level Ball','NRY'],['MOONBALL','Lune Ball','Moon Ball','NBY'],['NETBALL','Filet Ball','Net Ball','GBB'],['ORCHARDBALL','Verger Ball','Orchard Ball','GYR'],
 ['TRADEBALL','Échange Ball','Trade Ball','GNW'],['DUSKBALL','Sombre Ball','Dusk Ball','GNN'],['FRIENDBALL','Copain Ball','Friend Ball','GGR'],['NESTBALL','Faiblo Ball','Nest Ball','GGY'],
-['MERMAIDBALL','Sirène Ball','Mermaid Ball','PBB'],['STATUSBALL','Statut Ball','Status Ball','NRYB'],['LUXURYBALL','Luxe Ball','Luxury Ball','NNRY'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
+['MERMAIDBALL','Sirène Ball','Mermaid Ball','PPB'],['STATUSBALL','Statut Ball','Status Ball','NRYB'],['LUXURYBALL','Luxe Ball','Luxury Ball','NNRY'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
 ['HEALBALL','Soin Ball','Heal Ball','PPWB'],['DUOBALL','Duo Ball','Duo Ball','PPRB'],['GENDERBALL','Genre Ball','Gender Ball','PPBB'],['LOVEBALL','Love Ball','Love Ball','PPPR'],
 ['ABILITYBALL','Talent Ball','Ability Ball','VVBW'],['VIRUSBALL','Virus Ball','Virus Ball','VVPP'],['AMETHYSTBALL','Améthyste Ball','Amethyst Ball','VVVW'],['GLITCHBALL','Bug Ball','Glitch Ball','VVVP'],
 ['MISTBALL','Brume Ball','Mist Ball','MVVW'],['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['JADEBALL','Jade Ball','Jade Ball','GGGBB'],['BURNBALL','Anti-Brûle Ball','Burn Heal Ball','PPRRR'],
@@ -51,9 +54,43 @@ const BALLS={}, BYMIX={};
 ['STATEBALL','Prisme Ball','Prism Ball','VVNYB'],['CARNIVALBALL','Carnaval Ball','Carnival Ball','VVGGY'],['ANTIDOTEBALL','Antidote Ball','Antidote Ball','VVPPW'],['AWAKENBALL','Réveil Ball','Awakening Ball','MMPBW'],
 ['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DDWWN'],
 ['FULLHEALBALL','Total Soin Ball','Full Heal Ball','PPPBWW'],['MASTERBALL','Master Ball','Master Ball','VVVPPW'],['INVISIBALL','Invisible Ball','Invisible Ball','EEMWWW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],
-['GSBALL','GS Ball','GS Ball','DDDDNW']].forEach(([k,n,e,m])=>{
+['GSBALL','GS Ball','GS Ball','AAADDD'],
+// créées en changeant les couleurs d'autres balls
+['RUBYBALL','Rubis Ball','Ruby Ball','RR'],
+['ONYXBALL','Onyx Ball','Onyx Ball','NN'],
+['CHOCOBALL','Choco Ball','Choco Ball','CC'],
+['EMERALDBALL','Émeraude Ball','Emerald Ball','GG'],
+['LAGOONBALL','Lagon Ball','Lagoon Ball','TT'],
+['MARSHMALLOWBALL','Guimauve Ball','Marshmallow Ball','PP'],
+['GRAPEBALL','Raisin Ball','Grape Ball','VV'],
+['OCEANBALL','Océan Ball','Ocean Ball','MM'],
+['KIWIBALL','Kiwi Ball','Kiwi Ball','EE'],
+['NUGGETBALL','Pépite Ball','Nugget Ball','DD'],
+['SILVERBALL','Argent Ball','Silver Ball','AA'],
+['LATTEBALL','Latte Ball','Latte Ball','CWW'],
+['CARAMELBALL','Caramel Ball','Caramel Ball','CYY'],
+['FORESTBALL','Forêt Ball','Forest Ball','GCC'],
+['MINTBALL','Menthe Ball','Mint Ball','TTW'],
+['FLAMINGOBALL','Flamant Ball','Flamingo Ball','PTT'],
+['AUTUMNBALL','Automne Ball','Autumn Ball','CCRY'],
+['CORALBALL','Corail Ball','Coral Ball','PTTR'],
+['CAPTAINBALL','Capitaine Ball','Captain Ball','MMRW'],
+['HORNETBALL','Frelon Ball','Hornet Ball','EENN'],
+['PHARAOHBALL','Pharaon Ball','Pharaoh Ball','DDMM'],
+['VOLCANOBALL','Volcan Ball','Volcano Ball','NNRRY'],
+['AURORABALL','Aurore Ball','Aurora Ball','VTTTP'],
+['ATOMICBALL','Atomique Ball','Atomic Ball','EEENN'],
+['COMETBALL','Comète Ball','Comet Ball','AAWWB'],
+['RAINBOWBALL','Arc-en-ciel Ball','Rainbow Ball','VPGBYR'],
+['ABYSSBALL','Abysse Ball','Abyss Ball','MMMVVN'],
+['ECLIPSEBALL','Éclipse Ball','Eclipse Ball','AAANNV']].forEach(([k,n,e,m])=>{
  const c=[...m].reduce((s,x)=>s+COL[x].p,0), v=Math.round(c*(2.6+.6*m.length)*(k==='MASTERBALL'||k==='GSBALL'?2:1));
  BALLS[k]={k,n:[n,e],m,c,v}; BYMIX[mk(m)]=k;});
+// versions + et ++ : la même recette avec un puis deux noigrumes de plus (clé de la ball suivie de 1 ou 2, image faite par plusSpr)
+{const O=Object.keys(COL),base=Object.values(BALLS).sort((a,b)=>a.m.length-b.m.length||a.c-b.c);
+ for(const l of[1,2])for(const b of base){const p=l===1?b:BALLS[b.k+1];if(!p||p.m.length>5)continue;
+  const u=[...new Set(b.m)].sort((x,y)=>(O.indexOf(x)-O.indexOf(y))*(l===1?1:-1)),x=u.find(c=>!BYMIX[mk(p.m+c)]);if(!x)continue;
+  const m=p.m+x,c=p.c+COL[x].p,k=b.k+l;BALLS[k]={k,n:b.n.map(n=>n+(l===1?' +':' ++')),m,c,v:Math.round(c*(2.6+.6*m.length)*(b.k==='MASTERBALL'||b.k==='GSBALL'?2:1)),of:b.k,pl:l};BYMIX[mk(m)]=k}}
 BALLS.FAIL={k:'FAIL',n:['Ball ratée','Failed ball'],m:'',c:0,v:1};
 const BK=Object.keys(BALLS).filter(k=>k!=='FAIL');
 const GRID=[[9,6],[11,7],[13,8],[16,10],[20,12],[24,14]];
@@ -87,6 +124,7 @@ const TEAM={
  p52:{n:['Miaouss','Meowth'],d:['Prix de vente +5 %.','Sale prices +5%.'],c:15000,k:1.9,max:25,w:'usine'},
  p137:{n:['Porygon','Porygon'],d:['Récompense des commandes +15 %.','Order rewards +15%.'],c:50000,k:1.8,max:20,w:'usine'},
  p132:{n:['Métamorph','Ditto'],d:['2 % de chance par niveau de copier la ball pressée.','2% chance per level to copy the pressed ball.'],c:3e5,k:2,max:15,w:'usine'}};
+const DUP=3; // exemplaires en plus par Pokémon, chacun ajoute la moitié de l'effet
 const CLIENTS=[['Boutique de Jadielle','Viridian Mart'],['Boutique d’Argenta','Pewter Mart'],['Centre Pokémon d’Azuria','Cerulean Pokémon Center'],['Port de Carmin','Vermilion Harbor'],['Magasin de Céladopole','Celadon Dept. Store'],['Parc Safari','Safari Zone'],['Arène de Safrania','Saffron Gym'],['Labo de Cramois’Île','Cinnabar Lab'],['Ligue Indigo','Indigo League'],['Boutique de Doublonville','Goldenrod Mart']];
 const QUESTS=[
  [['Mets un noigrume rouge et un blanc dans la cuve.','Put one red and one white Apricorn in the vat.'],s=>s.st.added>=2,20],
@@ -105,7 +143,7 @@ const QUESTS=[
  [['Pose une deuxième presse et relie-la à la caisse.','Place a second press and connect it to the crate.'],s=>presses().length>=2,1000],
  [['Fais grandir un arbre : vitesse 5 et quantité 5.','Grow a tree: speed 5 and yield 5.'],s=>s.plots.some(p=>stage(p)>=1),2500],
  [['Agrandis l’usine.','Expand the factory.'],s=>s.up.usine>=1,3000],
- [['Découvre 8 recettes à 2 noigrumes : teste tous les mélanges.','Discover 8 two-Apricorn recipes: try every mix.'],()=>knownN(2)>=8,4000],
+ [['Découvre 10 recettes à 2 noigrumes : teste tous les mélanges.','Discover 10 two-Apricorn recipes: try every mix.'],()=>knownN(2)>=10,4000],
  [['Améliore une presse en Presse avancée pour mélanger 3 noigrumes.','Upgrade a press to an Advanced press to mix 3 Apricorns.'],()=>maxSlots()>=3,8000],
  [['Fais tourner 3 presses avec 3 balls différentes.','Run 3 presses making 3 different balls.'],()=>new Set(presses().filter(p=>p.motor&&p.r).map(p=>p.r)).size>=3,10000],
  [['Découvre 10 recettes.','Discover 10 recipes.'],s=>nk()>=10,20000],
@@ -123,7 +161,7 @@ const ACH=[[['Premier client','First customer'],['Vendre 1 ball','Sell 1 ball'],
 [['Millionnaire','Millionaire'],['Gagner 1 million de ₽','Earn ₽1 million'],s=>s.st.total>=1e6],[['Milliardaire','Billionaire'],['Gagner 1 milliard de ₽','Earn ₽1 billion'],s=>s.st.total>=1e9],[['Oups','Oops'],['Rater 5 mélanges','Fail 5 mixes'],s=>s.st.fail>=5],
 [['Équipe au complet','Full team'],['Embaucher les 8 Pokémon','Hire all 8 Pokémon'],s=>Object.keys(TEAM).every(k=>s.team[k])],
 [['Coup de chance','Lucky find'],['Récolter un noigrume légendaire','Harvest a legendary Apricorn'],s=>s.st.leg>=1],[['Rien ne se perd','Waste not'],['Faire 5 composts','Make 5 composts'],s=>s.st.comp>=5],[['Cueilleur','Forager'],['Ramasser 100 baies','Pick 100 berries'],s=>s.st.berry>=100],[['Verger royal','Royal orchard'],['Avoir 10 grands arbres','Own 10 big trees'],s=>s.plots.filter(p=>stage(p)>=2).length>=10],
-[['Botaniste','Botanist'],['Réussir les 4 greffes','Complete all 4 grafts'],s=>CK.every(c=>s.unl[c])]];
+[['Botaniste','Botanist'],['Débloquer toutes les couleurs','Unlock every colour'],s=>CK.every(c=>s.unl[c])]];
 const STAR_AT=2.5e8;
 
 /* ===== ÉTAT ===== */
@@ -131,7 +169,7 @@ const DX=[1,0,-1,0],DY=[0,1,0,-1],ky=(x,y)=>x+','+y;
 let S,items=[],occ={},fx=[],sel=null,frenzy=0,incAcc=0,costAcc=0,rateT=0;
 const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
-function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),tiles:startTiles(),
+function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),dup:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
  st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
@@ -151,23 +189,29 @@ const machCost=k=>{const m=MACH[k];if(k==='sell'&&!cnt(k))return 0;return m.k?Ma
 const mUpCost=t=>{const m=MACH[t.t];return !m.up||(t.lv||0)>=m.max?Infinity:Math.round(m.up*m.uk**(t.lv||0))};
 const loadCost=()=>Math.round(120*2.5**presses().filter(p=>p.load).length);
 const motorCost=p=>p.motor>=20?Infinity:Math.round(90*1.9**p.motor);
-const motorRate=p=>p.motor?.7*1.3**(p.motor-1)*(1+.12*S.team.p81)*(on('CHERIBERRY')?1.3:1):0;
-const beltV=()=>1.6*(1+.25*S.up.tapis)*(1+.06*S.team.p66)*(on('PECHABERRY')?1.3:1);
+const dupCost=k=>!S.team[k]||S.dup[k]>=DUP?Infinity:TEAM[k].c*1000*40**S.dup[k];
+// l'équipe de l'usine doit pouvoir marcher de l'allée du bas jusqu'à une zone de vente, sinon elle s'arrête
+let access=true,accT=0;const aisle0=w=>w>10?5:3; // caisses du bas
+function checkAccess(){const[w,h]=grid(),seen=new Set(),q=[];const go=(x,y)=>{const k=ky(x,y);if(x<0||y<0||x>=w||y>h||seen.has(k)||(y<h?T(x,y):x<aisle0(w)||x>w-4))return;seen.add(k);q.push([x,y])};
+ for(let x=aisle0(w);x<=w-4;x++)go(x,h);for(const[x,y]of q){for(let d=0;d<4;d++){const t=T(x+DX[d],y+DY[d]);if(t&&t.t==='sell')return access=true}for(let d=0;d<4;d++)go(x+DX[d],y+DY[d])}return access=false}
+const tm=k=>TEAM[k].w==='usine'&&!access?0:S.team[k]*(1+.5*(S.dup[k]||0));
+const motorRate=p=>p.motor?.7*1.3**(p.motor-1)*(1+.12*tm('p81'))*(on('CHERIBERRY')?1.3:1):0;
+const beltV=()=>1.6*(1+.25*S.up.tapis)*(1+.06*tm('p66'))*(on('PECHABERRY')?1.3:1);
 const need=p=>2+p.mix.length*1.5;
-const globalMult=()=>(1+.05*S.team.p52)*(1+.15*S.stars)*(1+.01*Object.keys(S.ach).length);
+const globalMult=()=>(1+.05*tm('p52'))*(1+.15*S.stars)*(1+.01*Object.keys(S.ach).length);
 const satF=b=>{const s=S.sat[b]||0;return 1-.5*s/(s+150*1.4**S.up.pub)};
 const enh=t=>{const m=MACH[t.t];return m.e+m.s*(t.lv||0)};
 const chromaP=t=>.03+.01*(t.lv||0);
 const on=k=>S.bo[k]>0;
-const growT=(c,p)=>COL[c].g/(1+.15*S.team.p1)/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
+const growT=(c,p)=>COL[c].g/(1+.15*tm('p1'))/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
 const treeLow=p=>Math.min(p.vs||0,p.qt||0),stage=p=>Math.max(p.sz||0,treeLow(p)>=TREE.at[2]?2:treeLow(p)>=TREE.at[1]?1:0);
 const treeCost=(p,k)=>(p[k]||0)>=TREE[k].max?Infinity:Math.round(TREE[k].c*TREE[k].k**(p[k]||0));
 const yieldOf=p=>Math.floor((3+S.up.engrais+(p.qt||0))*TREE.bonus[stage(p)]);
 const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*stage(p))*(on('LUMBERRY')?3:1);
 const bSell=k=>Math.round(Math.max(BERRY[k].v,S.rate*BERRY[k].r));
-// un légendaire remplace n'importe quelle couleur : on garde la ball la plus chère possible
+// un légendaire remplace n'importe quelle couleur : on garde la ball la plus chère possible avec les couleurs débloquées
 function matchMix(m){const l=m.filter(c=>c==='L').length;if(!l)return BYMIX[mk(m)];let best;
- for(const k of BK){const r=[...BALLS[k].m];if(r.length!==m.length)continue;if(m.every(c=>{if(c==='L')return true;const i=r.indexOf(c);if(i<0)return false;r.splice(i,1);return true})&&(!best||BALLS[k].v>BALLS[best].v))best=k}return best}
+ for(const k of BK){const r=[...BALLS[k].m];if(r.length!==m.length||r.some(c=>!S.unl[c]))continue;if(m.every(c=>{if(c==='L')return true;const i=r.indexOf(c);if(i<0)return false;r.splice(i,1);return true})&&(!best||BALLS[k].v>BALLS[best].v))best=k}return best}
 const pay=c=>{if(S.money<c)return false;S.money-=c;return true};
 const earn=v=>{S.money+=v;S.run+=v;S.st.total+=v};
 const T=(x,y)=>S.tiles[ky(x,y)];
@@ -185,24 +229,24 @@ function sell(it,t,x,y){const b=BALLS[it.b];let v=b.v*it.m*globalMult()*(1+.1*(t
  v=Math.max(1,Math.round(v));earn(v);incAcc+=v;S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;
  UI.sale(x,y,v,it);
  for(const o of S.orders)if(o.b===it.b&&o.n<o.q){o.n++;if(o.n>=o.q){const r=orderPay(o);earn(r);S.st.orders++;UI.toast(L('Commande livrée','Order delivered')+` : +${fmt(r)} ₽`,'b_'+o.b,'good');S.orders=S.orders.filter(z=>z!==o)}break}}
-const orderPay=o=>Math.round(o.r*(1+.15*S.team.p137));
+const orderPay=o=>Math.round(o.r*(1+.15*tm('p137')));
 function newOrder(){const ks=BK.filter(k=>S.known[k]&&!S.orders.some(o=>o.b===k));if(!ks.length)return;
  const b=ks[Math.max(0,ks.length-1-Math.floor(Math.random()**1.5*ks.length))],q=5*(1+Math.floor(Math.random()*4+Math.min(16,S.st.orders/4)));
  S.orders.push({b,q,n:0,w:Math.floor(Math.random()*CLIENTS.length),r:Math.round(BALLS[b].v*q*1.5*globalMult())})}
 function finish(p){const id=matchMix(p.mix)||'FAIL',lg=p.mix.includes('L')&&id!=='FAIL';p.mix=[];p.prog=0;S.st.made++;
  if(id==='FAIL'){S.st.fail++;UI.toast(L('Mélange raté, la ball ne vaut presque rien.','Bad mix: this ball is nearly worthless.'),'b_FAIL','bad')}
  else{if(!S.known[id]){S.known[id]=1;UI.found(id)}p.r=id}
- p.out={b:id,g:lg?3:1,n:1+(Math.random()<.02*S.team.p132?1:0)};UI.made(p)}
+ p.out={b:id,g:lg?3:1,n:1+(Math.random()<.02*tm('p132')?1:0)};UI.made(p)}
 function autoFill(p){if(p.mix.length||!p.r)return false;const n={};for(const c of BALLS[p.r].m)n[c]=(n[c]||0)+1;
  for(const c in n)if(S.stock[c]<n[c]){if(S.auto[c]&&S.up.contrat){const q=Math.max(10,n[c]),k=q*COL[c].p;if(pay(k)){S.stock[c]+=q;costAcc+=k}else return false}else return false}
  for(const c in n)S.stock[c]-=n[c];p.mix=[...BALLS[p.r].m];return true}
 const waterP=()=>.04+.01*S.up.arro;
-function harvest(pl){const n=yieldOf(pl)+(on('RAWSTBERRY')?2:0)+Math.floor(S.team.p7/4)+(Math.random()<(S.team.p7%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
+function harvest(pl){const n=yieldOf(pl)+(on('RAWSTBERRY')?2:0)+Math.floor(tm('p7')/4)+(Math.random()<(tm('p7')%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
  for(let i=0;i<n;i++)Math.random()<rotP()?r.x++:r.q++;if(Math.random()<legP(pl)){r.l=1;if(r.q)r.q--}
  S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
 function pick(pl){const b=pl.b||[];for(const k of b){S.by[k]++;S.st.berry++}pl.b=[];return b}
 function rndBerry(){let z=Math.random()*YK.reduce((s,k)=>s+BERRY[k].w,0);return YK.find(k=>(z-=BERRY[k].w)<0)||YK[0]}
-function step(dt){simT+=dt;
+function step(dt){simT+=dt;if((accT-=dt)<=0){accT=.5;checkAccess()}
  if(frenzy>0)frenzy-=dt;
  for(const k in S.tiles){const p=S.tiles[k];if(p.t!=='press')continue;const[x,y]=k.split(',').map(Number);
   if(p.out){const nx=x+DX[p.d],ny=y+DY[p.d];if(accept(nx,ny,p.d)){const it={b:p.out.b,m:p.out.g||1,sh:0,done:{}};if(enter(it,nx,ny,p.d))items.push(it);if(--p.out.n<=0)p.out=0}}
@@ -219,7 +263,7 @@ function step(dt){simT+=dt;
  for(const k in S.bo)if((S.bo[k]-=dt)<=0)delete S.bo[k];
  for(const pl of S.plots){if(pl.t<1)pl.t=Math.min(1,pl.t+dt/growT(pl.c,pl));
   if((pl.b||(pl.b=[])).length<3){pl.bt=(pl.bt===undefined?Math.random()*.5:pl.bt)+dt*(1+.4*stage(pl))/BERRY_T;if(pl.bt>=1){pl.bt=0;pl.b.push(rndBerry())}}}
- if(S.team.p43){S.ht+=dt*S.team.p43/5;while(S.ht>=1){const r=S.plots.find(p=>p.t>=1);if(!r){S.ht=1;break}{const z=harvest(r);UI.auto(S.plots.indexOf(r),r.c,z)}S.ht-=1}}
+ if(S.team.p43){S.ht+=dt*tm('p43')/5;while(S.ht>=1){const r=S.plots.find(p=>p.t>=1);if(!r){S.ht=1;break}{const z=harvest(r);UI.auto(S.plots.indexOf(r),r.c,z)}S.ht-=1}}
  const dk=Math.exp(-dt/86);for(const b in S.sat)S.sat[b]*=dk;
  rateT+=dt;if(rateT>=2){const r=(incAcc-costAcc)/rateT;S.rate+=(r-S.rate)*.12;incAcc=costAcc=0;rateT=0;
   if(S.st.sold>=15&&S.orders.length<3)newOrder();
@@ -256,7 +300,7 @@ function hydrate(o){const f=fresh();if(o.set&&!o.set.mv)o.set={...o.set,mus:1,mv
  // balls retirées du jeu ou recettes changées (V00.08) : on rend les noigrumes et on oublie la recette
  for(const t of Object.values(o.tiles||{}))if(t.t==='press'){if(t.out&&!BALLS[t.out.b])t.out=0;const r=t.r;if(r&&!BALLS[r])t.r=null;if(r&&t.mix&&t.mix.length&&(!t.r||mk(t.mix)!==mk(BALLS[r].m))){for(const c of t.mix)if(o.stock)o.stock[c]=(o.stock[c]||0)+1;t.mix=[];t.prog=0}}
  for(const k of['known','sat'])for(const b in o[k]||{})if(!BALLS[b])delete o[k][b];if(o.orders)o.orders=o.orders.filter(q=>BALLS[q.b]);
-for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
+for(const k of['stock','by','up','team','dup','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
  for(const k in o.tiles){const t=o.tiles[k];if(t.t==='press'&&t.v===undefined)t.v=Math.min(4,o.up.cuve)}delete o.up.cuve; // avant V00.06 : cuve commune à toutes les presses
  for(const p of o.plots||[])if(p.lv!==undefined){if(p.lv&&p.vs===undefined)[p.vs,p.qt]=(p.br==='V'?[[8,2],[14,4],[18,8]]:[[3,7],[6,11],[12,14]])[p.lv-1];delete p.lv;delete p.br} // anciens niveaux d'arbre
  if(!o.tv){for(const p of o.plots||[]){const n=(p.vs||0)+(p.qt||0);if(n>=10)p.sz=n>=25?2:1}o.tv=1} // avant V00.07 : taille selon le total, on garde la taille acquise

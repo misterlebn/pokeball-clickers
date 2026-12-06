@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.10.00
+POKEBALL CLICKERS V00.11.00
 ===========================
 
 JOUER
@@ -19,8 +19,8 @@ GUIDE_EN.txt         la version anglaise
 RECETTES.md          toutes les balls et leurs noigrumes (attention, spoilers)
 outils\              script pour ranger le dossier et copier tes sprites
 sons\                les musiques (labo : usine, plaine : champs)
-sprites\ball         les 61 balls et la ball ratée (FAIL)
-sprites\noigrume     les 11 noigrumes, le légendaire et le pourri
+sprites\ball         les 89 balls de base et la ball ratée (FAIL)
+sprites\noigrume     les 14 noigrumes, le légendaire et le pourri
 sprites\baies        les 7 baies
 sprites\arbres       petit (arbuste), moyen (vitesse) et grand (quantite), dans chaque couleur
 sprites\usine        murs, sol, caisses, porte, plante
@@ -42,13 +42,13 @@ COMMENT JOUER
 3. Cultive tes noigrumes dans les Champs.
 4. Automatise : bras chargeur, moteur, achat automatique, Pokémon.
 5. Pose des machines sur le convoyeur pour vendre plus cher.
-6. Découvre les 61 recettes, puis ouvre une franchise.
+6. Découvre les 231 recettes, puis ouvre une franchise.
 
 MÉCANIQUES
 - Presses : simple 2 noigrumes, avancée 3, pro 4, experte 5, de maître 6. Pose-en autant que tu veux,
   chacune a sa recette et elles tournent en même temps. Un mauvais mélange vaut 1 ₽.
-  Pour passer à 3 noigrumes : 8 recettes à 2 et 10 000 ₽. À 4 : 10 recettes à 3 et 1,5 M. À 5 : 6 recettes à 4 et 60 M.
-  À 6 : 8 recettes à 5 et 1,5 Md.
+  Pour passer à 3 noigrumes : 10 recettes à 2 et 10 000 ₽. À 4 : 15 recettes à 3 et 2 M. À 5 : 20 recettes à 4 et 150 M.
+  À 6 : 20 recettes à 5 et 8 Md.
 - Convoyeurs, presses et machines coûtent plus cher à chaque achat.
 - Aiguillage : partage une ligne vers 2 ou 3 sorties. Croisement : deux lignes se traversent tout droit.
 - Musique : bouton ♪ en haut, volume dans Réglages.
@@ -58,7 +58,11 @@ MÉCANIQUES
   Les deux au niveau 5 : arbre moyen, récolte x1,5. Les deux au niveau 12 : grand arbre, récolte x2.
 - Nouvelles couleurs : clique sur le prix sous un noigrume grisé (bleu 200 ₽, jaune 2 500 ₽, noir 28 000 ₽...).
   Ensuite, achète-le à l'usine ou plante-le dans les Champs.
-- Greffes : violet, marine, citron et doré, contre de l'argent et des noigrumes.
+- Versions + et ++ : une recette connue avec 1 ou 2 noigrumes de plus, de ses couleurs.
+  Leur image est faite par le jeu à partir de la ball de base.
+- Pokémon : jusqu'à 4 de chaque, de plus en plus chers, +50 % d'effet chacun.
+  Ceux de l'usine s'arrêtent s'ils ne peuvent pas marcher jusqu'à une zone de vente.
+- Greffes : marron, turquoise, violet, marine, citron, doré et argenté, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3, Fraive récoltes +2,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.
 - Machines (au niveau 0) : polisseuse x1,25, peinture x1,4, laser x1,6, emballeuse x2,
