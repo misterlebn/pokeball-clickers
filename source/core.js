@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.08.00', KEY='pokeball-clickers';
+const VERSION='V00.09.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -29,22 +29,28 @@ const BERRY={ // w : fréquence, s : durée du boost, v : prix de base, r : seco
  CHERIBERRY:{n:['Baie Ceriz','Cheri Berry'],w:18,s:45,v:30,r:1.5,d:['Moteurs +30 %','Motors +30%']},
  PECHABERRY:{n:['Baie Pêcha','Pecha Berry'],w:18,s:45,v:30,r:1.5,d:['Convoyeurs +30 %','Belts +30%']},
  LEPPABERRY:{n:['Baie Mepo','Leppa Berry'],w:14,s:45,v:40,r:2,d:['Clics de presse ×3','Press clicks ×3']},
+ RAWSTBERRY:{n:['Baie Fraive','Rawst Berry'],w:14,s:45,v:40,r:2,d:['Récoltes +2 noigrumes','Harvests +2 Apricorns']},
  SITRUSBERRY:{n:['Baie Sitrus','Sitrus Berry'],w:7,s:45,v:80,r:4,d:['Ventes +25 %','Sales +25%']},
  LUMBERRY:{n:['Baie Prine','Lum Berry'],w:3,s:90,v:250,r:10,d:['Aucun pourri, légendaires ×3','No rot, legendary ×3']}};
 const YK=Object.keys(BERRY),BERRY_T=150,BOMAX=600;
 const mk=a=>[...a].sort().join('');
 const BALLS={}, BYMIX={};
-[['POKEBALL','Poké Ball','Poké Ball','RW'],['PUREBALL','Pure Ball','Pure Ball','WW'],['GREATBALL','Super Ball','Great Ball','BR'],['DIVEBALL','Scuba Ball','Dive Ball','BB'],
-['HONEYBALL','Miel Ball','Honey Ball','WY'],['FASTBALL','Speed Ball','Fast Ball','RY'],['QUICKBALL','Rapide Ball','Quick Ball','BY'],['ROCKETBALL','Rocket Ball','Rocket Ball','NR'],
+[['POKEBALL','Poké Ball','Poké Ball','RW'],['PREMIERBALL','Honor Ball','Premier Ball','WW'],['PUREBALL','Pure Ball','Pure Ball','BW'],['GREATBALL','Super Ball','Great Ball','BR'],
+['DIVEBALL','Scuba Ball','Dive Ball','BB'],['HONEYBALL','Miel Ball','Honey Ball','WY'],['FASTBALL','Speed Ball','Fast Ball','RY'],['QUICKBALL','Rapide Ball','Quick Ball','BY'],
+['SPORTBALL','Compét’Ball','Sport Ball','YY'],['PEBBLEBALL','Galet Ball','Pebble Ball','NW'],['ROCKETBALL','Rocket Ball','Rocket Ball','NR'],['HEAVYBALL','Masse Ball','Heavy Ball','NB'],
 ['ULTRABALL','Hyper Ball','Ultra Ball','NY'],['FROSTBALL','Givre Ball','Frost Ball','BBW'],['LUREBALL','Appât Ball','Lure Ball','BBR'],['SCORCHBALL','Brasier Ball','Scorch Ball','RRY'],
-['STARBALL','Étoile Ball','Star Ball','BBY'],['REPEATBALL','Bis Ball','Repeat Ball','RYY'],['TIMERBALL','Chrono Ball','Timer Ball','NRW'],['LEVELBALL','Niveau Ball','Level Ball','RYN'],
-['MOONBALL','Lune Ball','Moon Ball','BNY'],['NETBALL','Filet Ball','Net Ball','BBG'],['TRADEBALL','Échange Ball','Trade Ball','GNW'],['DUSKBALL','Sombre Ball','Dusk Ball','GNN'],
-['FRIENDBALL','Copain Ball','Friend Ball','GGR'],['NESTBALL','Faiblo Ball','Nest Ball','GGY'],['STATUSBALL','Statut Ball','Status Ball','NNYB'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
-['DUOBALL','Duo Ball','Duo Ball','PRBB'],['LOVEBALL','Love Ball','Love Ball','PPRW'],['HEALBALL','Soin Ball','Heal Ball','PPWB'],['GENDERBALL','Genre Ball','Gender Ball','PPBB'],
-['ABILITYBALL','Talent Ball','Ability Ball','VVBW'],['VIRUSBALL','Virus Ball','Virus Ball','VVPP'],['GLITCHBALL','Bug Ball','Glitch Ball','VVVP'],['MISTBALL','Brume Ball','Mist Ball','MVVW'],
-['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['CHERISHBALL','Mémoire Ball','Cherish Ball','RRRNP'],['STATEBALL','Prisme Ball','Prism Ball','VRBYN'],['DREAMBALL','Rêve Ball','Dream Ball','PPPBY'],
+['TURBOBALL','Turbo Ball','Turbo Ball','WBY'],['STARBALL','Étoile Ball','Star Ball','BBY'],['REPEATBALL','Bis Ball','Repeat Ball','RYY'],['TIMERBALL','Chrono Ball','Timer Ball','NRW'],
+['LEVELBALL','Niveau Ball','Level Ball','NRY'],['MOONBALL','Lune Ball','Moon Ball','NBY'],['NETBALL','Filet Ball','Net Ball','GBB'],['ORCHARDBALL','Verger Ball','Orchard Ball','GYR'],
+['TRADEBALL','Échange Ball','Trade Ball','GNW'],['DUSKBALL','Sombre Ball','Dusk Ball','GNN'],['FRIENDBALL','Copain Ball','Friend Ball','GGR'],['NESTBALL','Faiblo Ball','Nest Ball','GGY'],
+['MERMAIDBALL','Sirène Ball','Mermaid Ball','PBB'],['STATUSBALL','Statut Ball','Status Ball','NRYB'],['LUXURYBALL','Luxe Ball','Luxury Ball','NNRY'],['SAFARIBALL','Safari Ball','Safari Ball','GGNY'],
+['HEALBALL','Soin Ball','Heal Ball','PPWB'],['DUOBALL','Duo Ball','Duo Ball','PPRB'],['GENDERBALL','Genre Ball','Gender Ball','PPBB'],['LOVEBALL','Love Ball','Love Ball','PPPR'],
+['ABILITYBALL','Talent Ball','Ability Ball','VVBW'],['VIRUSBALL','Virus Ball','Virus Ball','VVPP'],['AMETHYSTBALL','Améthyste Ball','Amethyst Ball','VVVW'],['GLITCHBALL','Bug Ball','Glitch Ball','VVVP'],
+['MISTBALL','Brume Ball','Mist Ball','MVVW'],['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['JADEBALL','Jade Ball','Jade Ball','GGGBB'],['BURNBALL','Anti-Brûle Ball','Burn Heal Ball','PPRRR'],
+['ICEHEALBALL','Antigel Ball','Ice Heal Ball','PPBBW'],['CHERISHBALL','Mémoire Ball','Cherish Ball','PPNRR'],['PARABALL','Anti-Para Ball','Paralyze Heal Ball','PPYYY'],['DREAMBALL','Rêve Ball','Dream Ball','PPPBY'],
+['STATEBALL','Prisme Ball','Prism Ball','VVNYB'],['CARNIVALBALL','Carnaval Ball','Carnival Ball','VVGGY'],['ANTIDOTEBALL','Antidote Ball','Antidote Ball','VVPPW'],['AWAKENBALL','Réveil Ball','Awakening Ball','MMPBW'],
 ['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DDWWN'],
-['MASTERBALL','Master Ball','Master Ball','PPPBNW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],['GSBALL','GS Ball','GS Ball','DDDDWN']].forEach(([k,n,e,m])=>{
+['FULLHEALBALL','Total Soin Ball','Full Heal Ball','PPPBWW'],['MASTERBALL','Master Ball','Master Ball','VVVPPW'],['INVISIBALL','Invisible Ball','Invisible Ball','EEMWWW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],
+['GSBALL','GS Ball','GS Ball','DDDDNW']].forEach(([k,n,e,m])=>{
  const c=[...m].reduce((s,x)=>s+COL[x].p,0), v=Math.round(c*(2.6+.6*m.length)*(k==='MASTERBALL'||k==='GSBALL'?2:1));
  BALLS[k]={k,n:[n,e],m,c,v}; BYMIX[mk(m)]=k;});
 BALLS.FAIL={k:'FAIL',n:['Ball ratée','Failed ball'],m:'',c:0,v:1};
@@ -67,8 +73,9 @@ const UPS={
  tapis:{n:['Tapis rapides','Faster belts'],i:'stool',d:()=>L('Convoyeurs +25 % plus rapides.','Belts move 25% faster.'),c:350,k:2.1,max:12},
  contrat:{n:['Contrat grossiste','Supplier contract'],i:'crates',d:()=>L('Débloque l’achat automatique, couleur par couleur.','Unlocks auto-buy for each colour.'),c:400,k:1,max:1},
  usine:{n:['Agrandir l’usine','Expand the factory'],i:'cone',d:l=>l<5?L(`Passe à ${GRID[l+1][0]} × ${GRID[l+1][1]} cases.`,`Grows to ${GRID[l+1][0]} × ${GRID[l+1][1]} tiles.`):L('Taille maximale.','Maximum size.'),l:[2000,50000,1.5e6,4e7,1e9],max:5},
- parcelle:{n:['Nouvelle parcelle','New plot'],i:'tr_b_G',d:()=>L('Un arbre à noigrumes de plus dans les champs.','One more Apricorn tree in the fields.'),c:80,k:1.55,max:20},
- engrais:{n:['Engrais','Fertilizer'],i:'n_G',d:()=>L('+1 noigrume à chaque récolte.','+1 Apricorn per harvest.'),c:700,k:2.3,max:10},
+ parcelle:{n:['Nouvelle parcelle','New plot'],i:'seed',d:()=>L('Un arbre à noigrumes de plus dans les champs.','One more Apricorn tree in the fields.'),c:80,k:1.55,max:20},
+ engrais:{n:['Engrais','Fertilizer'],i:'mulch',d:()=>L('+1 noigrume à chaque récolte.','+1 Apricorn per harvest.'),c:700,k:2.3,max:10},
+ arro:{n:['Carapuce à O','Squirt Bottle'],i:'bottle',d:l=>L(`Arroser un arbre le fait avancer de ${4+l} %.`,`Watering a tree moves it ${4+l}% forward.`)+(l<10?L(' +1 par niveau.',' +1 per level.'):''),c:150,k:2,max:10},
  pub:{n:['Publicité','Advertising'],i:'gold',d:()=>L('Les prix baissent moins quand tu vends beaucoup de la même ball.','Prices drop less when you sell a lot of the same ball.'),c:3000,k:2.5,max:10}};
 const TEAM={
  p1:{n:['Bulbizarre','Bulbasaur'],d:['Les arbres poussent 15 % plus vite.','Trees grow 15% faster.'],c:250,k:1.7,max:25,w:'champs'},
@@ -102,8 +109,8 @@ const QUESTS=[
  [['Découvre 10 recettes.','Discover 10 recipes.'],s=>nk()>=10,20000],
  [['Pose une gravure laser.','Place a laser engraver.'],s=>has('laser'),40000],
  [['Vends une ball chromatique.','Sell a shiny ball.'],s=>s.st.shiny>=1,1e6],
- [['Fabrique une Master Ball.','Craft a Master Ball.'],s=>s.known.MASTERBALL,2e7],
- [['Greffe un noigrume violet.','Graft a purple Apricorn.'],s=>s.unl.V,5e7],
+ [['Greffe un noigrume violet.','Graft a purple Apricorn.'],s=>s.unl.V,2e7],
+ [['Fabrique une Master Ball.','Craft a Master Ball.'],s=>s.known.MASTERBALL,5e7],
  [['Ouvre une franchise (onglet Succès).','Open a franchise (Awards tab).'],s=>s.stars>=1,0]];
 const ACH=[[['Premier client','First customer'],['Vendre 1 ball','Sell 1 ball'],s=>s.st.sold>=1],[['Petit atelier','Small workshop'],['Vendre 100 balls','Sell 100 balls'],s=>s.st.sold>=100],[['Grande série','Mass production'],['Vendre 2 500 balls','Sell 2,500 balls'],s=>s.st.sold>=2500],[['Industriel','Industrialist'],['Vendre 50 000 balls','Sell 50,000 balls'],s=>s.st.sold>=5e4],
 [['Mains d’acier','Hands of steel'],['500 clics sur la presse','500 press clicks'],s=>s.st.clicks>=500],[['Infatigable','Tireless'],['5 000 clics sur la presse','5,000 press clicks'],s=>s.st.clicks>=5000],
@@ -184,7 +191,8 @@ function finish(p){const id=matchMix(p.mix)||'FAIL',lg=p.mix.includes('L')&&id!=
 function autoFill(p){if(p.mix.length||!p.r)return false;const n={};for(const c of BALLS[p.r].m)n[c]=(n[c]||0)+1;
  for(const c in n)if(S.stock[c]<n[c]){if(S.auto[c]&&S.up.contrat){const q=Math.max(10,n[c]),k=q*COL[c].p;if(pay(k)){S.stock[c]+=q;costAcc+=k}else return false}else return false}
  for(const c in n)S.stock[c]-=n[c];p.mix=[...BALLS[p.r].m];return true}
-function harvest(pl){const n=yieldOf(pl)+Math.floor(S.team.p7/4)+(Math.random()<(S.team.p7%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
+const waterP=()=>.04+.01*S.up.arro;
+function harvest(pl){const n=yieldOf(pl)+(on('RAWSTBERRY')?2:0)+Math.floor(S.team.p7/4)+(Math.random()<(S.team.p7%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
  for(let i=0;i<n;i++)Math.random()<rotP()?r.x++:r.q++;if(Math.random()<legP(pl)){r.l=1;if(r.q)r.q--}
  S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
 function pick(pl){const b=pl.b||[];for(const k of b){S.by[k]++;S.st.berry++}pl.b=[];return b}
