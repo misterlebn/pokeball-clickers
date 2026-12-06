@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.06.00
+POKEBALL CLICKERS V00.07.00
 ===========================
 
 PLAY
@@ -28,7 +28,7 @@ MECHANICS
 - Rotten: 8% per harvested Apricorn. 10 rotten = compost, trees +50% for 60 s.
 - Legendary: 1% per harvest, +0.5% per tree size. Replaces any colour, ball sells for x3.
 - Trees: Speed (20 levels, +12% each) and Yield (15 levels, +1 Apricorn each).
-  Total 10: medium tree, harvest x1.5. Total 25: big tree, harvest x2.
+  Both at level 5: medium tree, harvest x1.5. Both at level 12: big tree, harvest x2.
 - Grafts: purple, navy, lime and golden, for money and Apricorns.
 - Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3,
   Sitrus sales +25%, Lum no rot and legendary x3.

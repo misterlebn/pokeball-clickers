@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.06.00
+POKEBALL CLICKERS V00.07.00
 ===========================
 
 JOUER
@@ -16,6 +16,8 @@ CONTENU DU DOSSIER
 index.html           le jeu
 GUIDE.txt            ce fichier
 GUIDE_EN.txt         la version anglaise
+RECETTES.md          toutes les balls et leurs noigrumes (attention, spoilers)
+outils\              script pour ranger le dossier et copier tes sprites
 sons\                les musiques (labo : usine, plaine : champs)
 sprites\ball         les 34 balls et la ball ratée (FAIL)
 sprites\noigrume     les 11 noigrumes, le légendaire et le pourri
@@ -48,7 +50,7 @@ MÉCANIQUES
 - Pourri : 8 % par noigrume récolté. 10 pourris = compost, arbres +50 % pendant 60 s.
 - Légendaire : 1 % par récolte, +0,5 % par taille d'arbre. Remplace toute couleur, ball vendue x3.
 - Arbres : Vitesse (20 niveaux, +12 % chacun) et Quantité (15 niveaux, +1 noigrume chacun).
-  Total 10 : arbre moyen, récolte x1,5. Total 25 : grand arbre, récolte x2.
+  Les deux au niveau 5 : arbre moyen, récolte x1,5. Les deux au niveau 12 : grand arbre, récolte x2.
 - Greffes : violet, marine, citron et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.

@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.06.00', KEY='pokeball-clickers';
+const VERSION='V00.07.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -18,8 +18,8 @@ const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x
  D:{n:['Doré','Golden'],p:6000,u:4e10,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
 const CK=Object.keys(COL);
 const LEG={n:['Légendaire','Legendary'],h:'#ffe27a'},colOf=c=>COL[c]||LEG;
-const TREE={ // deux améliorations par arbre ; la taille change quand leur total atteint at[]
- names:[['Petit arbre','Small tree'],['Arbre moyen','Medium tree'],['Grand arbre','Big tree']],at:[0,10,25],bonus:[1,1.5,2],
+const TREE={ // vitesse et quantité ont chacune leur niveau ; l'arbre grandit quand les DEUX atteignent at[]
+ names:[['Petit arbre','Small tree'],['Arbre moyen','Medium tree'],['Grand arbre','Big tree']],at:[0,5,12],bonus:[1,1.5,2],
  vs:{n:['Vitesse','Speed'],c:40,k:1.6,max:20,e:.12},qt:{n:['Quantité','Yield'],c:60,k:1.7,max:15}};
 const VAT={ // modèles de presse : nombre de noigrumes, prix pour passer au modèle
  n:[['Presse simple','Basic press'],['Presse avancée','Advanced press'],['Presse pro','Pro press'],['Presse experte','Expert press'],['Presse de maître','Master press']],c:[0,900,40000,2e6,7e7],h:['#c44d4d','#4f78b8','#3f9a6a','#d39a2c','#7d4fb5']};
@@ -94,7 +94,7 @@ const QUESTS=[
  [['Termine une commande.','Complete an order.'],s=>s.st.orders>=1,600],
  [['Pose une deuxième presse et relie-la à la caisse.','Place a second press and connect it to the crate.'],s=>presses().length>=2,1000],
  [['Améliore une presse en Presse avancée pour mélanger 3 noigrumes.','Upgrade a press to an Advanced press to mix 3 Apricorns.'],()=>maxSlots()>=3,1500],
- [['Fais grandir un arbre en arbre moyen : 10 améliorations.','Grow a tree into a medium tree: 10 upgrades.'],s=>s.plots.some(p=>stage(p)>=1),2500],
+ [['Fais grandir un arbre : vitesse 5 et quantité 5.','Grow a tree: speed 5 and yield 5.'],s=>s.plots.some(p=>stage(p)>=1),2500],
  [['Agrandis l’usine.','Expand the factory.'],s=>s.up.usine>=1,3000],
  [['Fais tourner 3 presses avec 3 balls différentes.','Run 3 presses making 3 different balls.'],()=>new Set(presses().filter(p=>p.motor&&p.r).map(p=>p.r)).size>=3,10000],
  [['Découvre 10 recettes.','Discover 10 recipes.'],s=>nk()>=10,20000],
@@ -120,7 +120,7 @@ const DX=[1,0,-1,0],DY=[0,1,0,-1],ky=(x,y)=>x+','+y;
 let S,items=[],occ={},fx=[],sel=null,frenzy=0,incAcc=0,costAcc=0,rateT=0;
 const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
-function fresh(o){return{v:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),tiles:startTiles(),
+function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
  st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:0,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
@@ -146,7 +146,7 @@ const enh=t=>{const m=MACH[t.t];return m.e+m.s*(t.lv||0)};
 const chromaP=t=>.03+.01*(t.lv||0);
 const on=k=>S.bo[k]>0;
 const growT=(c,p)=>COL[c].g/(1+.15*S.team.p1)/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
-const treeLv=p=>(p.vs||0)+(p.qt||0),stage=p=>treeLv(p)>=TREE.at[2]?2:treeLv(p)>=TREE.at[1]?1:0;
+const treeLow=p=>Math.min(p.vs||0,p.qt||0),stage=p=>Math.max(p.sz||0,treeLow(p)>=TREE.at[2]?2:treeLow(p)>=TREE.at[1]?1:0);
 const treeCost=(p,k)=>(p[k]||0)>=TREE[k].max?Infinity:Math.round(TREE[k].c*TREE[k].k**(p[k]||0));
 const yieldOf=p=>Math.floor((3+S.up.engrais+(p.qt||0))*TREE.bonus[stage(p)]);
 const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*stage(p))*(on('LUMBERRY')?3:1);
@@ -204,7 +204,7 @@ function step(dt){simT+=dt;
  for(const k in S.bo)if((S.bo[k]-=dt)<=0)delete S.bo[k];
  for(const pl of S.plots){if(pl.t<1)pl.t=Math.min(1,pl.t+dt/growT(pl.c,pl));
   if((pl.b||(pl.b=[])).length<3){pl.bt=(pl.bt===undefined?Math.random()*.5:pl.bt)+dt*(1+.4*stage(pl))/BERRY_T;if(pl.bt>=1){pl.bt=0;pl.b.push(rndBerry())}}}
- if(S.team.p43){S.ht+=dt*S.team.p43/5;while(S.ht>=1){const r=S.plots.find(p=>p.t>=1);if(!r){S.ht=1;break}harvest(r);S.ht-=1}}
+ if(S.team.p43){S.ht+=dt*S.team.p43/5;while(S.ht>=1){const r=S.plots.find(p=>p.t>=1);if(!r){S.ht=1;break}{const z=harvest(r);UI.auto(S.plots.indexOf(r),r.c,z)}S.ht-=1}}
  const dk=Math.exp(-dt/86);for(const b in S.sat)S.sat[b]*=dk;
  rateT+=dt;if(rateT>=2){const r=(incAcc-costAcc)/rateT;S.rate+=(r-S.rate)*.12;incAcc=costAcc=0;rateT=0;
   if(S.st.sold>=15&&S.orders.length<3)newOrder();
@@ -239,6 +239,7 @@ function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,
 function hydrate(o){const f=fresh();for(const k of['stock','by','up','team','st','set'])o[k]={...f[k],...o[k]};o.up.cuve=o.up.cuve||0;
  for(const k in o.tiles){const t=o.tiles[k];if(t.t==='press'&&t.v===undefined)t.v=Math.min(4,o.up.cuve)}delete o.up.cuve; // avant V00.06 : cuve commune à toutes les presses
  for(const p of o.plots||[])if(p.lv!==undefined){if(p.lv&&p.vs===undefined)[p.vs,p.qt]=(p.br==='V'?[[8,2],[14,4],[18,8]]:[[3,7],[6,11],[12,14]])[p.lv-1];delete p.lv;delete p.br} // anciens niveaux d'arbre
+ if(!o.tv){for(const p of o.plots||[]){const n=(p.vs||0)+(p.qt||0);if(n>=10)p.sz=n>=25?2:1}o.tv=1} // avant V00.07 : taille selon le total, on garde la taille acquise
  return{...f,...o}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=o&&o.tiles?hydrate(o):fresh();items=[];occ={};sel=Object.keys(S.tiles).find(k=>S.tiles[k].t==='press');return !!o}
 function offline(){const dt=Math.min(8*3600,(Date.now()-S.last)/1000);S.last=Date.now();if(dt<60)return 0;for(const p of S.plots)p.t=Math.min(1,p.t+dt/growT(p.c,p));
