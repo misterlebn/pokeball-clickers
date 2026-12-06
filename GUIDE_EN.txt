@@ -1,9 +1,9 @@
-POKEBALL CLICKERS V00.11.00
+POKEBALL CLICKERS V00.11.01
 ===========================
 
 PLAY
 Double-click index.html. Use the EN / FR button at the top to change language.
-The game saves itself in your browser. Settings > Export gives you a save code.
+The game saves itself in your browser. Sign in with Google to find it everywhere.
 
 GOOGLE ACCOUNT AND DISCORD
 Account button at the top: Google sign-in and an online save every minute, shared by all your

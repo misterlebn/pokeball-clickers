@@ -1,9 +1,9 @@
-POKEBALL CLICKERS V00.11.00
+POKEBALL CLICKERS V00.11.01
 ===========================
 
 JOUER
 Double-clique sur index.html. Bouton EN / FR en haut pour la langue.
-La partie s'enregistre dans le navigateur. Réglages > Exporter donne un code de sauvegarde.
+La partie s'enregistre dans le navigateur. Connecte-toi avec Google pour la retrouver partout.
 Garde le dossier au même endroit et le même navigateur pour retrouver ta partie.
 
 COMPTE GOOGLE ET DISCORD
@@ -33,7 +33,6 @@ sprites\interface    boutons et pages (_p = bouton enfoncé)
 CHANGER UN SPRITE
 Remplace le fichier en gardant exactement le même nom, puis recharge la page.
 Encore provisoire : la baie Prine (LUMBERRY).
-Un sprite importé depuis Réglages passe avant celui du dossier.
 Les images de sprites\interface font 14 x 14 pixels, bords de 4 pixels (page : 20 x 20, bords de 5).
 
 COMMENT JOUER
