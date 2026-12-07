@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.11.02
+POKEBALL CLICKERS V00.12.00
 ===========================
 
 JOUER
@@ -17,7 +17,6 @@ index.html           le jeu
 GUIDE.txt            ce fichier
 GUIDE_EN.txt         la version anglaise
 RECETTES.md          toutes les balls et leurs noigrumes (attention, spoilers)
-outils\              script pour ranger le dossier et copier tes sprites
 sons\                les musiques (labo : usine, plaine : champs)
 sprites\ball         les 89 balls de base et la ball ratée (FAIL)
 sprites\noigrume     les 14 noigrumes, le légendaire et le pourri
@@ -61,6 +60,14 @@ MÉCANIQUES
   Leur image est faite par le jeu à partir de la ball de base.
 - Pokémon : jusqu'à 4 de chaque, de plus en plus chers, +50 % d'effet chacun.
   Ceux de l'usine s'arrêtent s'ils ne peuvent pas marcher jusqu'à une zone de vente.
+- Carnet d'essais : le jeu note les mélanges ratés (croix rouge) et refuse de les refaire.
+- Évolutions : Machoc, Bulbizarre et les autres évoluent à certains niveaux, effet +25 % à chaque fois.
+- Étoiles : après une franchise, elles achètent des bonus permanents (onglet Succès).
+- Événements : client pressé (une ball payée x5) et Team Rocket (clique sur les sbires, Machoc t'aide).
+- Collections : toutes les balls d'une couleur = ventes +5 %, une ball avec sa + et sa ++ = +10 %.
+- Missions du jour : 3 par jour, les 3 réussies donnent un légendaire.
+- Copier : recopie une presse avec ses convoyeurs et ses machines.
+- Classement en ligne : choisis un pseudo après t'être connecté avec Google.
 - Greffes : marron, turquoise, violet, marine, citron, argenté et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3, Fraive récoltes +2,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.

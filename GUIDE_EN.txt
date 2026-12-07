@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.11.02
+POKEBALL CLICKERS V00.12.00
 ===========================
 
 PLAY
@@ -39,6 +39,14 @@ MECHANICS
 - + and ++ versions: a known recipe with 1 or 2 more Apricorns of its own colours.
 - Pokémon: up to 4 of each, at rising prices, +50% effect each.
   The factory team stops if it can't walk to a shipping crate.
+- Notebook: the game records failed mixes (red cross) and won't let you repeat them.
+- Evolutions: your Pokémon evolve at certain levels, effect +25% each time.
+- Stars: after a franchise, they buy permanent bonuses (Awards tab).
+- Events: customer in a rush (one ball pays x5) and Team Rocket (click the grunts, Machop helps).
+- Collections: every ball of a colour = sales +5%, a ball with its + and ++ = +10%.
+- Daily missions: 3 a day, all 3 give a legendary Apricorn.
+- Copy: duplicates a press with its belts and machines.
+- Online leaderboard: pick a nickname after signing in with Google.
 - Grafts: brown, turquoise, purple, navy, lime, silver and golden, for money and Apricorns.
 - Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3, Rawst harvests +2,
   Sitrus sales +25%, Lum no rot and legendary x3.

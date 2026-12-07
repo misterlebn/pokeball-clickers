@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.11.02', KEY='pokeball-clickers';
+const VERSION='V00.12.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -151,7 +151,9 @@ const QUESTS=[
  [['Vends une ball chromatique.','Sell a shiny ball.'],s=>s.st.shiny>=1,1e6],
  [['Greffe un noigrume violet.','Graft a purple Apricorn.'],s=>s.unl.V,2e7],
  [['Fabrique une Master Ball.','Craft a Master Ball.'],s=>s.known.MASTERBALL,5e7],
- [['Ouvre une franchise (onglet Succès).','Open a franchise (Awards tab).'],s=>s.stars>=1,0]];
+ [['Ouvre une franchise (onglet Succès).','Open a franchise (Awards tab).'],s=>s.stars>=1,0],
+ [['Dépense une étoile dans l’onglet Succès.','Spend a star in the Awards tab.'],s=>Object.values(s.perk).some(x=>x),5000],
+ [['Complète la collection d’une couleur (onglet Recettes, ★).','Complete a colour collection (Recipes tab, ★).'],()=>CO.s>0,50000]];
 const ACH=[[['Premier client','First customer'],['Vendre 1 ball','Sell 1 ball'],s=>s.st.sold>=1],[['Petit atelier','Small workshop'],['Vendre 100 balls','Sell 100 balls'],s=>s.st.sold>=100],[['Grande série','Mass production'],['Vendre 2 500 balls','Sell 2,500 balls'],s=>s.st.sold>=2500],[['Industriel','Industrialist'],['Vendre 50 000 balls','Sell 50,000 balls'],s=>s.st.sold>=5e4],
 [['Mains d’acier','Hands of steel'],['500 clics sur la presse','500 press clicks'],s=>s.st.clicks>=500],[['Infatigable','Tireless'],['5 000 clics sur la presse','5,000 press clicks'],s=>s.st.clicks>=5000],
 [['Main verte','Green thumb'],['Récolter 100 noigrumes','Harvest 100 Apricorns'],s=>s.st.fruit>=100],[['Verger','Orchard'],['Récolter 5 000 noigrumes','Harvest 5,000 Apricorns'],s=>s.st.fruit>=5000],
@@ -161,7 +163,8 @@ const ACH=[[['Premier client','First customer'],['Vendre 1 ball','Sell 1 ball'],
 [['Millionnaire','Millionaire'],['Gagner 1 million de ₽','Earn ₽1 million'],s=>s.st.total>=1e6],[['Milliardaire','Billionaire'],['Gagner 1 milliard de ₽','Earn ₽1 billion'],s=>s.st.total>=1e9],[['Oups','Oops'],['Rater 5 mélanges','Fail 5 mixes'],s=>s.st.fail>=5],
 [['Équipe au complet','Full team'],['Embaucher les 8 Pokémon','Hire all 8 Pokémon'],s=>Object.keys(TEAM).every(k=>s.team[k])],
 [['Coup de chance','Lucky find'],['Récolter un noigrume légendaire','Harvest a legendary Apricorn'],s=>s.st.leg>=1],[['Rien ne se perd','Waste not'],['Faire 5 composts','Make 5 composts'],s=>s.st.comp>=5],[['Cueilleur','Forager'],['Ramasser 100 baies','Pick 100 berries'],s=>s.st.berry>=100],[['Verger royal','Royal orchard'],['Avoir 10 grands arbres','Own 10 big trees'],s=>s.plots.filter(p=>stage(p)>=2).length>=10],
-[['Botaniste','Botanist'],['Débloquer toutes les couleurs','Unlock every colour'],s=>CK.every(c=>s.unl[c])]];
+[['Botaniste','Botanist'],['Débloquer toutes les couleurs','Unlock every colour'],s=>CK.every(c=>s.unl[c])],
+[['Garde du corps','Bodyguard'],['Chasser 10 fois la Team Rocket','Chase off Team Rocket 10 times'],s=>s.st.rocket>=10],[['Dernière évolution','Final form'],['Avoir un Mackogneur','Own a Machamp'],()=>evo('p66')>=2],[['Collectionneur','Collector'],['Compléter 5 collections de couleur','Complete 5 colour collections'],()=>CO.s>=5],[['Employé du mois','Employee of the month'],['Réussir 30 missions du jour','Complete 30 daily missions'],s=>s.st.day>=30],[['Carnet bien rempli','Full notebook'],['Noter 100 mélanges ratés','Record 100 failed mixes'],s=>Object.keys(s.bad).length>=100]];
 const STAR_AT=2.5e8;
 
 /* ===== ÉTAT ===== */
@@ -171,7 +174,8 @@ const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),dup:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
- st:{total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
+ perk:{},bad:{},day:null,got:null,
+ st:{rocket:0,rush:0,day:0,total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
 const cnt=k=>Object.values(S.tiles).filter(t=>t.t===k).length;
@@ -185,7 +189,7 @@ const pressCost=v=>machCost('press')+VAT.c.slice(1,v+1).reduce((a,b)=>a+b,0);
 const grid=()=>GRID[S.up.usine];
 const upCost=k=>{const u=UPS[k],l=S.up[k];return l>=u.max?Infinity:u.l?u.l[l]:Math.round(u.c*u.k**l)};
 const teamCost=k=>S.team[k]>=TEAM[k].max?Infinity:Math.round(TEAM[k].c*TEAM[k].k**S.team[k]);
-const machCost=k=>{const m=MACH[k];if(k==='sell'&&!cnt(k))return 0;return m.k?Math.round(m.c*m.k**Math.max(0,cnt(k)-(k==='press'||k==='sell'?1:k==='belt'?4:0))):m.c};
+const machCost=(k,more=0)=>{const m=MACH[k],n=cnt(k)+more;if(k==='sell'&&!n)return 0;return m.k?Math.round(m.c*m.k**Math.max(0,n-(k==='press'||k==='sell'?1:k==='belt'?4:0))):m.c};
 const mUpCost=t=>{const m=MACH[t.t];return !m.up||(t.lv||0)>=m.max?Infinity:Math.round(m.up*m.uk**(t.lv||0))};
 const loadCost=()=>Math.round(120*2.5**presses().filter(p=>p.load).length);
 const motorCost=p=>p.motor>=20?Infinity:Math.round(90*1.9**p.motor);
@@ -194,20 +198,20 @@ const dupCost=k=>!S.team[k]||S.dup[k]>=DUP?Infinity:TEAM[k].c*1000*40**S.dup[k];
 let access=true,accT=0;const aisle0=w=>w>10?5:3; // caisses du bas
 function checkAccess(){const[w,h]=grid(),seen=new Set(),q=[];const go=(x,y)=>{const k=ky(x,y);if(x<0||y<0||x>=w||y>h||seen.has(k)||(y<h?T(x,y):x<aisle0(w)||x>w-4))return;seen.add(k);q.push([x,y])};
  for(let x=aisle0(w);x<=w-4;x++)go(x,h);for(const[x,y]of q){for(let d=0;d<4;d++){const t=T(x+DX[d],y+DY[d]);if(t&&t.t==='sell')return access=true}for(let d=0;d<4;d++)go(x+DX[d],y+DY[d])}return access=false}
-const tm=k=>TEAM[k].w==='usine'&&!access?0:S.team[k]*(1+.5*(S.dup[k]||0));
+const tm=k=>TEAM[k].w==='usine'&&!access?0:S.team[k]*(1+.5*(S.dup[k]||0))*(1+EVOB*evo(k));
 const motorRate=p=>p.motor?.7*1.3**(p.motor-1)*(1+.12*tm('p81'))*(on('CHERIBERRY')?1.3:1):0;
 const beltV=()=>1.6*(1+.25*S.up.tapis)*(1+.06*tm('p66'))*(on('PECHABERRY')?1.3:1);
 const need=p=>2+p.mix.length*1.5;
-const globalMult=()=>(1+.05*tm('p52'))*(1+.15*S.stars)*(1+.01*Object.keys(S.ach).length);
+const globalMult=()=>(1+.05*tm('p52'))*(1+.15*S.stars)*(1+.01*Object.keys(S.ach).length)*(1+SETB*CO.s);
 const satF=b=>{const s=S.sat[b]||0;return 1-.5*s/(s+150*1.4**S.up.pub)};
 const enh=t=>{const m=MACH[t.t];return m.e+m.s*(t.lv||0)};
 const chromaP=t=>.03+.01*(t.lv||0);
 const on=k=>S.bo[k]>0;
-const growT=(c,p)=>COL[c].g/(1+.15*tm('p1'))/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
+const growT=(c,p)=>COL[c].g/(1+.15*tm('p1'))/(1+.1*perk('arb'))/(on('ORANBERRY')?1.25:1)/(on('COMPOST')?1.5:1)/(1+TREE.vs.e*((p&&p.vs)||0));
 const treeLow=p=>Math.min(p.vs||0,p.qt||0),stage=p=>Math.max(p.sz||0,treeLow(p)>=TREE.at[2]?2:treeLow(p)>=TREE.at[1]?1:0);
 const treeCost=(p,k)=>(p[k]||0)>=TREE[k].max?Infinity:Math.round(TREE[k].c*TREE[k].k**(p[k]||0));
 const yieldOf=p=>Math.floor((3+S.up.engrais+(p.qt||0))*TREE.bonus[stage(p)]);
-const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*stage(p))*(on('LUMBERRY')?3:1);
+const rotP=()=>on('LUMBERRY')?0:ROT, legP=p=>(LEGP+LEGLV*stage(p))*(on('LUMBERRY')?3:1)*(1+.25*perk('leg'));
 const bSell=k=>Math.round(Math.max(BERRY[k].v,S.rate*BERRY[k].r));
 // un légendaire remplace n'importe quelle couleur : on garde la ball la plus chère possible avec les couleurs débloquées
 function matchMix(m){const l=m.filter(c=>c==='L').length;if(!l)return BYMIX[mk(m)];let best;
@@ -225,15 +229,16 @@ function canEnter(x,y,dir){const t=T(x,y);if(!t||t.t==='press')return false;if(t
  if(occ[ky(x,y)])return false;if(t.t==='split'||t.t==='cross')return true;return (t.d+2)%4!==dir}
 function enter(it,x,y,dir){const t=T(x,y);if(t.t==='sell'){sell(it,t,x,y);return false}
  const q=LANE[ky(x,y)];if(q){q.s[dir]=simT;q.w[dir]=-9}it.x=x;it.y=y;it.f=dir;it.o=t.t==='cross'?dir:t.t==='split'?dir:t.d;it.t=0;it.ap=0;occ[ky(x,y)]=it;return true}
-function sell(it,t,x,y){const b=BALLS[it.b];let v=b.v*it.m*globalMult()*(1+.1*(t.lv||0))*satF(it.b)*(it.sh?10:1)*(on('SITRUSBERRY')?1.25:1)*(frenzy>0?5:1);
- v=Math.max(1,Math.round(v));earn(v);incAcc+=v;S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;
+function sell(it,t,x,y){const b=BALLS[it.b];let v=b.v*it.m*globalMult()*(1+.1*(t.lv||0))*satF(it.b)*(it.sh?10:1)*(on('SITRUSBERRY')?1.25:1)*(frenzy>0?5:1)*(CO.f[b.of||it.b]?1+FAMB:1);const rush=ev&&ev.t==='rush'&&ev.b===it.b;if(rush)v*=5;
+ v=Math.max(1,Math.round(v));earn(v);incAcc+=v;S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;if(rush){ev.v+=v;S.st.rush++}
  UI.sale(x,y,v,it);
  for(const o of S.orders)if(o.b===it.b&&o.n<o.q){o.n++;if(o.n>=o.q){const r=orderPay(o);earn(r);S.st.orders++;UI.toast(L('Commande livrée','Order delivered')+` : +${fmt(r)} ₽`,'b_'+o.b,'good');S.orders=S.orders.filter(z=>z!==o)}break}}
 const orderPay=o=>Math.round(o.r*(1+.15*tm('p137')));
 function newOrder(){const ks=BK.filter(k=>S.known[k]&&!S.orders.some(o=>o.b===k));if(!ks.length)return;
  const b=ks[Math.max(0,ks.length-1-Math.floor(Math.random()**1.5*ks.length))],q=5*(1+Math.floor(Math.random()*4+Math.min(16,S.st.orders/4)));
  S.orders.push({b,q,n:0,w:Math.floor(Math.random()*CLIENTS.length),r:Math.round(BALLS[b].v*q*1.5*globalMult())})}
-function finish(p){const id=matchMix(p.mix)||'FAIL',lg=p.mix.includes('L')&&id!=='FAIL';p.mix=[];p.prog=0;S.st.made++;
+function finish(p){const id=matchMix(p.mix)||'FAIL',lg=p.mix.includes('L')&&id!=='FAIL';if(id==='FAIL'&&!p.mix.includes('L'))S.bad[mk(p.mix)]=1; // carnet d'essais
+ p.mix=[];p.prog=0;S.st.made++;
  if(id==='FAIL'){S.st.fail++;UI.toast(L('Mélange raté, la ball ne vaut presque rien.','Bad mix: this ball is nearly worthless.'),'b_FAIL','bad')}
  else{if(!S.known[id]){S.known[id]=1;UI.found(id)}p.r=id}
  p.out={b:id,g:lg?3:1,n:1+(Math.random()<.02*tm('p132')?1:0)};UI.made(p)}
@@ -246,7 +251,7 @@ function harvest(pl){const n=yieldOf(pl)+(on('RAWSTBERRY')?2:0)+Math.floor(tm('p
  S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
 function pick(pl){const b=pl.b||[];for(const k of b){S.by[k]++;S.st.berry++}pl.b=[];return b}
 function rndBerry(){let z=Math.random()*YK.reduce((s,k)=>s+BERRY[k].w,0);return YK.find(k=>(z-=BERRY[k].w)<0)||YK[0]}
-function step(dt){simT+=dt;if((accT-=dt)<=0){accT=.5;checkAccess()}
+function step(dt){simT+=dt;if((accT-=dt)<=0){accT=.5;checkAccess();collUp();dayUp()}evStep(dt);
  if(frenzy>0)frenzy-=dt;
  for(const k in S.tiles){const p=S.tiles[k];if(p.t!=='press')continue;const[x,y]=k.split(',').map(Number);
   if(p.out){const nx=x+DX[p.d],ny=y+DY[p.d];if(accept(nx,ny,p.d)){const it={b:p.out.b,m:p.out.g||1,sh:0,done:{}};if(enter(it,nx,ny,p.d))items.push(it);if(--p.out.n<=0)p.out=0}}
@@ -290,12 +295,13 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,gift:k.gift});items=[];occ={};sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
 function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function hydrate(o){const f=fresh();if(o.set&&!o.set.mv)o.set={...o.set,mus:1,mv:1}; // V00.10 : musique activée par défaut
+function hydrate(o){const f=fresh();for(const k in o.bad||{})if(BYMIX[k])delete o.bad[k]; // recettes ajoutées depuis
+if(o.set&&!o.set.mv)o.set={...o.set,mus:1,mv:1}; // V00.10 : musique activée par défaut
 
  // balls retirées du jeu ou recettes changées (V00.08) : on rend les noigrumes et on oublie la recette
  for(const t of Object.values(o.tiles||{}))if(t.t==='press'){if(t.out&&!BALLS[t.out.b])t.out=0;const r=t.r;if(r&&!BALLS[r])t.r=null;if(r&&t.mix&&t.mix.length&&(!t.r||mk(t.mix)!==mk(BALLS[r].m))){for(const c of t.mix)if(o.stock)o.stock[c]=(o.stock[c]||0)+1;t.mix=[];t.prog=0}}
@@ -307,6 +313,6 @@ for(const k of['stock','by','up','team','dup','st','set'])o[k]={...f[k],...o[k]}
  return{...f,...o}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=o&&o.tiles?hydrate(o):fresh();items=[];occ={};sel=Object.keys(S.tiles).find(k=>S.tiles[k].t==='press');return !!o}
 function offline(){const dt=Math.min(8*3600,(Date.now()-S.last)/1000);S.last=Date.now();if(dt<60)return 0;for(const p of S.plots)p.t=Math.min(1,p.t+dt/growT(p.c,p));
- const auto=presses().some(p=>p.motor&&p.load);const g=auto?Math.max(0,Math.round(S.rate*dt*.5)):0;if(g)earn(g);return{g,dt}}
+ const auto=presses().some(p=>p.motor&&p.load);const g=auto?Math.max(0,Math.round(S.rate*dt*(.5+.1*perk('off')))):0;if(g)earn(g);return{g,dt}}
 function fmt(n){if(n===Infinity)return'max';const a=Math.abs(n);if(a<1e4)return Math.floor(n).toLocaleString(L('fr-FR','en-US'));
  const u=EN?['k','M','B','T','Qa','Qi','Sx']:['k','M','Md','Bn','Bd','Tn','Td'];let i=-1;let v=n;while(Math.abs(v)>=1000&&i<u.length-1){v/=1000;i++}return v.toLocaleString(L('fr-FR','en-US'),{maximumFractionDigits:v<100?1:0})+' '+u[i]}
