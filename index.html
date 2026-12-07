@@ -164,7 +164,7 @@ const ASSETS={"bronze":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAASCA
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.11.01', KEY='pokeball-clickers';
+const VERSION='V00.11.02', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -179,8 +179,8 @@ const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x
  V:{n:['Violet','Purple'],p:430,u:1e9,x:{R:150,B:150},g:210,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
  M:{n:['Marine','Navy'],p:1000,u:8e9,x:{B:250,N:250},g:240,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
  E:{n:['Citron','Lime'],p:2400,u:5e10,x:{Y:400,G:400},g:300,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
- D:{n:['Doré','Golden'],p:6000,u:4e11,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')},
- A:{n:['Argenté','Silver'],p:15000,u:3e12,x:{W:1500,N:800,D:400,L:5},g:420,h:'#b9c6dc',f:ap('SILVER','SLV','SILVER','ARGENTE','NOIGRUMEARGENTE')}};
+ A:{n:['Argenté','Silver'],p:6000,u:4e11,x:{W:800,N:400,L:3},g:360,h:'#b9c6dc',f:ap('SILVER','SLV','SILVER','ARGENTE','NOIGRUMEARGENTE')},
+ D:{n:['Doré','Golden'],p:15000,u:3e12,x:{Y:1500,E:800,A:400,L:5},g:420,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
 const CK=Object.keys(COL);
 const LEG={n:['Légendaire','Legendary'],h:'#ffe27a'},colOf=c=>COL[c]||LEG;
 const TREE={ // vitesse et quantité ont chacune leur niveau ; l'arbre grandit quand les DEUX atteignent at[]
@@ -214,7 +214,7 @@ const BALLS={}, BYMIX={};
 ['MISTBALL','Brume Ball','Mist Ball','MVVW'],['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['JADEBALL','Jade Ball','Jade Ball','GGGBB'],['BURNBALL','Anti-Brûle Ball','Burn Heal Ball','PPRRR'],
 ['ICEHEALBALL','Antigel Ball','Ice Heal Ball','PPBBW'],['CHERISHBALL','Mémoire Ball','Cherish Ball','PPNRR'],['PARABALL','Anti-Para Ball','Paralyze Heal Ball','PPYYY'],['DREAMBALL','Rêve Ball','Dream Ball','PPPBY'],
 ['STATEBALL','Prisme Ball','Prism Ball','VVNYB'],['CARNIVALBALL','Carnaval Ball','Carnival Ball','VVGGY'],['ANTIDOTEBALL','Antidote Ball','Antidote Ball','VVPPW'],['AWAKENBALL','Réveil Ball','Awakening Ball','MMPBW'],
-['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DDWWN'],
+['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DAAWN'],
 ['FULLHEALBALL','Total Soin Ball','Full Heal Ball','PPPBWW'],['MASTERBALL','Master Ball','Master Ball','VVVPPW'],['INVISIBALL','Invisible Ball','Invisible Ball','EEMWWW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],
 ['GSBALL','GS Ball','GS Ball','AAADDD'],
 // créées en changeant les couleurs d'autres balls
@@ -759,7 +759,7 @@ const TUT=[
  {t:['À toi d’inventer ! Mets deux noigrumes blancs dans la cuve et presse-les pour découvrir une nouvelle recette.','Time to invent! Put two white Apricorns in the vat and press them to discover a new recipe.'],q:()=>{const p=S.tiles[sel];return document.querySelector(p&&p.mix&&p.mix.length>=2?'#press':'[data-a="add:W"]')},on(){goP();if(S.stock.W<2)S.stock.W+=2},ok:b=>b.nk<2?nk()>b.nk:S.st.made>b.made},
  {t:['Il te faut d’autres couleurs pour faire des balls plus chères. Clique sur le prix sous un noigrume grisé pour le débloquer. Je t’offre le bleu !','You need more colours to make pricier balls. Click the price under a greyed-out Apricorn to unlock it. The blue one is on me!'],q:'[data-a="unl:B"]',on(){goP();if(!S.unl.B&&!S.giftB){S.giftB=1;S.money+=COL.B.u}},ok:()=>S.unl.B},
  {t:['Une couleur débloquée s’achète ici, par 10. Elle se plante aussi dans les Champs : choisis la couleur en bas, puis clique sur une parcelle.','Once unlocked, buy a colour here, 10 at a time. You can also plant it in the Fields: pick the colour at the bottom, then click a plot.'],q:'[data-a="buy:B"]',i:['n_B','tr_b_B'],on:goP},
- {t:['Les couleurs se débloquent une par une, de plus en plus cher. Certaines se greffent : il faut aussi donner des noigrumes d’autres couleurs. Plus un noigrume est rare, plus sa ball rapporte !','Colours unlock one by one, at rising prices. Some are grafted: you also give Apricorns of other colours. The rarer the Apricorn, the more its ball earns!'],i:['n_C','n_T','n_V','n_M','n_E','n_D','n_A'],on:goP},
+ {t:['Les couleurs se débloquent une par une, de plus en plus cher. Certaines se greffent : il faut aussi donner des noigrumes d’autres couleurs. Plus un noigrume est rare, plus sa ball rapporte !','Colours unlock one by one, at rising prices. Some are grafted: you also give Apricorns of other colours. The rarer the Apricorn, the more its ball earns!'],i:['n_C','n_T','n_V','n_M','n_E','n_A','n_D'],on:goP},
  {t:['Fini de remplir à la main. Je t’offre de quoi acheter le bras chargeur : il remplit la cuve pour toi.','No more filling by hand. Here’s enough to buy the loader arm: it fills the vat for you.'],q:'[data-a="load"]',on(){goP();if(!S.gift){S.gift=1;earn(loadCost()+motorCost(S.tiles[sel]))}},ok:()=>presses().some(p=>p.load)},
  {t:['Et le moteur : la presse tourne sans cliquer. Elle continue même quand tu fermes le jeu, au ralenti.','And the motor: the press runs without clicking. It even keeps going, slower, when you close the game.'],q:'[data-a="motor"]',on:goP,ok:()=>presses().some(p=>p.motor)},
  {t:['Avec ces outils, trace des convoyeurs en glissant, ajoute des presses et pose des machines sur le tapis. Chaque machine augmente le prix des balls.','With these tools, drag to lay belts, add presses and drop machines onto the belt. Each machine raises the price of your balls.'],q:'#tools',on:goP},

@@ -28,8 +28,8 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Raisin Ball | Grape Ball | 2 violets | 860 ₽ | 3 268 ₽ |
 | Océan Ball | Ocean Ball | 2 marine | 2 000 ₽ | 7 600 ₽ |
 | Kiwi Ball | Kiwi Ball | 2 citron | 4 800 ₽ | 18 240 ₽ |
-| Pépite Ball | Nugget Ball | 2 dorés | 12 000 ₽ | 45 600 ₽ |
-| Argent Ball | Silver Ball | 2 argentés | 30 000 ₽ | 114 000 ₽ |
+| Argent Ball | Silver Ball | 2 argentés | 12 000 ₽ | 45 600 ₽ |
+| Pépite Ball | Nugget Ball | 2 dorés | 30 000 ₽ | 114 000 ₽ |
 
 ## Presse avancée (3 noigrumes)
 
@@ -77,8 +77,8 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Raisin Ball + | Grape Ball + | 3 violets | 1 290 ₽ | 5 676 ₽ |
 | Océan Ball + | Ocean Ball + | 3 marine | 3 000 ₽ | 13 200 ₽ |
 | Kiwi Ball + | Kiwi Ball + | 3 citron | 7 200 ₽ | 31 680 ₽ |
-| Pépite Ball + | Nugget Ball + | 3 dorés | 18 000 ₽ | 79 200 ₽ |
-| Argent Ball + | Silver Ball + | 3 argentés | 45 000 ₽ | 198 000 ₽ |
+| Argent Ball + | Silver Ball + | 3 argentés | 18 000 ₽ | 79 200 ₽ |
+| Pépite Ball + | Nugget Ball + | 3 dorés | 45 000 ₽ | 198 000 ₽ |
 
 ## Presse pro (4 noigrumes)
 
@@ -143,9 +143,9 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Océan Ball ++ | Ocean Ball ++ | 4 marine | 4 000 ₽ | 20 000 ₽ |
 | Frelon Ball | Hornet Ball | 2 citron + 2 noirs | 4 864 ₽ | 24 320 ₽ |
 | Kiwi Ball ++ | Kiwi Ball ++ | 4 citron | 9 600 ₽ | 48 000 ₽ |
-| Pharaon Ball | Pharaoh Ball | 2 dorés + 2 marine | 14 000 ₽ | 70 000 ₽ |
-| Pépite Ball ++ | Nugget Ball ++ | 4 dorés | 24 000 ₽ | 120 000 ₽ |
-| Argent Ball ++ | Silver Ball ++ | 4 argentés | 60 000 ₽ | 300 000 ₽ |
+| Argent Ball ++ | Silver Ball ++ | 4 argentés | 24 000 ₽ | 120 000 ₽ |
+| Pharaon Ball | Pharaoh Ball | 2 dorés + 2 marine | 32 000 ₽ | 160 000 ₽ |
+| Pépite Ball ++ | Nugget Ball ++ | 4 dorés | 60 000 ₽ | 300 000 ₽ |
 
 ## Presse experte (5 noigrumes)
 
@@ -205,9 +205,9 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Étincelle Ball | Spark Ball | 2 citron + 1 jaune + 1 vert + 1 rouge | 4 891 ₽ | 27 390 ₽ |
 | Frelon Ball + | Hornet Ball + | 2 citron + 3 noirs | 4 896 ₽ | 27 418 ₽ |
 | Atomique Ball | Atomic Ball | 3 citron + 2 noirs | 7 264 ₽ | 40 678 ₽ |
-| Grelot Ball | Bell Ball | 2 dorés + 2 blancs + 1 noir | 12 036 ₽ | 67 402 ₽ |
-| Pharaon Ball + | Pharaoh Ball + | 2 dorés + 3 marine | 15 000 ₽ | 84 000 ₽ |
-| Comète Ball | Comet Ball | 2 argentés + 2 blancs + 1 bleu | 30 010 ₽ | 168 056 ₽ |
+| Comète Ball | Comet Ball | 2 argentés + 2 blancs + 1 bleu | 12 010 ₽ | 67 256 ₽ |
+| Grelot Ball | Bell Ball | 1 doré + 2 argentés + 1 blanc + 1 noir | 27 034 ₽ | 151 390 ₽ |
+| Pharaon Ball + | Pharaoh Ball + | 2 dorés + 3 marine | 33 000 ₽ | 184 800 ₽ |
 
 ## Presse de maître (6 noigrumes)
 
@@ -251,11 +251,11 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Invisible Ball | Invisible Ball | 2 citron + 1 marine + 3 blancs | 5 806 ₽ | 35 997 ₽ |
 | Toxik Ball ++ | Toxic Ball ++ | 2 citron + 2 violets + 2 verts | 5 810 ₽ | 36 022 ₽ |
 | Atomique Ball + | Atomic Ball + | 3 citron + 3 noirs | 7 296 ₽ | 45 235 ₽ |
-| Grelot Ball + | Bell Ball + | 2 dorés + 3 blancs + 1 noir | 12 038 ₽ | 74 636 ₽ |
-| Parfaite Ball | Perfect Ball | 2 dorés + 1 citron + 1 jaune + 2 blancs | 14 418 ₽ | 89 392 ₽ |
-| Pharaon Ball ++ | Pharaoh Ball ++ | 3 dorés + 3 marine | 21 000 ₽ | 130 200 ₽ |
-| Comète Ball + | Comet Ball + | 2 argentés + 3 blancs + 1 bleu | 30 012 ₽ | 186 074 ₽ |
-| Éclipse Ball | Eclipse Ball | 3 argentés + 2 noirs + 1 violet | 45 494 ₽ | 282 063 ₽ |
+| Comète Ball + | Comet Ball + | 2 argentés + 3 blancs + 1 bleu | 12 012 ₽ | 74 474 ₽ |
+| Éclipse Ball | Eclipse Ball | 3 argentés + 2 noirs + 1 violet | 18 494 ₽ | 114 663 ₽ |
+| Grelot Ball + | Bell Ball + | 1 doré + 2 argentés + 2 blancs + 1 noir | 27 036 ₽ | 167 623 ₽ |
+| Parfaite Ball | Perfect Ball | 2 dorés + 1 citron + 1 jaune + 2 blancs | 32 418 ₽ | 200 992 ₽ |
+| Pharaon Ball ++ | Pharaoh Ball ++ | 3 dorés + 3 marine | 48 000 ₽ | 297 600 ₽ |
 | GS Ball | GS Ball | 3 argentés + 3 dorés | 63 000 ₽ | 781 200 ₽ |
 
 ## Noigrumes
@@ -274,5 +274,5 @@ L’ordre des noigrumes ne compte pas. Prix de base, avant machines et bonus.
 | Violet | 430 ₽ | 1 000 000 000 ₽ et 150 rouges, 150 bleus | 210 s |
 | Marine | 1 000 ₽ | 8 000 000 000 ₽ et 250 bleus, 250 noirs | 240 s |
 | Citron | 2 400 ₽ | 50 000 000 000 ₽ et 400 jaunes, 400 verts | 300 s |
-| Doré | 6 000 ₽ | 400 000 000 000 ₽ et 800 jaunes, 400 citrons, 3 légendaires | 360 s |
-| Argenté | 15 000 ₽ | 3 000 000 000 000 ₽ et 1500 blancs, 800 noirs, 400 dorés, 5 légendaires | 420 s |
+| Argenté | 6 000 ₽ | 400 000 000 000 ₽ et 800 blancs, 400 noirs, 3 légendaires | 360 s |
+| Doré | 15 000 ₽ | 3 000 000 000 000 ₽ et 1500 jaunes, 800 citrons, 400 argentés, 5 légendaires | 420 s |

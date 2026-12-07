@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.11.01', KEY='pokeball-clickers';
+const VERSION='V00.11.02', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -17,8 +17,8 @@ const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x
  V:{n:['Violet','Purple'],p:430,u:1e9,x:{R:150,B:150},g:210,h:'#7a35c0',f:ap('PURPLE','PRP','PURPLE','VIOLET','NOIGRUMEVIOLET')},
  M:{n:['Marine','Navy'],p:1000,u:8e9,x:{B:250,N:250},g:240,h:'#2340b8',f:ap('NAVY','NVY','NAVY','MARINE','NOIGRUMEMARINE')},
  E:{n:['Citron','Lime'],p:2400,u:5e10,x:{Y:400,G:400},g:300,h:'#a8d81e',f:ap('LIME','LIM','LIME','CITRON','NOIGRUMECITRON')},
- D:{n:['Doré','Golden'],p:6000,u:4e11,x:{Y:800,E:400,L:3},g:360,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')},
- A:{n:['Argenté','Silver'],p:15000,u:3e12,x:{W:1500,N:800,D:400,L:5},g:420,h:'#b9c6dc',f:ap('SILVER','SLV','SILVER','ARGENTE','NOIGRUMEARGENTE')}};
+ A:{n:['Argenté','Silver'],p:6000,u:4e11,x:{W:800,N:400,L:3},g:360,h:'#b9c6dc',f:ap('SILVER','SLV','SILVER','ARGENTE','NOIGRUMEARGENTE')},
+ D:{n:['Doré','Golden'],p:15000,u:3e12,x:{Y:1500,E:800,A:400,L:5},g:420,h:'#e8b400',f:ap('GOLD','GLD','GOLD','DORE','NOIGRUMEDORE')}};
 const CK=Object.keys(COL);
 const LEG={n:['Légendaire','Legendary'],h:'#ffe27a'},colOf=c=>COL[c]||LEG;
 const TREE={ // vitesse et quantité ont chacune leur niveau ; l'arbre grandit quand les DEUX atteignent at[]
@@ -52,7 +52,7 @@ const BALLS={}, BYMIX={};
 ['MISTBALL','Brume Ball','Mist Ball','MVVW'],['TOXICBALL','Toxik Ball','Toxic Ball','EVVG'],['JADEBALL','Jade Ball','Jade Ball','GGGBB'],['BURNBALL','Anti-Brûle Ball','Burn Heal Ball','PPRRR'],
 ['ICEHEALBALL','Antigel Ball','Ice Heal Ball','PPBBW'],['CHERISHBALL','Mémoire Ball','Cherish Ball','PPNRR'],['PARABALL','Anti-Para Ball','Paralyze Heal Ball','PPYYY'],['DREAMBALL','Rêve Ball','Dream Ball','PPPBY'],
 ['STATEBALL','Prisme Ball','Prism Ball','VVNYB'],['CARNIVALBALL','Carnaval Ball','Carnival Ball','VVGGY'],['ANTIDOTEBALL','Antidote Ball','Antidote Ball','VVPPW'],['AWAKENBALL','Réveil Ball','Awakening Ball','MMPBW'],
-['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DDWWN'],
+['SHINYBALL','Cosmos Ball','Cosmic Ball','MMVYY'],['CANDYBALL','Bonbon Ball','Candy Ball','MMMBW'],['SPARKBALL','Étincelle Ball','Spark Ball','EEYGR'],['BELLBALL','Grelot Ball','Bell Ball','DAAWN'],
 ['FULLHEALBALL','Total Soin Ball','Full Heal Ball','PPPBWW'],['MASTERBALL','Master Ball','Master Ball','VVVPPW'],['INVISIBALL','Invisible Ball','Invisible Ball','EEMWWW'],['PERFECTBALL','Parfaite Ball','Perfect Ball','DDEYWW'],
 ['GSBALL','GS Ball','GS Ball','AAADDD'],
 // créées en changeant les couleurs d'autres balls

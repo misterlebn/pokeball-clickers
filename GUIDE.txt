@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.11.01
+POKEBALL CLICKERS V00.11.02
 ===========================
 
 JOUER
@@ -61,7 +61,7 @@ MÉCANIQUES
   Leur image est faite par le jeu à partir de la ball de base.
 - Pokémon : jusqu'à 4 de chaque, de plus en plus chers, +50 % d'effet chacun.
   Ceux de l'usine s'arrêtent s'ils ne peuvent pas marcher jusqu'à une zone de vente.
-- Greffes : marron, turquoise, violet, marine, citron, doré et argenté, contre de l'argent et des noigrumes.
+- Greffes : marron, turquoise, violet, marine, citron, argenté et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3, Fraive récoltes +2,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.
 - Machines (au niveau 0) : polisseuse x1,25, peinture x1,4, laser x1,6, emballeuse x2,
