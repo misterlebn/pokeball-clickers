@@ -1,0 +1,17 @@
+{
+  "name": "Pokéball Clickers",
+  "short_name": "Pokéball Clickers",
+  "description": "Usine de Poké Balls : récolte les noigrumes, mélange, vends et agrandis ton usine.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2a1f3a",
+  "theme_color": "#2a1f3a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

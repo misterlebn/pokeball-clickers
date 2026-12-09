@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pokéball Clickers</title><style>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a1f3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pokéball Clickers"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><title>Pokéball Clickers</title><style>
 :root{--ink:#3a2318;--ink2:#7a5a42;--paper:#f5e8c9;--paper2:#e8d5a9;--line:#d3b98a;--wood:#4a2c1d;--wood2:#2e1a12;--red:#b23c30;--green:#3c7030;--yel:#f2c14a;
 --f:Bahnschrift,"DIN Alternate","Roboto Condensed","Barlow",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -150,6 +150,8 @@ body.shop #right{display:flex;padding-top:6px}body.shop #mid,body.shop #left{dis
 #event{pointer-events:none;position:absolute;right:8px;top:8px;max-width:calc(100% - 16px)}.evb{display:flex;align-items:center;gap:8px;background:#3c7030f2;color:#fff;border:3px solid #22130c;padding:4px 12px 4px 4px;font-size:14px;line-height:1.25}.evb .bt{pointer-events:auto}.evb.rk{background:#8c2c25f2}.evb img{width:44px;height:44px}
 .toast .pk{display:inline-block;vertical-align:middle;margin:-20px 0 -10px -8px}
 .lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.lb td,.lb th{padding:7px 6px;border-bottom:2px dotted var(--line);text-align:right}.lb td:nth-child(2),.lb th:nth-child(2){text-align:left;overflow-wrap:anywhere}.lb .me{background:#ffe9a8;font-weight:700}.lb th{font-size:13px;color:var(--ink2)}#dlg input[type=text]{background:#fff8e4;border:3px solid #8a6240;min-height:42px;padding:0 8px;flex:1;min-width:0}
+
+.padf{outline:3px solid #ffe08a!important;outline-offset:2px}
 </style></head><body>
 <div id="app">
 <header id="top"><div id="logo"><img id="logoi" alt=""><span>Pokéball Clickers</span></div>
@@ -170,7 +172,7 @@ const ASSETS={"bronze":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAASCA
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.12.00', KEY='pokeball-clickers';
+const VERSION='V00.13.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -342,7 +344,7 @@ const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),dup:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
- perk:{},bad:{},day:null,got:null,
+ perk:{},bad:{},day:null,got:null,tip:null,
  st:{rocket:0,rush:0,day:0,total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
@@ -463,7 +465,7 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({tip:k.tip,perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
@@ -545,6 +547,13 @@ function planLine(L,X,Y){const[w,h]=grid(),n={},o=[];let ok=true,cost=0,ld=press
   let s=machCost(t.t,n[t.t]||0);n[t.t]=(n[t.t]||0)+1;if(t.t==='press'){for(let i=1;i<=(t.v||0);i++)s+=VAT.c[i];if(t.load)s+=Math.round(120*2.5**ld++);for(let i=0;i<t.motor;i++)s+=motorCost({motor:i})}else for(let i=0;i<(t.lv||0);i++)s+=mUpCost({t:t.t,lv:i});
   cost+=s;o.push({a,b,t,s})}return{ok,cost,o}}
 function putLine(L,X,Y){const p=planLine(L,X,Y);if(!p.ok||!pay(p.cost))return false;for(const{a,b,t,s}of p.o)if(t)S.tiles[ky(a,b)]=t.t==='press'?{t:'press',d:t.d,v:t.v||0,mix:[],prog:0,motor:t.motor,load:t.load,r:t.r,out:0,sp:s}:{t:t.t,d:t.d,lv:t.lv||0,sp:s};return p}
+// Recette du jour : une recette faisable mais pas encore trouvée, achetable une fois par jour.
+const tipOk=k=>{const b=BALLS[k];return!S.known[k]&&b.m.length<=maxSlots()&&[...b.m].every(c=>S.unl[c])&&(!b.of||S.known[b.of])};
+const tipCost=k=>Math.max(400,Math.round(BALLS[k].v*200/50)*50);
+function tipNow(){const t=dayOf();if(S.tip&&S.tip.d===t&&S.tip.got)return S.tip;
+ if(!S.tip||S.tip.d!==t||!S.tip.k||!tipOk(S.tip.k)){const a=BK.filter(tipOk);S.tip={d:t,k:a.length?a[Math.floor(Math.random()*a.length)]:null,got:0}}
+ return S.tip.k?S.tip:null}
+function buyTip(){const p=tipNow();if(!p||p.got||!tipOk(p.k)||!pay(tipCost(p.k)))return false;S.known[p.k]=1;p.got=1;UI.found(p.k);return true}
 /* ===== DESSIN ===== */
 const cv=document.getElementById('cv'),g=cv.getContext('2d');
 const IM={};let view='usine',cam={s:1,x:0,y:0},hover=null,tool='hand',pdir=0,moving=null,clock=0;
@@ -603,7 +612,7 @@ function resize(){const r=cv.parentNode.getBoundingClientRect(),d=window.deviceP
 function draw(dt){clock+=dt;crew(view).forEach(k=>walk(k,dt));if(ev&&ev.g&&view==='usine')ev.g.forEach((g,n)=>rocketWalk(g,n,dt));const[W,H]=worldSize(),s=Math.min(cv.width/W,cv.height/H);cam={s,x:(cv.width-W*s)/2,y:(cv.height-H*s)/2};
  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
  if(view==='usine'){g.fillStyle='#17131a';g.fillRect(0,0,cv.width,cv.height)}else{g.fillStyle='#4a9c46';g.fillRect(0,0,cv.width,cv.height);const i=IM.grass;if(i&&i.complete){g.setTransform(s,0,0,s,0,0);g.fillStyle=g.createPattern(i,'repeat');g.fillRect(0,0,cv.width/s,cv.height/s)}}
- g.setTransform(s,0,0,s,cam.x,cam.y);view==='usine'?drawFactory(W,H):drawFields();drawFx(dt)}
+ g.setTransform(s,0,0,s,cam.x,cam.y);view==='usine'?drawFactory(W,H):drawFields();if(padOn)drawCur();drawFx(dt)}
 const toWorld=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[((e.clientX-r.left)*k-cam.x)/cam.s,((e.clientY-r.top)*k-cam.y)/cam.s]};
 function toCell(e){const[x,y]=toWorld(e);
  if(view==='usine')return{x:Math.floor((x-16)/48),y:Math.floor((y-WALL)/48)};const c=Math.floor((x-12)/PW),l=Math.floor((y-FTOP)/PH);return{i:c<0||c>5||l<0?-1:l*6+c}}
@@ -683,6 +692,62 @@ function drawFields(){const[FW]=worldSize();if(IM.pine&&IM.pine.complete){const 
  ws.forEach(drawWalker)}
 function drawFx(dt){fx=fx.filter(f=>(f.t+=dt)<f.l);for(const f of fx){if(f.v!==view)continue;const q=f.t/f.l;g.globalAlpha=q>.7?(1-q)/.3:1;const y=f.y-q*46-Math.sin(Math.min(1,q*2)*Math.PI)*14;if(f.i)spr(f.i,f.x-(f.s?20:0),y,f.z||28);
   if(f.s){g.font='700 17px Bahnschrift,system-ui';g.textAlign='left';g.lineWidth=4;g.strokeStyle='#1b2730';g.strokeText(f.s,f.x-2,y+6);g.fillStyle=f.c||'#ffe08a';g.fillText(f.s,f.x-2,y+6)}g.globalAlpha=1}}
+// Clavier et manette : un curseur se déplace sur l'usine ou les champs, et la manette sait aussi parcourir les menus.
+let padOn=false,padMenu=false,padSeen=false,padPrev=[],padRep={},padHold=false,keyHold=false;
+const plotMax=()=>Math.min(24,S.plots.length+1)-1;
+function curMove(dx,dy){padOn=true;padMenu=false;
+ if(view==='champs'){let i=hover&&hover.i>=0?hover.i:selP||0;i=Math.max(0,Math.min(plotMax(),i+dx+dy*6));hover={i};return}
+ const[w,h]=grid();let c=hover&&hover.x!==undefined&&hover.x>=0?{x:hover.x,y:hover.y}:{x:Math.floor(w/2),y:Math.floor(h/2)};
+ if(hover&&hover.x!==undefined)c={x:Math.max(0,Math.min(w-1,c.x+dx)),y:Math.max(0,Math.min(h-1,c.y+dy))};hover=c;
+ if(drag&&(padHold||keyHold)&&(c.x!==drag.x||c.y!==drag.y)){cell(c,false);drag=c}}
+function curAct(){padOn=true;if(!hover||(view==='champs'?hover.i===undefined:hover.x===undefined))curMove(0,0);
+ if(view==='usine'&&rocketAt(px(hover.x),py(hover.y)+30,56)){down=false;render();return}actAt(hover)}
+function drawCur(){if(!hover)return;let X,Y,W,H;
+ if(view==='champs'){if(hover.i===undefined||hover.i<0)return;X=12+(hover.i%6)*PW+PW/2-66;Y=FTOP+Math.floor(hover.i/6)*PH+PH-140;W=132;H=146}
+ else{if(hover.x===undefined)return;const[w,h]=grid();if(hover.x<0||hover.y<0||hover.x>=w||hover.y>=h)return;X=16+hover.x*48;Y=WALL+hover.y*48;W=H=48}
+ const k=10+2*Math.sin(clock*6);g.fillStyle='#ffe08a';
+ for(const[a,b,sx,sy]of[[X,Y,1,1],[X+W,Y,-1,1],[X,Y+H,1,-1],[X+W,Y+H,-1,-1]]){g.fillRect(a-(sx<0?4:0),b-(sy<0?4:0),k*sx,4*sy);g.fillRect(a-(sx<0?4:0),b-(sy<0?4:0),4*sx,k*sy)}}
+const cycle=(id,d)=>{const b=[...document.querySelectorAll('#'+id+' [data-a]')].filter(e=>!e.disabled&&e.offsetParent);if(!b.length)return;const i=b.findIndex(e=>e.classList.contains('on'));b[((i<0?(d>0?-1:0):i)+d+b.length)%b.length].click()};
+function rotKey(){const t=hover&&view==='usine'&&hover.x!==undefined&&T(hover.x,hover.y);if(t){t.d=(t.d+1)%4;beep(520,.04)}else pdir=(pdir+1)%4}
+function cancel(){tool='hand';moving=copyL=null;drag=null;render()}
+// ----- clavier -----
+const KD={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],KeyA:[-1,0],KeyD:[1,0],KeyW:[0,-1],KeyS:[0,1]};
+const onField=()=>{const a=document.activeElement;return!a||a===document.body||a===cv||a===document.documentElement};
+addEventListener('keydown',e=>{if(dlg.open||!$('tut').hidden&&/Enter| /.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(KD[e.code]&&(onField()||e.code.startsWith('Key'))){e.preventDefault();const[x,y]=KD[e.code];curMove(x,y);return}
+ if((e.key==='Enter'||e.key===' ')&&onField()){e.preventDefault();if(!e.repeat){keyHold=true;curAct()}return}
+ if(e.key==='v'||e.key==='V'){ACT.view(view==='usine'?'champs':'usine');render();return}
+ if(/^[1-9]$/.test(e.key)){const b=[...document.querySelectorAll('#tools [data-a]')].filter(x=>x.offsetParent)[+e.key-1];if(b&&!b.disabled)b.click()}});
+addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){keyHold=false;drag=null}});
+// ----- manette -----
+function navEls(){const r=dlg.open?dlg:document;return[...r.querySelectorAll('button,select,input,a[href]')].filter(e=>!e.disabled&&e.offsetParent&&!e.closest('#tools')&&e.getClientRects().length)}
+function padFocus(e){document.querySelectorAll('.padf').forEach(x=>x.classList.remove('padf'));if(!e)return;e.focus({preventScroll:true});e.classList.add('padf');e.scrollIntoView({block:'nearest',inline:'nearest'})}
+function padNav(dx,dy){const a=document.activeElement,L=navEls();if(!L.length)return;const cur=L.includes(a)?a:null;
+ if(cur&&cur.type==='range'&&dx){cur.value=+cur.value+dx*(+cur.step||1)*5;cur.dispatchEvent(new Event('input',{bubbles:true}));cur.dispatchEvent(new Event('change',{bubbles:true}));return}
+ if(!cur){padFocus(dlg.open?L[0]:$('shop').querySelector('button:not([disabled])')||L[0]);return}
+ const o=cur.getBoundingClientRect(),ox=o.left+o.width/2,oy=o.top+o.height/2;let best=null,bs=1e9;
+ for(const e of L){if(e===cur)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2-ox,y=r.top+r.height/2-oy,m=dx?x*dx:y*dy,s=dx?y:x;if(m<4)continue;const sc=m+Math.abs(s)*2.5;if(sc<bs){bs=sc;best=e}}
+ if(best)padFocus(best)}
+function padPress(){const a=document.activeElement;if(!a||a===document.body)return;if(a.tagName==='SELECT'){a.selectedIndex=(a.selectedIndex+1)%a.options.length;a.dispatchEvent(new Event('change',{bubbles:true}))}else if(a.type==='checkbox'){a.click()}else if(a.type!=='range')a.click();setTimeout(()=>{if(padMenu&&!navEls().includes(document.activeElement))padNav(0,0)},60)}
+function setMenu(on){padMenu=on;if(on){padOn=false;padFocus($('shop').querySelector('button:not([disabled])')||document.querySelector('#tabs .on')||navEls()[0])}else{padFocus(null);document.activeElement&&document.activeElement.blur&&document.activeElement.blur();padOn=true;curMove(0,0)}}
+function padPoll(){const P=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];const p=P[0];if(!p){padPrev=[];return}
+ if(!padSeen){padSeen=true;UI.toast(L('Manette détectée. A : agir, B : annuler, X : tourner, Y : champs ou usine, LB et RB : outils, LT et RT : onglets, Select : menus, Start : réglages.','Controller found. A: act, B: cancel, X: rotate, Y: fields or factory, LB and RB: tools, LT and RT: tabs, Select: menus, Start: settings.'),null,'good')}
+ const B=p.buttons.map(b=>b.pressed||b.value>.5),ax=p.axes[0]||0,ay=p.axes[1]||0,now=performance.now();
+ const hit=i=>B[i]&&!padPrev[i];
+ const dir=[['l',B[14]||ax<-.5,-1,0],['r',B[15]||ax>.5,1,0],['u',B[12]||ay<-.5,0,-1],['d',B[13]||ay>.5,0,1]];
+ const inMenu=padMenu||dlg.open;
+ for(const[k,on,x,y]of dir){if(!on){delete padRep[k];continue}const t=padRep[k];if(t===undefined||now>=t){padRep[k]=now+(t===undefined?320:110);inMenu?padNav(x,y):curMove(x,y)}}
+ if(dlg.open&&!padMenu&&hit(0)&&!navEls().includes(document.activeElement))padNav(0,0);
+ else if(hit(0)){inMenu?padPress():(padHold=true,curAct())}
+ if(!B[0]&&padHold){padHold=false;drag=null}
+ if(hit(1)){if(dlg.open)dlg.close();else if(padMenu)setMenu(false);else cancel()}
+ if(!inMenu){if(hit(2))rotKey();if(hit(3)){ACT.view(view==='usine'?'champs':'usine');render();curMove(0,0)}}
+ if(hit(4))cycle('tools',-1);if(hit(5))cycle('tools',1);
+ if(hit(6)){cycle('tabs',-1);if(padMenu)setTimeout(()=>padNav(0,0),60)}if(hit(7)){cycle('tabs',1);if(padMenu)setTimeout(()=>padNav(0,0),60)}
+ if(hit(8)&&!dlg.open)setMenu(!padMenu);
+ if(hit(9)){if(dlg.open)dlg.close();else{ACT.settings();setTimeout(()=>padNav(0,0),60)}}
+ padPrev=B}
+addEventListener('gamepadconnected',()=>{padSeen=false});
 /* ===== INTERFACE ===== */
 const $=i=>document.getElementById(i),SRC={};let tab='up',brush='',selP=0,toolV=0,down=false,lastSale=0,bonusT=50,copyL=null,carn=false;
 const im=(k,c='')=>`<img src="${SRC[k]||''}" alt="" class="${c}" draggable="false">`;
@@ -743,6 +808,8 @@ function leftH(){if(view==='champs')return fieldH();const t=S.tiles[sel];if(!t)r
  ${card('motor','<span class="gear">⚙</span>',L('Moteur','Motor'),L('niv. ','lv. ')+t.motor,t.motor&&t.r?num(motorRate(t)/(2+BALLS[t.r].m.length*1.5))+' ball/s':L('Presse tout seul.','Presses on its own.'),price(mc),{off:dis(mc),ok:okc(mc)})}${bar}`}
 const NOWAY=()=>L('Ton équipe ne peut plus atteindre une zone de vente et s’est arrêtée. Laisse un passage libre entre l’allée du bas et une caisse de vente.','Your team can’t reach a shipping crate and has stopped working. Leave a clear path from the bottom aisle to a shipping crate.');
 let recN=2;
+function tipH(){const p=tipNow();if(!p)return'';const b=BALLS[p.k];if(p.got)return`<div class="card"><span class="ic">${im('b_'+p.k)}</span><span class="nm">${L('Recette du jour','Recipe of the day')}</span><span class="ds">${L(`Achetée : ${tx(b.n)}. Reviens demain pour une autre.`,`Bought: ${tx(b.n)}. Come back tomorrow for another one.`)}</span></div>`;
+ const c=tipCost(p.k);return card('tip',im('b_'+p.k,'sil'),L('Recette du jour','Recipe of the day'),'',L(`Une recette que tu peux déjà faire mais pas encore trouvée, à ${b.m.length} noigrumes. Une par jour.`,`A ${b.m.length}-Apricorn recipe you can already make but have not found yet. One per day.`),price(c),{off:dis(c),ok:okc(c)})}
 const chips=()=>[2,3,4,5,6].map(n=>`<button class="bt ${n===recN?'on':''}" data-a="recn:${n}" aria-label="${n} ${L('noigrumes','Apricorns')}"><b>${n}</b><small>${knownN(n)}/${BK.filter(k=>BALLS[k].m.length===n).length}</small></button>`).join('')+`<button class="bt ${recN?'':'on'}" data-a="recn:0" aria-label="${L('Collections','Collections')}"><b>★</b><small>${CO.s}/${CK.length}</small></button>`;
 function notebook(){const a=Object.keys(S.bad).filter(k=>k.length===recN),c=CK.filter(c=>S.unl[c]).length;let t=1;for(let i=0;i<recN;i++)t=t*(c+i)/(i+1);t=Math.round(t);const f=BK.filter(k=>S.known[k]&&BALLS[k].m.length===recN).length;
  return`<div class="note"><button class="nb" data-a="carn" aria-expanded="${carn}"><b>${L('Carnet d’essais','Notebook')}</b> <span class="lv">${L(`${a.length+f} sur ${t} mélanges testés`,`${a.length+f} of ${t} mixes tried`)}</span><i>${carn?'−':'+'}</i></button>${carn?(a.length?`<p class="mut">${L('Mélanges ratés, inutile de les refaire :','Failed mixes, no need to try again:')}</p><div class="fails">${a.slice(-90).reverse().map(mixI).join('')}</div>`:`<p class="mut">${L('Aucun mélange raté ici. Le jeu les note tout seul et te prévient : ✗ déjà raté, ✓ recette connue.','No failed mix here. The game notes them and warns you: ✗ already failed, ✓ known recipe.')}</p>`):''}</div>`}
@@ -757,9 +824,9 @@ const perkH=()=>S.stars?`<h3>${L('Dépenser tes étoiles','Spend your stars')} <
 function shopH(){
  if(tab==='up')return Object.keys(UPS).map(k=>{const u=UPS[k],l=S.up[k],c=upCost(k);return card('up:'+k,im(u.i,'tr'),tx(u.n),l+'/'+u.max,u.d(l),price(c),{off:dis(c),ok:okc(c)})}).join('');
  if(tab==='team')return`<p class="mut intro">${L(`Chaque Pokémon travaille en permanence. Tu peux en avoir ${DUP+1} de chaque : chacun en plus ajoute 50 % de l’effet.`,`Every Pokémon works all the time. You can own ${DUP+1} of each: every extra one adds 50% of the effect.`)}</p>${access?'':`<p class="intro warn">${NOWAY()}</p>`}`+Object.keys(TEAM).map(k=>{const t=TEAM[k],l=S.team[k],c=teamCost(k),d=dupCost(k),n=l?1+(S.dup[k]||0):0;return`<div class="card by"><span class="ic"><span class="pk" style="background-image:url(${SRC[sk(k)]})"></span></span><span class="nm">${tx(tn(k))}${n>1?' ×'+n:''} <span class="lv">${l?L('niv. ','lv. ')+l+'/'+t.max:L('à embaucher','for hire')}</span></span><span class="ds">${tx(t.d)}${k==='p66'?L(' Défend l’usine contre la Team Rocket.',' Defends the factory against Team Rocket.')+(l?` ${L('Force','Strength')} ${num(defend(),1)}/s.`:''):''}${evo(k)?`<br><b>${L('Évolution : effet ×','Evolution: effect ×')}${num(1+EVOB*evo(k))}</b>`:''}${EVO[k][evo(k)]?`<br>${L('Évolue au niveau ','Evolves at level ')}${EVO[k][evo(k)][1]}${L(' : effet +25 %.',': effect +25%.')}`:''}</span><span class="act"><button class="bt g" data-a="team:${k}" ${dis(c)}>${l?L('Niveau','Level'):L('Embaucher','Hire')} ${price(c)}</button>${l?`<button class="bt" data-a="dup:${k}" ${dis(d)}>${n>DUP?L('4 sur 4','4 of 4'):L('Un autre ','Another ')+price(d)}</button>`:''}</span></div>`}).join('');
- if(tab==='rec'&&!recN)return`<div class="plist rn">${chips()}</div>`+collH();
+ if(tab==='rec'&&!recN)return tipH()+`<div class="plist rn">${chips()}</div>`+collH();
  if(tab==='rec'){const A=BK.filter(k=>BALLS[k].m.length===recN).sort((a,b)=>BALLS[a].v-BALLS[b].v),ok=A.filter(k=>S.known[k]),no=A.filter(k=>!S.known[k]);
-  return`<p class="mut intro">${L(`${nk()} recettes sur ${BK.length}. Teste des mélanges pour trouver les autres.`,`${nk()} of ${BK.length} recipes. Try mixes to find the rest.`)}</p><div class="plist rn">${chips()}</div>`+notebook()+ok.map(k=>{const b=BALLS[k],f=satF(k);return card('',im('b_'+k),tx(b.n),'',mixI(b.m),`${fmt(b.v)} ₽<br><span class="lv">${L('coût','cost')} ${fmt(b.c)} ₽</span><br><span class="lv" ${f<.85?'style="color:#a3432f"':''}>${L('demande','demand')} ${Math.round(f*100)}${L(' %','%')}</span>`)}).join('')
+  return`<p class="mut intro">${L(`${nk()} recettes sur ${BK.length}. Teste des mélanges pour trouver les autres.`,`${nk()} of ${BK.length} recipes. Try mixes to find the rest.`)}</p>`+tipH()+`<div class="plist rn">${chips()}</div>`+notebook()+ok.map(k=>{const b=BALLS[k],f=satF(k);return card('',im('b_'+k),tx(b.n),'',mixI(b.m),`${fmt(b.v)} ₽<br><span class="lv">${L('coût','cost')} ${fmt(b.c)} ₽</span><br><span class="lv" ${f<.85?'style="color:#a3432f"':''}>${L('demande','demand')} ${Math.round(f*100)}${L(' %','%')}</span>`)}).join('')
   +no.map(k=>{const b=BALLS[k],u=new Set(b.m),can=[...u].every(c=>S.unl[c]),q=b.of&&S.known[b.of];return card('',im('b_'+k,'sil'),q?tx(b.n):'???','',q?L(`La recette de ${BALLS[b.of].n[0]} avec ${b.pl} noigrume${b.pl>1?'s':''} de plus, d’une de ses couleurs.`,`The ${BALLS[b.of].n[1]} recipe plus ${b.pl} Apricorn${b.pl>1?'s':''} of its own colours.`):L(`${b.m.length} noigrumes, ${u.size} couleur${u.size>1?'s':''}`,`${b.m.length} Apricorns, ${u.size} colour${u.size>1?'s':''}`)+(b.m.length<=maxSlots()&&can?L(', dont ',', including ')+tx(COL[b.m[0]].n).toLowerCase():''),`<span class="lv">${b.m.length>maxSlots()?L(`presse à ${b.m.length} noigrumes`,`${b.m.length}-Apricorn press`):can?'':L('couleur à débloquer','colour locked')}</span>`)}).join('')}
  if(tab==='ord')return dayH()+`<h3>${L('Commandes','Orders')}</h3>`+(S.orders.length?`<p class="mut intro">${L('Les balls vendues comptent toutes seules. La prime s’ajoute au prix de vente.','Sold balls count automatically. The reward is on top of the sale price.')}</p>`+S.orders.map((o,i)=>`<div class="card by"><span class="ic">${im('b_'+o.b)}</span><span class="nm">${typeof o.w==='number'?tx(CLIENTS[o.w]):o.w}</span><span class="ds">${o.n}/${o.q} ${tx(BALLS[o.b].n)}, <b>+${fmt(orderPay(o))} ₽</b><span class="bar"><i style="width:${o.n/o.q*100}%"></i></span></span><span class="act"><button class="bt" data-a="drop:${i}">${L('Refuser','Decline')}</button></span></div>`).join(''):`<p class="mut intro">${L('Les premières commandes arrivent après 15 balls vendues.','The first orders arrive after 15 balls sold.')}</p>`);
  const sg=starGain(),na=Object.keys(S.ach).length;return`<h3 style="margin-top:0">${L('Franchise','Franchise')}</h3><p>${L('Ouvre une nouvelle usine et recommence avec un bonus définitif : <b>+15 % sur les ventes par étoile</b>. Tu gardes tes recettes et tes succès, tu perds l’argent, les machines, les champs et l’équipe.','Open a new factory and start over with a permanent bonus: <b>+15% sales per star</b>. You keep recipes and awards, and lose money, machines, fields and team.')}</p><p style="margin:8px 0">${L('Étoiles : ','Stars: ')}<b>${S.stars}</b>. ${sg?`${L('Gain maintenant : ','Gain now: ')}<b>+${sg}</b>.`:L(`Première étoile à ${fmt(STAR_AT)} ₽ gagnés dans cette usine.`,`First star at ${fmt(STAR_AT)} ₽ earned in this factory.`)}</p><button class="bt r" data-a="fr" ${sg?'':'disabled'}>${L('Ouvrir une franchise','Open a franchise')}</button>
@@ -815,7 +882,7 @@ const ACT={lang(){S.set.en=S.set.en?0:1;tshown=-1;render()},tree(k){const p=S.pl
  load(){const p=S.tiles[sel],c=loadCost();if(!p.load&&pay(c)){p.load=1;p.sp+=c}},motor(){const p=S.tiles[sel],c=motorCost(p);if(pay(c)){p.motor++;p.sp+=c}},mup(){const t=S.tiles[sel],c=mUpCost(t);if(pay(c)){t.lv=(t.lv||0)+1;t.sp=(t.sp||0)+c}},
  rot(){const t=S.tiles[sel];t.d=(t.d+1)%4},del(){if(A.remove(...sel.split(',').map(Number)))selectPress()},selp:selectPress,next(){const k=Object.keys(S.tiles).filter(k=>S.tiles[k].t==='press');sel=k[(k.indexOf(sel)+1)%k.length]},
  up(k){if(pay(upCost(k))){S.up[k]++;if(k==='parcelle')S.plots.push({c:brush||'R',t:0});beep(700,.1,'triangle',.05,1100)}},team(k){if(pay(teamCost(k))){const e=evo(k),o=tn(k);if(!S.team[k]++)UI.toast(tx(TEAM[k].n)+L(' rejoint l’équipe.',' joins the team.'),null,'good');beep(500,.12,'triangle',.05,900);if(evo(k)>e){UI.toast(`<span class="pk" style="background-image:url(${SRC[sk(k)]})"></span> ${L(`${o[0]} évolue en <b>${tn(k)[0]}</b> : effet +25 %.`,`${o[1]} evolved into <b>${tn(k)[1]}</b>: effect +25%.`)}`,null,'good');[523,587,659,784,988].forEach((f,i)=>setTimeout(()=>beep(f,.14,'triangle',.06),i*90))}}},
- tab(k){tab=k;$('shop').scrollTop=0},view(v){if(v!==view)$('left').scrollTop=0;view=v;hover=null;music()},tool(k){const m=/^press(\d)$/.exec(k);if(m){if(tool==='press'&&toolV===+m[1])tool='hand';else{tool='press';toolV=+m[1]}}else tool=tool===k?'hand':k;moving=copyL=null},brush(c){brush=c},drop(i){S.orders.splice(+i,1)},recn(n){recN=+n;$('shop').scrollTop=0},dup(k){const c=dupCost(k);if(c<Infinity&&pay(c)){S.dup[k]++;UI.toast(L(`Un ${tn(k)[0]} de plus : ${S.dup[k]+1} au travail.`,`One more ${tn(k)[1]}: ${S.dup[k]+1} at work.`),null,'good');beep(500,.12,'triangle',.05,900)}},carn(){carn=!carn},perk(k){if(buyPerk(k)){beep(700,.16,'triangle',.06,1400);UI.toast(tx(PERK[k].n)+L(' : bonus permanent obtenu.',': permanent bonus unlocked.'),'gold','good')}},day(i){if(dayGet(+i))beep(660,.14,'triangle',.06,1200)},mus(){S.set.mus=S.set.mus?0:1;music()},
+ tab(k){tab=k;$('shop').scrollTop=0},view(v){if(v!==view)$('left').scrollTop=0;view=v;hover=null;music()},tool(k){const m=/^press(\d)$/.exec(k);if(m){if(tool==='press'&&toolV===+m[1])tool='hand';else{tool='press';toolV=+m[1]}}else tool=tool===k?'hand':k;moving=copyL=null},brush(c){brush=c},drop(i){S.orders.splice(+i,1)},recn(n){recN=+n;$('shop').scrollTop=0},dup(k){const c=dupCost(k);if(c<Infinity&&pay(c)){S.dup[k]++;UI.toast(L(`Un ${tn(k)[0]} de plus : ${S.dup[k]+1} au travail.`,`One more ${tn(k)[1]}: ${S.dup[k]+1} at work.`),null,'good');beep(500,.12,'triangle',.05,900)}},carn(){carn=!carn},tip(){if(buyTip())beep(880,.1,'triangle',.05,1300)},perk(k){if(buyPerk(k)){beep(700,.16,'triangle',.06,1400);UI.toast(tx(PERK[k].n)+L(' : bonus permanent obtenu.',': permanent bonus unlocked.'),'gold','good')}},day(i){if(dayGet(+i))beep(660,.14,'triangle',.06,1200)},mus(){S.set.mus=S.set.mus?0:1;music()},
  pane(p){document.body.classList.toggle('shop',p==='shop');setTimeout(resize)},quest(){const q=QUESTS[S.quest];if(q&&q[1](S)){S.quest++;if(q[2])earn(q[2]);beep(660,.12,'triangle',.05,990)}},
  settings,close(){dlg.close()}, wipe(){modal(`<h2>${L('Tout effacer ?','Erase everything?')}</h2><p>${L('Tu repars de zéro, aussi en ligne si tu es connecté. L’ancienne partie reste récupérable depuis « Compte », jusqu’au prochain remplacement.','You start from scratch, online too if you are signed in. The old game can be recovered from “Account” until the next replacement.')}</p><div class="row"><button class="bt" data-a="close">${L('Garder ma partie','Keep my game')}</button><button class="bt r" data-a="wipe2">${L('Effacer','Erase')}</button></div>`)},wipe2(){backup();S=fresh({set:{...S.set,tut:0},srev:S.srev,cuid:S.cuid,pseudo:S.pseudo});ev=null;items=[];occ={};selP=0;brush='';selectPress();save();dlg.close()},
  fr(){const n=starGain();modal(`<h2>${L('Ouvrir une franchise ?','Open a franchise?')}</h2><p>${L(`Tu gagnes <b>${n} étoile${n>1?'s':''}</b> et tu repars d’une petite usine. Recettes et succès sont gardés.`,`You earn <b>${n} star${n>1?'s':''}</b> and restart with a small factory. Recipes and awards are kept.`)}</p><div class="row"><button class="bt" data-a="close">${L('Pas encore','Not yet')}</button><button class="bt r" data-a="fr2">${L('Ouvrir','Open')}</button></div>`)},fr2(){A.franchise();selP=0;brush='';dlg.close()}};
@@ -839,9 +906,11 @@ function cell(c,first){const{x,y}=c,t=T(x,y),k=ky(x,y);
  else if(tool==='erase'){A.remove(x,y);if(!S.tiles[sel])selectPress()}
  else if(tool==='belt'){if(first){if(!t)A.place('belt',x,y,pdir)}else if(drag){const dx=x-drag.x,dy=y-drag.y;if(Math.abs(dx)+Math.abs(dy)===1){const d=dx===1?0:dy===1?1:dx===-1?2:3,o=T(drag.x,drag.y);if(o&&o.t!=='sell'&&o.t!=='split'&&o.t!=='cross')o.d=d;if(!t)A.place('belt',x,y,d);pdir=d}}}
  else if(first&&MACH[tool]){if(A.place(tool,x,y,pdir,toolV)){sel=k;beep(300,.08,'square',.04,200)}}}
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const c=toCell(e);hover=c;if(view==='usine'&&alive().length){const[X,Y]=toWorld(e),z=alive().filter(g=>g.x!==undefined&&Math.abs(X-g.x)<40&&Y>g.y-92&&Y<g.y+16).sort((a,b)=>Math.abs(X-a.x)-Math.abs(X-b.x))[0];if(z){hitR(z,clickR());z.hit=clock;fx.push({v:'usine',x:z.x-4,y:z.y-70,t:0,l:.5,s:'-'+num(clickR(),1),c:'#fff'});beep(180,.06,'square',.05,90);down=false;render();return}}if(view==='champs'){if(c.i>=0)plot(c.i)}else{cell(c,true);drag=c}down=false;render()});
-cv.addEventListener('pointermove',e=>{const c=toCell(e);hover=c;if(view==='usine'&&drag&&(c.x!==drag.x||c.y!==drag.y)){cell(c,false);drag=c}});
-['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{drag=null}));cv.addEventListener('pointerleave',()=>{hover=null});
+function rocketAt(X,Y,r=40){if(view!=='usine'||!alive().length)return false;const z=alive().filter(g=>g.x!==undefined&&Math.abs(X-g.x)<r&&Y>g.y-92&&Y<g.y+16).sort((a,b)=>Math.abs(X-a.x)-Math.abs(X-b.x))[0];if(!z)return false;hitR(z,clickR());z.hit=clock;fx.push({v:'usine',x:z.x-4,y:z.y-70,t:0,l:.5,s:'-'+num(clickR(),1),c:'#fff'});beep(180,.06,'square',.05,90);return true}
+function actAt(c){if(view==='champs'){if(c.i>=0)plot(c.i)}else{cell(c,true);drag=c}down=false;render()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);padOn=false;const a=document.activeElement;if(a&&a!==document.body&&!dlg.open)a.blur();const c=toCell(e);hover=c;if(rocketAt(...toWorld(e))){down=false;render();return}actAt(c)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&padOn&&!e.movementX&&!e.movementY)return;padOn=false;const c=toCell(e);hover=c;if(view==='usine'&&drag&&(c.x!==drag.x||c.y!==drag.y)){cell(c,false);drag=c}});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{drag=null}));cv.addEventListener('pointerleave',()=>{if(!padOn)hover=null});
 /* ----- pièce bonus ----- */
 function bonus(){if($('bonus'))return;const r=Math.random(),k=r<.6?'bronze':r<.9?'silver':'gold',b=document.createElement('button');b.id='bonus';b.setAttribute('aria-label',L('Pièce bonus','Bonus coin'));b.innerHTML=im(k);b.style.left=10+Math.random()*70+'%';b.style.top=15+Math.random()*55+'%';
  b.onclick=()=>{S.st.bonus++;b.remove();if(k==='gold'){frenzy=20;UI.toast(L('Pièce d’or : ventes ×5 pendant 20 secondes.','Gold coin: sales ×5 for 20 seconds.'),'gold','good')}else{const v=Math.round(Math.max(0,S.rate)*(k==='bronze'?60:240)+(k==='bronze'?25:120));earn(v);UI.toast((k==='bronze'?L('Pièce de bronze','Bronze coin'):L('Pièce d’argent','Silver coin'))+` : +${fmt(v)} ₽`,k,'good')}beep(1000,.15,'triangle',.06,1600)};$('stage').append(b);setTimeout(()=>b.remove(),13000)}
@@ -904,6 +973,8 @@ function guide(){const P=(a,b)=>`<details><summary>${a}</summary>${b}</details>`
  +P(L('Événements surprise','Surprise events'),ic('b_ROCKETBALL')+p('Toutes les 4 à 7 minutes, un événement arrive. <b>Client pressé</b> : une de tes balls est payée ×5 pendant 1 minute, affichée en haut du plan.','Every 4 to 7 minutes, an event happens. <b>Customer in a rush</b>: one of your balls pays ×5 for 1 minute, shown at the top of the map.')+p(`<b>Team Rocket</b> : des sbires volent les balls sur tes convoyeurs pendant ${ROCKT} s. Clique dessus pour les chasser : tu récupères les balls volées et une prime.`,`<b>Team Rocket</b>: grunts steal balls from your belts for ${ROCKT} s. Click them to chase them off: you get the stolen balls back and a reward.`)+p('<b>Machoc</b> se bat tout seul. Sa force augmente avec ses niveaux, son nombre et surtout ses évolutions : Machopeur frappe 3 fois plus fort, Mackogneur plus de 7 fois.','<b>Machop</b> fights on its own. Its strength grows with levels, numbers and above all evolutions: Machoke hits 3 times harder, Machamp over 7 times.'))
  +P(L('Missions du jour','Daily missions'),p('3 missions par jour dans l’onglet Missions. Chacune donne de l’argent et 2 baies. Les 3 réunies : 1 noigrume légendaire et 1 baie Prine. Elles changent à minuit.','3 missions a day in the Missions tab. Each gives money and 2 berries. All 3 together: 1 legendary Apricorn and 1 Lum Berry. They change at midnight.'))
  +P(L('Copier une ligne','Copying a line'),p('Outil Copier, sous le plan : clique sur une presse, puis sur la case d’arrivée. La presse, ses améliorations, ses convoyeurs et ses machines sont recopiés jusqu’à la caisse ou un aiguillage. Tu paies le prix normal. Une caisse déjà en place est réutilisée.','Copy tool, below the map: click a press, then the destination tile. The press, its upgrades, belts and machines are copied up to the crate or a splitter. You pay the normal price. A crate already in place is reused.'))
+ +P(L('Recette du jour','Recipe of the day'),p('Dans l’onglet Recettes, tu peux acheter une recette par jour. C’est une ball que tu peux déjà fabriquer (couleurs débloquées, presse assez grande) mais que tu n’as pas encore trouvée. Elle n’apparaît pas s’il n’y en a aucune. Le prix dépend de la valeur de la ball.','In the Recipes tab you can buy one recipe per day: a ball you can already make (colours unlocked, press big enough) but have not found yet. It does not show up if there is none. The price depends on the ball’s value.'))
+ +P(L('Téléphone, manette, clavier et souris','Phone, controller, keyboard and mouse'),p('<b>Téléphone</b> : touche pour cliquer, glisse pour poser des convoyeurs. Les boutons Jeu et Boutique en bas changent d’écran. Tu peux installer le jeu sur l’écran d’accueil : menu du navigateur, « Ajouter à l’écran d’accueil » ou « Installer l’application ».','<b>Phone</b>: tap to click, slide to lay belts. The Game and Shop buttons at the bottom switch screens. You can install the game on your home screen: browser menu, “Add to Home screen” or “Install app”.')+p('<b>Clavier</b> : flèches ou ZQSD (WASD) pour le curseur, Entrée ou Espace pour agir (garde appuyé et bouge pour tirer un convoyeur), R pour tourner, Échap pour annuler, V pour passer de l’usine aux champs, 1 à 9 pour les outils.','<b>Keyboard</b>: arrows or WASD move the cursor, Enter or Space acts (hold and move to drag a belt), R rotates, Esc cancels, V switches between factory and fields, 1 to 9 pick a tool.')+p('<b>Manette</b> : stick ou croix pour le curseur, A agir, B annuler, X tourner, Y usine ou champs, LB et RB outils, LT et RT onglets, Select pour passer aux menus (la croix choisit un bouton, A le valide, B revient au jeu), Start pour les réglages.','<b>Controller</b>: stick or D-pad moves the cursor, A acts, B cancels, X rotates, Y factory or fields, LB and RB tools, LT and RT tabs, Select switches to the menus (D-pad picks a button, A presses it, B goes back to the game), Start opens settings.'))
  +P(L('Compte et sauvegarde','Account and saves'),p('La partie s’enregistre dans ce navigateur. Avec un compte Google, elle est aussi envoyée en ligne chaque minute et tu la retrouves sur tous tes appareils. Si deux appareils ont joué en même temps, le jeu te demande laquelle garder. Le classement affiche seulement le pseudo que tu choisis.','Your game is saved in this browser. With a Google account, it is also sent online every minute and follows you on all your devices. If two devices played at once, the game asks which one to keep. The leaderboard only shows the nickname you choose.'))
  +`<div class="row" style="margin-top:14px"><button class="bt b" data-a="tutstart">${L('Revoir le tuto','Replay the tutorial')}</button><button class="bt g" data-a="close">${L('Fermer','Close')}</button></div>`);const f=document.querySelector('#dlg details');if(f)f.open=true}
 Object.assign(ACT,{guide,tutnext(){tutGo(tst()+1)},tutend(){tutGo(-1)},tutstart(){dlg.close();tutGo(0)}});
@@ -985,7 +1056,7 @@ loadSprites();const had=load();if(S.set.en===undefined)S.set.en=had?0:/^fr/i.tes
 if(off&&off.g)modal(`<h2>${L('L’usine a tourné sans toi','The factory ran without you')}</h2><p>${L('Pendant','In')} ${off.dt>=3600?Math.floor(off.dt/3600)+' h ':''}${Math.floor(off.dt%3600/60)} min, ${L('elle a rapporté','it earned')} <b>${fmt(off.g)} ₽</b>.</p><p class="mut">${L('Hors ligne, l’usine tourne à moitié de son rythme, 8 heures au maximum.','Offline, the factory runs at half speed, for up to 8 hours.')}</p><div class="row"><button class="bt g" data-a="close">${L('Au travail','Back to work')}</button></div>`);
 let lt=performance.now();
 function tick(){const n=performance.now();let d=Math.min(120,(n-lt)/1000);lt=n;bonusT-=d;if(!document.hidden&&!ev&&S.st.sold>=60&&tst()<0&&!dlg.open&&(evT-=d)<=0){evT=240+Math.random()*180;evStart(Math.random()<.5?'rush':'rocket')}if(bonusT<=0&&!document.hidden){bonusT=70+Math.random()*80;bonus()}while(d>0){const s=Math.min(1/30,d);step(s);d-=s}}
-cloudInit();setInterval(tick,40);setInterval(render,200);setInterval(save,5000);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-let lf=performance.now();(function frame(n){const d=Math.min(.1,Math.max(0,(n-lf)/1000));lf=n;draw(d);pbar();tutTick();requestAnimationFrame(frame)})(lf);
+cloudInit();setInterval(tick,40);setInterval(render,200);setInterval(save,5000);addEventListener('pagehide',save);if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+let lf=performance.now();(function frame(n){const d=Math.min(.1,Math.max(0,(n-lf)/1000));lf=n;padPoll();draw(d);pbar();tutTick();requestAnimationFrame(frame)})(lf);
 addEventListener('pointerdown',()=>{if(S.set.mus&&mus.paused)music()});
 </script></body></html>

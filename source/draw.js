@@ -56,7 +56,7 @@ function resize(){const r=cv.parentNode.getBoundingClientRect(),d=window.deviceP
 function draw(dt){clock+=dt;crew(view).forEach(k=>walk(k,dt));if(ev&&ev.g&&view==='usine')ev.g.forEach((g,n)=>rocketWalk(g,n,dt));const[W,H]=worldSize(),s=Math.min(cv.width/W,cv.height/H);cam={s,x:(cv.width-W*s)/2,y:(cv.height-H*s)/2};
  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
  if(view==='usine'){g.fillStyle='#17131a';g.fillRect(0,0,cv.width,cv.height)}else{g.fillStyle='#4a9c46';g.fillRect(0,0,cv.width,cv.height);const i=IM.grass;if(i&&i.complete){g.setTransform(s,0,0,s,0,0);g.fillStyle=g.createPattern(i,'repeat');g.fillRect(0,0,cv.width/s,cv.height/s)}}
- g.setTransform(s,0,0,s,cam.x,cam.y);view==='usine'?drawFactory(W,H):drawFields();drawFx(dt)}
+ g.setTransform(s,0,0,s,cam.x,cam.y);view==='usine'?drawFactory(W,H):drawFields();if(padOn)drawCur();drawFx(dt)}
 const toWorld=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[((e.clientX-r.left)*k-cam.x)/cam.s,((e.clientY-r.top)*k-cam.y)/cam.s]};
 function toCell(e){const[x,y]=toWorld(e);
  if(view==='usine')return{x:Math.floor((x-16)/48),y:Math.floor((y-WALL)/48)};const c=Math.floor((x-12)/PW),l=Math.floor((y-FTOP)/PH);return{i:c<0||c>5||l<0?-1:l*6+c}}

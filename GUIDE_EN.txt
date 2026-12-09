@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.12.00
+POKEBALL CLICKERS V00.13.00
 ===========================
 
 PLAY
@@ -13,6 +13,13 @@ Discord Mister BN's Games: https://discord.gg/V9TYeA4MC
 
 REPLACE A SPRITE
 Replace any file in the sprites folder, keeping the exact same name, then reload the page.
+
+CONTROLS
+- Mouse: click to act, drag to lay belts.
+- Phone: tap and slide. Game and Shop at the bottom. Can be installed on the home screen.
+- Keyboard: arrows or WASD cursor, Enter or Space act, R rotate, Esc cancel, V factory/fields, 1 to 9 tools.
+- Controller: stick or D-pad cursor, A act, B cancel, X rotate, Y factory/fields, LB RB tools,
+  LT RT tabs, Select menus, Start settings.
 
 HOW TO PLAY
 1. Put Apricorns in the vat: red + white = Poké Ball.
@@ -47,6 +54,7 @@ MECHANICS
 - Daily missions: 3 a day, all 3 give a legendary Apricorn.
 - Copy: duplicates a press with its belts and machines.
 - Online leaderboard: pick a nickname after signing in with Google.
+- Recipe of the day: a recipe you can make but haven't found yet, one purchase a day (Recipes tab).
 - Grafts: brown, turquoise, purple, navy, lime, silver and golden, for money and Apricorns.
 - Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3, Rawst harvests +2,
   Sitrus sales +25%, Lum no rot and legendary x3.

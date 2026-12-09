@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.12.00', KEY='pokeball-clickers';
+const VERSION='V00.13.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -174,7 +174,7 @@ const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),dup:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
- perk:{},bad:{},day:null,got:null,
+ perk:{},bad:{},day:null,got:null,tip:null,
  st:{rocket:0,rush:0,day:0,total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
@@ -295,7 +295,7 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({tip:k.tip,perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;

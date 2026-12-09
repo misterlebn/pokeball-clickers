@@ -59,3 +59,10 @@ function planLine(L,X,Y){const[w,h]=grid(),n={},o=[];let ok=true,cost=0,ld=press
   let s=machCost(t.t,n[t.t]||0);n[t.t]=(n[t.t]||0)+1;if(t.t==='press'){for(let i=1;i<=(t.v||0);i++)s+=VAT.c[i];if(t.load)s+=Math.round(120*2.5**ld++);for(let i=0;i<t.motor;i++)s+=motorCost({motor:i})}else for(let i=0;i<(t.lv||0);i++)s+=mUpCost({t:t.t,lv:i});
   cost+=s;o.push({a,b,t,s})}return{ok,cost,o}}
 function putLine(L,X,Y){const p=planLine(L,X,Y);if(!p.ok||!pay(p.cost))return false;for(const{a,b,t,s}of p.o)if(t)S.tiles[ky(a,b)]=t.t==='press'?{t:'press',d:t.d,v:t.v||0,mix:[],prog:0,motor:t.motor,load:t.load,r:t.r,out:0,sp:s}:{t:t.t,d:t.d,lv:t.lv||0,sp:s};return p}
+// Recette du jour : une recette faisable mais pas encore trouvée, achetable une fois par jour.
+const tipOk=k=>{const b=BALLS[k];return!S.known[k]&&b.m.length<=maxSlots()&&[...b.m].every(c=>S.unl[c])&&(!b.of||S.known[b.of])};
+const tipCost=k=>Math.max(400,Math.round(BALLS[k].v*200/50)*50);
+function tipNow(){const t=dayOf();if(S.tip&&S.tip.d===t&&S.tip.got)return S.tip;
+ if(!S.tip||S.tip.d!==t||!S.tip.k||!tipOk(S.tip.k)){const a=BK.filter(tipOk);S.tip={d:t,k:a.length?a[Math.floor(Math.random()*a.length)]:null,got:0}}
+ return S.tip.k?S.tip:null}
+function buyTip(){const p=tipNow();if(!p||p.got||!tipOk(p.k)||!pay(tipCost(p.k)))return false;S.known[p.k]=1;p.got=1;UI.found(p.k);return true}

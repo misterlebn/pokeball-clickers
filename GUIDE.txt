@@ -1,4 +1,4 @@
-POKEBALL CLICKERS V00.12.00
+POKEBALL CLICKERS V00.13.00
 ===========================
 
 JOUER
@@ -16,6 +16,8 @@ CONTENU DU DOSSIER
 index.html           le jeu
 GUIDE.txt            ce fichier
 GUIDE_EN.txt         la version anglaise
+icons\               le logo du jeu (icône du site et de l'appli sur téléphone)
+manifest.webmanifest  pour installer le jeu comme une appli
 RECETTES.md          toutes les balls et leurs noigrumes (attention, spoilers)
 sons\                les musiques (labo : usine, plaine : champs)
 sprites\ball         les 89 balls de base et la ball ratée (FAIL)
@@ -33,6 +35,13 @@ CHANGER UN SPRITE
 Remplace le fichier en gardant exactement le même nom, puis recharge la page.
 Encore provisoire : la baie Prine (LUMBERRY).
 Les images de sprites\interface font 14 x 14 pixels, bords de 4 pixels (page : 20 x 20, bords de 5).
+
+COMMANDES
+- Souris : clic pour agir, glisser pour poser des convoyeurs.
+- Téléphone : toucher et glisser. Jeu et Boutique en bas. Installable sur l'écran d'accueil.
+- Clavier : flèches ou ZQSD curseur, Entrée ou Espace agir, R tourner, Échap annuler, V usine/champs, 1 à 9 outils.
+- Manette : stick ou croix curseur, A agir, B annuler, X tourner, Y usine/champs, LB RB outils,
+  LT RT onglets, Select menus, Start réglages.
 
 COMMENT JOUER
 1. Mets des noigrumes dans la cuve : rouge + blanc = Poké Ball.
@@ -68,6 +77,7 @@ MÉCANIQUES
 - Missions du jour : 3 par jour, les 3 réussies donnent un légendaire.
 - Copier : recopie une presse avec ses convoyeurs et ses machines.
 - Classement en ligne : choisis un pseudo après t'être connecté avec Google.
+- Recette du jour : une recette faisable mais pas encore trouvée, à acheter une fois par jour (onglet Recettes).
 - Greffes : marron, turquoise, violet, marine, citron, argenté et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3, Fraive récoltes +2,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.
