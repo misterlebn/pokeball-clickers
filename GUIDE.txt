@@ -78,6 +78,10 @@ MÉCANIQUES
 - Copier : recopie une presse avec ses convoyeurs et ses machines.
 - Classement en ligne : choisis un pseudo après t'être connecté avec Google.
 - Recette du jour : une recette faisable mais pas encore trouvée, à acheter une fois par jour (onglet Recettes).
+- Centre de contrôle (bouton 📊) : revenus, ventes, bénéfice et production par minute, rentabilité de chaque presse,
+  améliorations une par une ou toutes ensemble (une fois chacune ou au maximum).
+- Parecool : après 3 franchises (onglet Améliorer). Il règle les presses sur les balls des clients pressés et des commandes,
+  puis les remet comme avant. Lent, encore plus quand tu ne regardes pas l'usine. Gardé à chaque franchise.
 - Greffes : marron, turquoise, violet, marine, citron, argenté et doré, contre de l'argent et des noigrumes.
 - Baies : Oran arbres +25 %, Ceriz moteurs +30 %, Pêcha convoyeurs +30 %, Mepo clics x3, Fraive récoltes +2,
   Sitrus ventes +25 %, Prine aucun pourri et légendaires x3.

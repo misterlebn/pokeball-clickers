@@ -2,7 +2,7 @@
 /* ===== LANGUE ===== [français, anglais] */
 let EN=0;const tx=v=>Array.isArray(v)?v[EN]:v,L=(f,e)=>EN?e:f;
 /* ===== DONNÉES (tout l'équilibrage est ici) ===== */
-const VERSION='V00.13.00', KEY='pokeball-clickers';
+const VERSION='V00.14.00', KEY='pokeball-clickers';
 const ap=(a,b,...c)=>[a+'APRICORN',b+'APRICORN',...c];
 const COL={ // noigrumes : p prix d'achat, u déblocage, g pousse en secondes, x greffe (noigrumes à donner)
  R:{n:['Rouge','Red'],p:2,u:0,g:30,h:'#e0413a',f:ap('RED','RED','RED','ROUGE','NOIGRUMEROUGE')},
@@ -174,8 +174,8 @@ const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 function startTiles(){const t={'1,2':{t:'press',d:0,v:0,mix:[],prog:0,motor:0,load:0,r:null,out:0,sp:0},'6,2':{t:'sell',d:0,lv:0,sp:0}};for(let x=2;x<6;x++)t[x+',2']={t:'belt',d:0};return t}
 function fresh(o){return{v:1,tv:1,money:30,run:0,stock:{...zero(COL),L:0,X:0,R:20,W:20},by:zero(BERRY),bo:{},unl:{R:1,W:1},auto:{},up:zero(UPS),team:zero(TEAM),dup:zero(TEAM),tiles:startTiles(),
  plots:['R','W','R','W'].map((c,i)=>({c,t:i<2?.75:.2})),known:{},sat:{},orders:[],ach:{},quest:0,stars:0,rate:0,ht:0,last:Date.now(),
- perk:{},bad:{},day:null,got:null,tip:null,
- st:{rocket:0,rush:0,day:0,total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
+ perk:{},bad:{},day:null,got:null,tip:null,pare:0,pareAcc:0,
+ st:{fran:0,rocket:0,rush:0,day:0,total:0,sold:0,made:0,clicks:0,added:0,harv:0,fruit:0,orders:0,shiny:0,bonus:0,fail:0,leg:0,rot:0,comp:0,berry:0,bused:0},set:{sfx:1,mus:1,vol:.25,mv:1,en:undefined,tut:undefined},...o}}
 const presses=()=>Object.values(S.tiles).filter(t=>t.t==='press');
 const has=k=>Object.values(S.tiles).some(t=>t.t===k);
 const cnt=k=>Object.values(S.tiles).filter(t=>t.t===k).length;
@@ -230,7 +230,7 @@ function canEnter(x,y,dir){const t=T(x,y);if(!t||t.t==='press')return false;if(t
 function enter(it,x,y,dir){const t=T(x,y);if(t.t==='sell'){sell(it,t,x,y);return false}
  const q=LANE[ky(x,y)];if(q){q.s[dir]=simT;q.w[dir]=-9}it.x=x;it.y=y;it.f=dir;it.o=t.t==='cross'?dir:t.t==='split'?dir:t.d;it.t=0;it.ap=0;occ[ky(x,y)]=it;return true}
 function sell(it,t,x,y){const b=BALLS[it.b];let v=b.v*it.m*globalMult()*(1+.1*(t.lv||0))*satF(it.b)*(it.sh?10:1)*(on('SITRUSBERRY')?1.25:1)*(frenzy>0?5:1)*(CO.f[b.of||it.b]?1+FAMB:1);const rush=ev&&ev.t==='rush'&&ev.b===it.b;if(rush)v*=5;
- v=Math.max(1,Math.round(v));earn(v);incAcc+=v;S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;if(rush){ev.v+=v;S.st.rush++}
+ v=Math.max(1,Math.round(v));earn(v);incAcc+=v;staPush('s',[simT,it.b,v]);S.st.sold++;if(it.sh)S.st.shiny++;S.sat[it.b]=(S.sat[it.b]||0)+1;if(rush){ev.v+=v;S.st.rush++}
  UI.sale(x,y,v,it);
  for(const o of S.orders)if(o.b===it.b&&o.n<o.q){o.n++;if(o.n>=o.q){const r=orderPay(o);earn(r);S.st.orders++;UI.toast(L('Commande livrée','Order delivered')+` : +${fmt(r)} ₽`,'b_'+o.b,'good');S.orders=S.orders.filter(z=>z!==o)}break}}
 const orderPay=o=>Math.round(o.r*(1+.15*tm('p137')));
@@ -243,15 +243,15 @@ function finish(p){const id=matchMix(p.mix)||'FAIL',lg=p.mix.includes('L')&&id!=
  else{if(!S.known[id]){S.known[id]=1;UI.found(id)}p.r=id}
  p.out={b:id,g:lg?3:1,n:1+(Math.random()<.02*tm('p132')?1:0)};UI.made(p)}
 function autoFill(p){if(p.mix.length||!p.r)return false;const n={};for(const c of BALLS[p.r].m)n[c]=(n[c]||0)+1;
- for(const c in n)if(S.stock[c]<n[c]){if(S.auto[c]&&S.up.contrat){const q=Math.max(10,n[c]),k=q*COL[c].p;if(pay(k)){S.stock[c]+=q;costAcc+=k}else return false}else return false}
+ for(const c in n)if(S.stock[c]<n[c]){if(S.auto[c]&&S.up.contrat){const q=Math.max(10,n[c]),k=q*COL[c].p;if(pay(k)){S.stock[c]+=q;costAcc+=k;staPush('c',[simT,k])}else return false}else return false}
  for(const c in n)S.stock[c]-=n[c];p.mix=[...BALLS[p.r].m];return true}
 const waterP=()=>.04+.01*S.up.arro;
 function harvest(pl){const n=yieldOf(pl)+(on('RAWSTBERRY')?2:0)+Math.floor(tm('p7')/4)+(Math.random()<(tm('p7')%4)/4?1:0);const r={q:0,x:0,l:0,b:pick(pl)};
  for(let i=0;i<n;i++)Math.random()<rotP()?r.x++:r.q++;if(Math.random()<legP(pl)){r.l=1;if(r.q)r.q--}
- S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
+ staPush('f',[simT,n]);S.stock[pl.c]+=r.q;S.stock.X+=r.x;S.stock.L+=r.l;S.st.harv++;S.st.fruit+=n;S.st.rot+=r.x;S.st.leg+=r.l;pl.t=0;if(r.l)UI.legend(r.l);return r}
 function pick(pl){const b=pl.b||[];for(const k of b){S.by[k]++;S.st.berry++}pl.b=[];return b}
 function rndBerry(){let z=Math.random()*YK.reduce((s,k)=>s+BERRY[k].w,0);return YK.find(k=>(z-=BERRY[k].w)<0)||YK[0]}
-function step(dt){simT+=dt;if((accT-=dt)<=0){accT=.5;checkAccess();collUp();dayUp()}evStep(dt);
+function step(dt){simT+=dt;if((accT-=dt)<=0){accT=.5;checkAccess();collUp();dayUp();staPrune()}evStep(dt);pareStep(dt);
  if(frenzy>0)frenzy-=dt;
  for(const k in S.tiles){const p=S.tiles[k];if(p.t!=='press')continue;const[x,y]=k.split(',').map(Number);
   if(p.out){const nx=x+DX[p.d],ny=y+DY[p.d];if(accept(nx,ny,p.d)){const it={b:p.out.b,m:p.out.g||1,sh:0,done:{}};if(enter(it,nx,ny,p.d))items.push(it);if(--p.out.n<=0)p.out=0}}
@@ -295,12 +295,13 @@ const A={
  sellBerry(k){const v=bSell(k)*S.by[k];if(!S.by[k])return 0;S.by[k]=0;S.st.bused++;earn(v);return v},
  unlock(c){const C=COL[c];if(S.unl[c]||S.money<C.u)return false;for(const k in C.x||{})if(S.stock[k]<C.x[k])return false;pay(C.u);for(const k in C.x||{})S.stock[k]-=C.x[k];S.unl[c]=1;S.stock[c]+=10;return true},
  compost(){if(S.stock.X<COMPOST||(S.bo.COMPOST||0)>BOMAX-60)return false;S.stock.X-=COMPOST;S.bo.COMPOST=(S.bo.COMPOST||0)+60;S.st.comp++;return true},
- franchise(){const g=starGain();if(!g)return;const k=S;S=fresh({tip:k.tip,perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
+ franchise(){const g=starGain();if(!g)return;const k=S;k.st.fran=(k.st.fran||0)+1;S=fresh({pare:k.pare||0,tip:k.tip,perk:k.perk,bad:k.bad,day:k.day,got:k.got,known:k.known,ach:k.ach,quest:k.quest,stars:k.stars+g,st:k.st,set:k.set,srev:k.srev,cuid:k.cuid,off:k.off,pseudo:k.pseudo,gift:k.gift});for(const t in TEAM)S.team[t]=Math.floor(k.team[t]*.1*perk('fid'));startAll();items=[];occ={};ev=null;sel='1,2';save()}};
 const starGain=()=>Math.floor(Math.sqrt(S.run/STAR_AT));
 /* ===== SAUVEGARDE ===== */
 let wiping=false;
 function save(){if(wiping)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function hydrate(o){const f=fresh();for(const k in o.bad||{})if(BYMIX[k])delete o.bad[k]; // recettes ajoutées depuis
+function hydrate(o){const f=fresh();if(o.st&&o.st.fran===undefined)o.st.fran=o.stars>0?1:0; // avant V00.14 : nombre de franchises pas compté
+for(const k in o.bad||{})if(BYMIX[k])delete o.bad[k]; // recettes ajoutées depuis
 if(o.set&&!o.set.mv)o.set={...o.set,mus:1,mv:1}; // V00.10 : musique activée par défaut
 
  // balls retirées du jeu ou recettes changées (V00.08) : on rend les noigrumes et on oublie la recette
@@ -313,6 +314,6 @@ for(const k of['stock','by','up','team','dup','st','set'])o[k]={...f[k],...o[k]}
  return{...f,...o}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=o&&o.tiles?hydrate(o):fresh();items=[];occ={};sel=Object.keys(S.tiles).find(k=>S.tiles[k].t==='press');return !!o}
 function offline(){const dt=Math.min(8*3600,(Date.now()-S.last)/1000);S.last=Date.now();if(dt<60)return 0;for(const p of S.plots)p.t=Math.min(1,p.t+dt/growT(p.c,p));
- const auto=presses().some(p=>p.motor&&p.load);const g=auto?Math.max(0,Math.round(S.rate*dt*(.5+.1*perk('off')))):0;if(g)earn(g);return{g,dt}}
+ pareOffline(dt);const auto=presses().some(p=>p.motor&&p.load);const g=auto?Math.max(0,Math.round(S.rate*dt*(.5+.1*perk('off')))):0;if(g)earn(g);return{g,dt}}
 function fmt(n){if(n===Infinity)return'max';const a=Math.abs(n);if(a<1e4)return Math.floor(n).toLocaleString(L('fr-FR','en-US'));
  const u=EN?['k','M','B','T','Qa','Qi','Sx']:['k','M','Md','Bn','Bd','Tn','Td'];let i=-1;let v=n;while(Math.abs(v)>=1000&&i<u.length-1){v/=1000;i++}return v.toLocaleString(L('fr-FR','en-US'),{maximumFractionDigits:v<100?1:0})+' '+u[i]}

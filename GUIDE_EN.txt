@@ -55,6 +55,10 @@ MECHANICS
 - Copy: duplicates a press with its belts and machines.
 - Online leaderboard: pick a nickname after signing in with Google.
 - Recipe of the day: a recipe you can make but haven't found yet, one purchase a day (Recipes tab).
+- Control centre (📊 button): income, sales, profit and output per minute, each press's profit,
+  upgrades one by one or all together (once each or as far as your money goes).
+- Slakoth: after 3 franchises (Upgrades tab). He sets presses to the balls of rush customers and orders,
+  then sets them back. Slow, even more when you are not watching the factory. Kept at every franchise.
 - Grafts: brown, turquoise, purple, navy, lime, silver and golden, for money and Apricorns.
 - Berries: Oran trees +25%, Cheri motors +30%, Pecha belts +30%, Leppa clicks x3, Rawst harvests +2,
   Sitrus sales +25%, Lum no rot and legendary x3.
