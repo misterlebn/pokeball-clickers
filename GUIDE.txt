@@ -80,6 +80,15 @@ MÉCANIQUES
 - Recette du jour : une recette faisable mais pas encore trouvée, à acheter une fois par jour (onglet Recettes).
 - Centre de contrôle (bouton 📊) : revenus, ventes, bénéfice et production par minute, rentabilité de chaque presse,
   améliorations une par une ou toutes ensemble (une fois chacune ou au maximum).
+- Historique 24 h et alertes dans le centre de contrôle (« ! » sur une presse bloquée).
+- Bourse : chaque heure, 5 balls se vendent plus cher (+20 à +60 %) et 4 moins cher.
+- Entrepôt : garde les balls (100 par niveau) pour les vendre au bon moment ou livrer un autre joueur.
+- Météo : pluie arbres +30 %, canicule pourris x2 et baies +50 %, arc-en-ciel légendaires x3, orage arbres +15 % et moteurs +20 %.
+- Arroseurs (arbres +6 % par niveau) et ruches (baies +25 % par niveau, un Dardargnan par niveau contre les insectes).
+- Insectes : Chenipan, Aspicot et Papilusion mangent les noigrumes ; clique dessus pour les chasser.
+- Défis de la semaine : 3 par semaine, les 3 = ventes +2 % pour toujours.
+- Commandes entre joueurs : 3 passées et 3 livrées par jour, compte Google + pseudo + une franchise.
+- Noël (1er décembre au 6 janvier) : décor, Cadoizo et ses cadeaux, Ball de Noël.
 - Parecool : après 3 franchises (onglet Améliorer). Il règle les presses sur les balls des clients pressés et des commandes,
   puis les remet comme avant. Lent, encore plus quand tu ne regardes pas l'usine. Gardé à chaque franchise.
 - Greffes : marron, turquoise, violet, marine, citron, argenté et doré, contre de l'argent et des noigrumes.

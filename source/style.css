@@ -161,3 +161,9 @@ img.mi{width:24px;height:24px;vertical-align:middle;image-rendering:pixelated}
 .row.wrap{flex-wrap:wrap;gap:4px}.mchip{display:inline-flex;align-items:center;gap:4px;background:#fff8e4;border:2px solid var(--line);border-radius:8px;padding:2px 6px;font-size:12px}
 .dash summary .bt{margin-left:4px}
 .dtabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.dtabs .bt{flex:0 0 auto;padding:5px 12px}
+.spark.tall{height:90px}
+.wxc{font-size:22px;align-self:center;margin-right:2px}
+#topb .bt{position:relative}.albd{position:absolute;top:-6px;right:-6px;background:#cf3b32;color:#fff;font-style:normal;font-size:11px;border-radius:9px;padding:0 5px;line-height:16px}
+#gift{position:absolute;z-index:6;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;animation:bob 1s ease-in-out infinite alternate}#gift .pk{width:64px;height:64px;background-size:400% 400%;image-rendering:pixelated}#gift b{font-size:28px;margin-top:-14px}
+.card.xm{background:#fff2f0;border-color:#cf3b32}
+.spark i.no{background:transparent}

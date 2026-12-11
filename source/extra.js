@@ -52,10 +52,10 @@ function evStep(dt){if(!ev)return;ev.l-=dt;if(ev.t==='rush'){if(ev.l<=0){UI.evEn
  if(ev.l<=0){if(alive().length)UI.evEnd(false,alive().reduce((s,g)=>s+g.bag,0));ev=null}}
 /* ----- copier une ligne : la presse et tout ce qui suit jusqu'à la caisse ou un aiguillage ----- */
 function lineOf(k){const[x0,y0]=k.split(',').map(Number),p=S.tiles[k],o=[{x:0,y:0,t:p}],seen=new Set([k]);let d=p.d,x=x0+DX[d],y=y0+DY[d];
- for(let i=0;i<400;i++){const q=ky(x,y),t=S.tiles[q];if(!t||t.t==='press'||t.t==='split'||seen.has(q))break;seen.add(q);if(t.t==='cross')o.push({x:x-x0,y:y-y0,t:{t:'belt',d}});else{o.push({x:x-x0,y:y-y0,t});if(t.t==='sell')break;d=t.d}x+=DX[d];y+=DY[d]}return o}
+ for(let i=0;i<400;i++){const q=ky(x,y),t=S.tiles[q];if(!t||t.t==='press'||t.t==='split'||seen.has(q))break;seen.add(q);if(t.t==='cross')o.push({x:x-x0,y:y-y0,t:{t:'belt',d}});else{o.push({x:x-x0,y:y-y0,t});if(t.t==='sell'||t.t==='store')break;d=t.d}x+=DX[d];y+=DY[d]}return o}
 // cellules à poser, prix de chacune (chaque achat augmente le suivant) ; une caisse ou un convoyeur identique déjà en place est réutilisé
 function planLine(L,X,Y){const[w,h]=grid(),n={},o=[];let ok=true,cost=0,ld=presses().filter(p=>p.load).length;
- for(const{x,y,t}of L){const a=X+x,b=Y+y,c=T(a,b);if(a<0||b<0||a>=w||b>=h){ok=false;o.push({a,b,no:1});continue}if(c){if(c.t===t.t&&(t.t==='sell'||t.t==='belt'&&c.d===t.d)){o.push({a,b,same:1});continue}ok=false;o.push({a,b,no:1});continue}
+ for(const{x,y,t}of L){const a=X+x,b=Y+y,c=T(a,b);if(a<0||b<0||a>=w||b>=h){ok=false;o.push({a,b,no:1});continue}if(c){if(c.t===t.t&&(t.t==='sell'||t.t==='store'||t.t==='belt'&&c.d===t.d)){o.push({a,b,same:1});continue}ok=false;o.push({a,b,no:1});continue}
   let s=machCost(t.t,n[t.t]||0);n[t.t]=(n[t.t]||0)+1;if(t.t==='press'){for(let i=1;i<=(t.v||0);i++)s+=VAT.c[i];if(t.load)s+=Math.round(120*2.5**ld++);for(let i=0;i<t.motor;i++)s+=motorCost({motor:i})}else for(let i=0;i<(t.lv||0);i++)s+=mUpCost({t:t.t,lv:i});
   cost+=s;o.push({a,b,t,s})}return{ok,cost,o}}
 function putLine(L,X,Y){const p=planLine(L,X,Y);if(!p.ok||!pay(p.cost))return false;for(const{a,b,t,s}of p.o)if(t)S.tiles[ky(a,b)]=t.t==='press'?{t:'press',d:t.d,v:t.v||0,mix:[],prog:0,motor:t.motor,load:t.load,r:t.r,out:0,sp:s}:{t:t.t,d:t.d,lv:t.lv||0,sp:s};return p}

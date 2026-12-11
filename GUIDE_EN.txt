@@ -57,6 +57,15 @@ MECHANICS
 - Recipe of the day: a recipe you can make but haven't found yet, one purchase a day (Recipes tab).
 - Control centre (📊 button): income, sales, profit and output per minute, each press's profit,
   upgrades one by one or all together (once each or as far as your money goes).
+- 24 h history and alerts in the control centre (“!” on a blocked press).
+- Market: every hour, 5 balls sell for more (+20 to +60%) and 4 for less.
+- Warehouse: keeps balls (100 per level) to sell at the right time or fill another player's order.
+- Weather: rain trees +30%, heatwave rotten x2 and berries +50%, rainbow legendaries x3, storm trees +15% and motors +20%.
+- Sprinklers (trees +6% per level) and hives (berries +25% per level, one Beedrill per level against bugs).
+- Bugs: Caterpie, Weedle and Butterfree eat Apricorns; click them to chase them off.
+- Weekly challenges: 3 a week, all 3 = sales +2% forever.
+- Player orders: 3 placed and 3 filled per day, Google account + nickname + one franchise.
+- Christmas (1 December to 6 January): decorations, Delibird and his gifts, Christmas Ball.
 - Slakoth: after 3 franchises (Upgrades tab). He sets presses to the balls of rush customers and orders,
   then sets them back. Slow, even more when you are not watching the factory. Kept at every franchise.
 - Grafts: brown, turquoise, purple, navy, lime, silver and golden, for money and Apricorns.
